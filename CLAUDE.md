@@ -30,7 +30,8 @@ In git: `model/*.py`, `tools/`, the notes. Everything else stays on the PC only 
 | `photos-inbox/` | new photos, unsorted |
 | `exterior/` | 413 originals of the outside, 3 GB |
 | `battery/`, `engine/` | empty, waiting for photos |
-| `model/` | scripts; `xc70_work.blend` is a saved build |
+| `model/` | scripts; `xc70_work.blend` is a saved build, `xc70_base.blend` the car before the areas (the tools need it) |
+| `model/areas/` | one script per area of the car, `model/anchors.json` lists where everything sits |
 | `tools/` | checks and renders |
 | `base-models/` | downloaded V70 meshes |
 | `manuals/` | owner's manual, specs, price list, petrol workshop pages |
@@ -44,14 +45,18 @@ In git: `model/*.py`, `tools/`, the notes. Everything else stays on the PC only 
 Needs Blender 5.2, `scipy` and `shapely` in `model/_libs` (`pip install --target model/_libs scipy==1.18.1 shapely==2.2.0`, Python 3.13),
 and the base mesh in `base-models/dennis_andersson/source/`.
 
-    blender -b --factory-startup -P tools/build_check.py                       # clean build, saves model/xc70_work.blend
+    blender -b --factory-startup -P tools/build_check.py                       # clean build, saves both .blend files in model/
     blender -b --factory-startup -Y model/xc70_work.blend -P tools/ov.py -- OUT "XC70,V70"   # side, front, rear renders
+    blender -b --factory-startup -Y model/xc70_work.blend -P tools/area.py -- AREA OUT "name:cam>target,lens"   # try one area; clay, zebra, only=
+    blender -b --factory-startup -Y model/xc70_work.blend -P tools/anchors.py                                     # re-measure model/anchors.json
     python tools/comp.py OUT                                                   # outlines over the photo views in preview/
 
 Live in the open Blender: put `model/` and `model/_libs` on `sys.path`, `importlib.reload(xc)`, then `xc.build()` or one step from
 `xc.STEPS`. To redo a part, delete its objects from the collection "XC70 car" and call its function.
 
-- `model/xc.py`: the car. `kit.py`: helpers and materials. `shape.py`, `parts.py`: outlines still in use.
+To redo one area live: `importlib.reload(areas); areas.live('rear_end')`.
+
+- `model/xc.py`: the car up to the areas, then `model/areas/` in the order of `AREAS` (`body` last). `kit.py`: helpers and materials. `shape.py`, `parts.py`: outlines still in use.
 - Coordinates in the scripts: cm, x left, y rear, z up, zero on the ground under the middle of the front axle. 1 Blender unit = 10 cm.
 - In the garage app: 1 unit = 10 cm, [car's left, up, forward].
 - Never reset the owner's Blender to factory settings. Use `--factory-startup` only for separate background runs.
@@ -90,28 +95,38 @@ Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
 ## State (2026-12-27)
-Outside done to a first version: body, cladding, arches, wheels, tyres, grille, lamps, fog lamps, blank plates.
-170 objects, 334,000 triangles. Clean build passes. Side outline follows the photo closely.
-Issue #16 is open with no answer yet.
+376 objects, 677,000 triangles. Clean build passes, and redoing one area gives the same car.
+
+| Area | State |
+|---|---|
+| `front_bumper` | done: struts, intake, fog lamp recesses |
+| `wheels` | done: rims, tyres with tread, brake discs |
+| `rear_end` | done: lamps, bumper, tow bar, badges, wiper |
+| `body` | done: doors, bonnet, tailgate, glass, mirrors, rails split into named parts |
+| `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
+| battery, engine, interior | not started, need photos |
+
+Issue #16 has no answer yet.
 
 ## To do
-- [x] Headlamps: clear cover, dark housing, reflectors, ribbed indicator (sizes off the front scan view)
-- [ ] Lower front bumper: slanted struts beside the intake, scooped fog lamp recesses, lower panel; beige strip under the intake
-- [ ] Dark liner so the cabin and tail lamp insides don't show
-- [ ] Wheels: spoke tips meet the rim, larger centre cap
-- [ ] Split doors, bonnet and tailgate into named parts
-- [ ] Check the seam between bumper and arch
-- [ ] Wheel centre height into `measurements.txt` (about 32.8 cm from the scan)
-- [ ] Battery area: needs photos
-- [ ] Likely second job: Haldex pump and filter (owner thinks the pump is broken; test before buying). Needs underside photos
-- [ ] GLB export, data files, battery guide, README with credit
+- [ ] Battery area, then its guide
+- [ ] Correct the Haldex area from underside photos; find out if it is generation 2 or 3 (label on the control unit)
+- [ ] Rear: small stray tabs on top of the tail lamps; top edge of the tailgate glass is wavy; tailgate 1.5 to 2 cm too far forward;
+      dark slot under it too wide; lamp red a bit bright; exhaust tip and third brake light missing
+- [ ] Rear arch should run down to the bumper's lower edge; kink at the bumper corner; claddings 2 cm apart at the sill
+- [ ] Front: grille and plate corners should be round; front plate 0.9 cm too far back; fog lamp glass is plain
+- [ ] Wheels: no hub behind the disc; thin bright ring between disc and rim; drive shafts pass through the wheel wells
+- [ ] Mesh checks before export: 1 to 3 % of body faces point the wrong way; open edges on tyres and subframe
+- [ ] Badge lettering isn't Volvo's own typeface
+- [ ] GLB export, data files, README with credit
 
 ## Photos wanted
 Overlap the shots, even light, no flash, a ruler or tape in some of them. One wide shot, then closer.
 1. **Battery** (first): boot floor open and closed; tray out; battery with cover on and off; both clamps; hold-down and its nuts;
    vent hose at the battery and where it leaves the body; the label.
 2. **Engine bay**: from the front, both sides and above; cover on and off; close-ups of each corner; the engine label.
-3. **Underside**: only on a proper lift or stands. Front to back, then angle gear, propshaft, Haldex, rear subframe, exhaust.
+3. **Underside**: only on a proper lift or stands. Haldex first: pump, filter cover, control unit label, plugs, propshaft flange.
+   Then front to back: angle gear, propshaft, rear subframe, exhaust.
 4. **Interior**: dashboard, seats, doors, boot.
 
 ## Best photos

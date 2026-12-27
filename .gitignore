@@ -11,6 +11,11 @@
 !/model/kit.py
 !/model/shape.py
 !/model/parts.py
+!/model/anchors.json
+!/model/areas/
+/model/areas/*
+!/model/areas/*.py
+!/model/areas/*.md
 !/tools/
 /tools/*
 !/tools/*.py

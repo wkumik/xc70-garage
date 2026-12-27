@@ -287,11 +287,16 @@ def letters(nm,c):
             FF+=[tuple(k+i for i in g) for g in Fs]+[(k+b,k+a_,k+a_+n,k+b+n) for a_,b in E if (b,a_) not in E]
         kit.obj(f'wheel_{nm}_tyre_lettering'+sf,VV,FF,'tyre')
 STEPS=('base','skin','cladding','repeater','wheels','grille','headlamps','plates','fogs','tuck')
-def build(live=True):
+def build(live=True,base_file=None):
     """the whole car from nothing, step by step in the open window"""
     if 'XC70' not in bpy.data.scenes:bpy.context.scene.name='XC70'
     kit.coll()
     show()
     for n in STEPS:
         globals()[n]()
+        if live and not bpy.app.background:bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP',iterations=1)
+    if base_file:bpy.ops.wm.save_as_mainfile(filepath=base_file,copy=True)   # the car before the areas; areas.restore() reads it
+    import areas
+    for n in areas.AREAS:
+        areas.run(n)
         if live and not bpy.app.background:bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP',iterations=1)
