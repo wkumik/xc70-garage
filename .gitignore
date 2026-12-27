@@ -1,0 +1,17 @@
+# Allow list: photos, scans, manuals and meshes never go in (number plate, copyright, size)
+/*
+!/.gitignore
+!/CLAUDE.md
+!/references.md
+!/measurements.txt
+!/battery-job-notes.md
+!/model/
+/model/*
+!/model/xc.py
+!/model/kit.py
+!/model/shape.py
+!/model/parts.py
+!/tools/
+/tools/*
+!/tools/*.py
+!/tools/*.md

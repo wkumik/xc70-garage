@@ -1,0 +1,16 @@
+XC70 measurements (cm)
+Volvo's published figures, NOT tape measured on this car.
+Source: Volvo Car UK price list XC70 MY2006 (May 2005), dimension table on PDF page 5: manuals/xc70-uk-pricelist-my06.pdf
+Agrees with the V70/XC70 owner's manual MY06, p. 231. Same facelift body as 2004.5+, two years newer than this car.
+
+Length: 473.3
+Width without mirrors: 186.0
+Height unladen: 156.2 (manual: 155-156 depending on tyres)
+Wheelbase: 276.3
+Front track: 161.1
+Rear track: 154.8
+Ground to boot floor: 64.7
+Ground clearance: 20.9
+Brake discs: front 30.5, rear 28.8
+Ground to front wheel centre: to be read from the scan
+Ground to rear wheel centre: to be read from the scan
