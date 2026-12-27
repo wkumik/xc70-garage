@@ -142,19 +142,46 @@ def grille():
     kit.panel('grille_bars',m(.6),shapely.union_all(b).intersection(i),'chrome',mirror=False,out=FO,r=0,bev=.12,rim=2.4,step=2,seg=.8)
     c=(0,(z0+z1)/2);kit.panel('grille_diagonal',m(-.3),LineString([(-17.5,z0-1),(17.5,z1+1)]).buffer(1.05,cap_style=2).intersection(i),'chrome',mirror=False,out=FO,r=0,bev=.25,step=2,rim=1.5)
     kit.panel('emblem_ring',m(-.9),box(-3.3,c[1]-3.3,3.3,c[1]+3.3).buffer(.35),'chrome',holes=[_d(2.7,48,c)],mirror=False,out=FO,r=0,step=1,rim=1);kit.panel('emblem',m(-.6),_d(2.8,48,c),'blue',mirror=False,out=FO,r=0,step=1)
+def bowl(mp,P,depth,L,at,flute=0.,per=1.4):
+    """reflector: its edge lies on mp, its middle is a dish of the given depth (cm) facing forward"""
+    y0=mp(np.array([at[0]]),np.array([at[1]]))[0,1]+depth;B=P.exterior
+    def f(u,v):
+        p=np.array(mp(u,v));s=np.clip(shapely.distance(shapely.points(p[:,0],p[:,2]),B)/L,0,1);w=1-(1-s)**2
+        p[:,1]=p[:,1]*(1-w)+y0*w+flute*np.minimum(s*4,1)*np.abs(np.sin(np.pi*p[:,0]/per));return p
+    return f
+def ribs(name,mp,P,m,per=.6,amp=.13,sub=6,rows=10):
+    """fluted lens: fine upright ribs across the outline P"""
+    a,b=P.bounds[0]+.02,P.bounds[2]-.02;U=np.linspace(a,b,int((b-a)/per)*sub+1);R=[]
+    for u in U:
+        g=P.intersection(LineString([(u,0),(u,200)])).bounds;v=np.linspace(g[1],g[3],rows);q=mp(np.full(rows,u),v);q[:,1]-=amp*abs(np.sin(np.pi*(u-a)/per));R.append(q)
+    mi=[int(i%sub==0) for i in range(len(R)-1) for _ in range(rows-1)];return kit.grid(name,np.array(R),[m,'ribdark'],mirror=True,flip=True,mi=mi)
+def tube(name,c,r,y0,y1,m,cap=.25):
+    """short round part facing forward: open edge at y1, front face at y0"""
+    V,F=kit.lathe([(0.01,y0),(r-cap,y0),(r,y0+cap),(r,y1)],(0,0,0),n=32);V=[(c[0]+a[1],a[0],c[1]+a[2]) for a in V];return kit.both(name,V,F,m)
 def headlamps():
-    m=ray(['xlight'],-1);h=max([g for g in shadow('xlight') if g.centroid.x>0],key=lambda g:g.area).buffer(-.3);h=Polygon(h.exterior);print('lamp',h.bounds)
-    o=bpy.data.objects['b_xlight'];o.data.materials.clear();o.data.materials.append(kit.mat('cover'))
-    x0,z0,x1,z1=h.bounds;zc=(z0+z1)/2+.6
-    kit.panel('headlamp',m(2.6),h,'lens',out=FO,r=0,rim=0,step=2)
-    for n,c,r in(('high',(x0+8,zc),4.3),('low',(x0+20,zc+.6),5.6)):
-        kit.panel(f'headlamp_{n}_ring',m(1.5),_d(r,64,c).intersection(h.buffer(-.5)),'black',holes=[_d(r-.5,64,c)],out=FO,r=0,rim=1,bev=.1,step=1.5)
-        def cup(u,v,c=c,r=r):
-            p=m(0)(u,v);q=np.hypot(np.asarray(u)-c[0],np.asarray(v)-c[1])/r;p[...,1]=m(0)(np.array([c[0]]),np.array([c[1]]))[0,1]+(np.asarray(u)-c[0])*.45+5.4-3.6*np.clip(q,0,1)**2;return p
-        kit.panel(f'headlamp_{n}_reflector',cup,_d(r-.4,64,c).intersection(h.buffer(-.7)),'chrome',out=FO,r=0,rim=0,step=1)
-        kit.panel(f'headlamp_{n}_bulb',lambda u,v:cup(u,v)-np.array([0,2.2,0]),_d(r*.28,32,c),'steel',out=FO,r=0,rim=2,bev=.2,step=.6)
-    t=h.buffer(-.7).intersection(box(x1-12.5,0,200,200));kit.panel('turn_signal_front',m(1.6),t,'clear',out=FO,r=.8,rim=.8,step=1.2)
-    kit.panel('turn_signal_bulb',m(1.3),_d(1.9,32,(x1-7.5,zc+.3)).intersection(t.buffer(-.5)),'amber',out=FO,r=0,rim=.3,step=.8)
+    """positions read off the front scan view, shapes off DSC03635 / 3638"""
+    for o in [o for o in kit.coll().objects if o.name.startswith(('headlamp','turn_signal_'))]:
+        if o.name.startswith(('headlamp','turn_signal_front','turn_signal_bulb')) and 'cover' not in o.name:bpy.data.objects.remove(o)
+    m=ray(['xlight'],-1);h=max([g for g in shadow('xlight') if g.centroid.x>0],key=lambda g:g.area).buffer(-.3);h=Polygon(h.exterior)
+    for n in('b_xlight','headlamp_cover','headlamp_cover_r'):
+        o=bpy.data.objects.get(n)
+        if o:o.data.materials.clear();o.data.materials.append(kit.mat('cover'))
+    inn=h.buffer(-.8);hi=_d(3.4,64,(50,67.2));sq=box(53.9,63.1,65.3,71.1);sq=sq.buffer(-1.3).buffer(1.3);lo=sq.union(_d(4.75,64,(60,67))).buffer(.5).buffer(-1.).buffer(.5).intersection(inn)
+    tl=box(66.9,40,99,99).intersection(inn).buffer(-2.6).buffer(2.6);tb=_d(5.1,64,(73.2,66.6)).intersection(tl.buffer(-.4))
+    H=m(2.6)
+    kit.panel('headlamp',H,h.buffer(.35),'housing',holes=[hi,lo,tb],out=FO,r=0,rim=1.2,bev=.15,step=1.6,seg=.5)
+    W=h.buffer(.25);W=Polygon(W.exterior);q=np.array([W.exterior.interpolate(t).coords[0] for t in np.arange(0,W.length,.7)])
+    kit.grid('headlamp_frame',np.array([m(d)(q[:,0],q[:,1]) for d in(-.02,1.6,3.4)]),'black',mirror=True,closeu=True,flip=W.exterior.is_ccw)
+    kit.panel('headlamp_high_reflector',bowl(m(3.),hi,3.4,3.4,(50,67.2)),hi.buffer(.15),'chrome',out=FO,r=0,rim=0,step=.45)
+    kit.panel('headlamp_low_reflector',bowl(m(3.),lo,4.2,4.2,(60,67),.22),lo.buffer(.15),'chrome',out=FO,r=0,rim=0,step=.32)
+    yh=m(0)(np.array([50.]),np.array([67.2]))[0,1];yl=m(0)(np.array([60.]),np.array([67.]))[0,1];yt=m(0)(np.array([73.2]),np.array([66.6]))[0,1]
+    tube('headlamp_high_bulb',(50,67.2),.95,yh+3.6,yh+6.6,'steel');tube('headlamp_low_bulb',(60,67),1.1,yl+3.2,yl+7.4,'steel')
+    kit.panel('headlamp_low_ring',lambda u,v:np.stack([u,np.full(np.shape(u),yl+6.),v],-1),_d(2.1,48,(60,67)),'black',holes=[_d(1.5,48,(60,67))],out=FO,r=0,rim=.5,bev=.08,step=.6)
+    kit.panel('turn_signal_reflector',bowl(m(3.),tb,3.4,4.,(73.2,66.6),.12,1.1),tb.buffer(.15),'chrome',out=FO,r=0,rim=0,step=.45)
+    tube('turn_signal_bulb',(73.2,66.6),2.1,yt+3.2,yt+6.6,'amber',.7)
+    hl=hi.intersection(box(0,0,50.2,99)).buffer(-.05);ribs('headlamp_high_lens',m(2.5),hl,'ribbed')
+    ribs('headlamp_low_lens',m(2.5),lo.intersection(box(0,0,57,99)).buffer(-.05),'ribbed')
+    ribs('turn_signal_front',m(1.5),tl.buffer(-.1),'ribbed',per=.55,amp=.13)
 def plates():
     for n,s,z,x,L in(('plate_front',-1,45.2,0,['xfront','xbmptrm','xopen']),('plate_rear',1,84.3,0,['xhatch'])):
         y=min if s<0 else max;g=ray(L,s)(0);X,Z=np.meshgrid(np.linspace(0,26,14),np.linspace(z-5.7,z+5.7,9));Y=y(g(X.ravel(),Z.ravel())[:,1])+s*.9

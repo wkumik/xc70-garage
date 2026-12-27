@@ -95,7 +95,7 @@ Outside done to a first version: body, cladding, arches, wheels, tyres, grille, 
 Issue #16 is open with no answer yet.
 
 ## To do
-- [ ] Headlamps: clear cover, dark housing, round high beam inboard, wide low beam, ribbed indicator with amber bulb
+- [x] Headlamps: clear cover, dark housing, reflectors, ribbed indicator (sizes off the front scan view)
 - [ ] Lower front bumper: slanted struts beside the intake, scooped fog lamp recesses, lower panel; beige strip under the intake
 - [ ] Dark liner so the cabin and tail lamp insides don't show
 - [ ] Wheels: spoke tips meet the rim, larger centre cap

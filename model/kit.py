@@ -6,7 +6,7 @@ import shapely
 from shapely.geometry import Polygon,LineString,Point
 MAT={'paint':((.40,.355,.285),.55,.32,1),'plastic':((.035,.035,.042),0,.55,1),'glass':((.012,.016,.018),0,.05,1),'windscreen':((.05,.065,.065),0,.05,.45),
 'black':((.008,.008,.009),0,.45,1),'chrome':((.75,.75,.77),1,.15,1),'red':((.45,.008,.012),0,.12,1),'clear':((.42,.43,.45),.3,.1,1),'amber':((.8,.25,.03),0,.2,1),
-'tyre':((.018,.018,.019),0,.85,1),'rim':((.36,.36,.38),.8,.33,1),'white':((.8,.8,.8),0,.4,1),'steel':((.3,.3,.31),.9,.4,1),'lens':((.10,.11,.12),0,.06,1),'cover':((.85,.88,.9),0,.03,.16),'blue':((.01,.02,.2),0,.3,1)}
+'tyre':((.018,.018,.019),0,.85,1),'rim':((.36,.36,.38),.8,.33,1),'white':((.8,.8,.8),0,.4,1),'steel':((.3,.3,.31),.9,.4,1),'lens':((.10,.11,.12),0,.06,1),'cover':((.55,.58,.6),0,.03,.10),'housing':((.045,.047,.052),.2,.38,1),'ribbed':((.62,.65,.68),0,.08,.26),'ribdark':((.03,.032,.036),0,.2,.55),'blue':((.01,.02,.2),0,.3,1)}
 def mat(n):
     m=bpy.data.materials.get('xc70_'+n)
     if m is None:
@@ -16,7 +16,7 @@ def mat(n):
         b=next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED')
         b.inputs['Base Color'].default_value=(*c,1);b.inputs['Metallic'].default_value=me;b.inputs['Roughness'].default_value=r;b.inputs['Alpha'].default_value=a
         if n=='paint':b.inputs['Coat Weight'].default_value=.6;b.inputs['Coat Roughness'].default_value=.05
-        if a<1:m.surface_render_method='BLENDED'
+        if a<1:m.surface_render_method='BLENDED';m.use_backface_culling=True
         m.diffuse_color=(*c,a)
     return m
 def coll():
