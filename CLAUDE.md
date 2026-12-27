@@ -103,6 +103,7 @@ Issue #16 is open with no answer yet.
 - [ ] Check the seam between bumper and arch
 - [ ] Wheel centre height into `measurements.txt` (about 32.8 cm from the scan)
 - [ ] Battery area: needs photos
+- [ ] Likely second job: Haldex pump and filter (owner thinks the pump is broken; test before buying). Needs underside photos
 - [ ] GLB export, data files, battery guide, README with credit
 
 ## Photos wanted

@@ -28,7 +28,14 @@ Listings disappear. Look at them again when the engine work starts.
   opened, 15 photos on page 1. Angle gear, propshaft joint, drive shaft, front knuckle, exhaust. **Best match for this car.** Petrol engine likely.
 - [Rear subframe out, 2006 XC70](https://www.matthewsvolvosite.com/forums/viewtopic.php?t=102024): opened, 33 pictures, mostly bushings and tools
 - [Haldex pump and filter, 2007 XC70](https://www.matthewsvolvosite.com/forums/viewtopic.php?t=107666): opened, 10 photos.
-  A later Haldex version, so for position only.
+  **For the likely pump job on this car.** One supplier sells the same pump for generations 2 and 3.
+
+## Haldex pump (owner thinks theirs is broken, not tested yet)
+Search results only, pages not opened:
+- [Pump, generations 2 and 3](https://www.haldexrepairs.co.uk/shop/pumps/volvo-30783079-and-8689664-generation-2-and-3-haldex-pump-s40-s60-s80-v50-v70-xc70-xc90/): Volvo 30783079 / 8689664, filter 30787687
+- [Pump replacement thread](https://www.matthewsvolvosite.com/forums/viewtopic.php?t=103895): propshaft and Haldex flange come off first
+- [2004 XC70 AWD not working](https://www.matthewsvolvosite.com/forums/viewtopic.php?t=87825&start=10)
+- Sources disagree whether a 2004 car is generation 2 or 3. Read the label on the control unit (DEM).
 
 ## No use
 - volvohowto.com: guide pages return an empty demo page
