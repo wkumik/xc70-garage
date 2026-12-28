@@ -27,7 +27,8 @@ import kit
 from parts import ARCH_R
 REPLACES=('b_xbmpr','b_xbmprb','b_xbmprtrm','b_xbrklt','b_xbklt','b_xwprbse','b_xwblade','b_xsmarm','b_xpivot','b_xwpra')   # the gap sheets b_whitexgaps and b_greenxgaps are read, then removed, by areas/body.py
 for n,m in dict(lamp_red=((.22,.002,.006),0,.06,.55),lamp_clear=((.55,.57,.6),0,.05,.16),lamp_silver=((.27,.27,.29),.75,.25,1),lamp_red_ribs=((.42,.012,.012),.3,.28,1),
-    lamp_red_solid=((.40,.006,.010),0,.25,1),lamp_dark=((.02,.018,.02),0,.6,1),sensor=((.62,.63,.65),0,.35,1),label=((.72,.73,.75),0,.45,1),cast_iron=((.05,.045,.043),.3,.6,1)).items():kit.MAT.setdefault(n,m)
+    lamp_red_solid=((.40,.006,.010),0,.25,1),lamp_red_deep=((.10,.001,.002),0,.05,.64),lamp_red_ribs_deep=((.16,.003,.004),.22,.28,1),
+    lamp_red_solid_deep=((.14,.002,.003),0,.24,1),lamp_dark=((.02,.018,.02),0,.6,1),sensor=((.62,.63,.65),0,.35,1),label=((.72,.73,.75),0,.45,1),cast_iron=((.05,.045,.043),.3,.6,1)).items():kit.MAT.setdefault(n,m)
 OUT=(0,330,60);U0=80.
 I=lambda x,X,Y:np.interp(x,X,Y)
 def sm(a,b,x):t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
@@ -166,7 +167,7 @@ def frame(mp,u,v):
     p=mp(np.array([u]),np.array([v]))[0];n=kit.normal(mp,np.array([[u,v]]),.3)[0];n*=np.sign(n@(p-np.array(OUT)));return p,n
 def disc(c,r,n=36):a=np.arange(n)/n*2*np.pi;return Polygon(np.c_[c[0]+r*np.cos(a),c[1]+r*np.sin(a)])
 def ux(x,z):return x*U0/corner(z)[0]
-HATCH=[(0,61.6),(20,61.6),(34,61.6),(48,61.8),(56,62.2),(61.5,62.9),(64.2,64.2),(65.8,66.2),(66.6,68.6),(66.95,71.2),(67.1,74.1)]
+HATCH=[(0,62.05),(20,62.05),(34,62.05),(48,62.2),(56,62.55),(61.5,63.2),(64.2,64.4),(65.8,66.3),(66.6,68.6),(66.95,71.2),(67.1,74.1)]
 TOP=[(70,74.1),(75,74.1),(79,74.1)]
 def outline():
     R=[(ux(x,z),z) for x,z in HATCH+TOP];uy=lambda y,z:U0+corner(z)[1]-y
@@ -190,7 +191,7 @@ def build_bumper():
         u,v=on(bumper,69.8*s,49.1);S[sf]=(bumper,u,v);P=P.difference(disc((u,v),1.42))
     eu,ev=on(bumper,-58.2,43.4);lid=kit.rnd(box(eu-3.9,ev-3.,eu+3.9,ev+3.),.8);P=P.difference(lid.buffer(.12))
     hz=lambda a:sm(69.5,67.5,abs(a[:,0]))*sm(60.6,61.4,a[:,1])                                                                    # 1 along the tailgate
-    bev=lambda a:.3+.75*hz(a)*sm(72,63,a[:,1])-.16*np.isclose(shapely.distance(shapely.points(a),shapely.LineString(lid.exterior.coords)),.2,atol=.35)
+    bev=lambda a:.3+.25*hz(a)*sm(72,63,a[:,1])-.16*np.isclose(shapely.distance(shapely.points(a),shapely.LineString(lid.exterior.coords)),.2,atol=.35)
     rim=lambda a:2.2+hz(a)*np.clip(7.2-(a[:,1]-61.6)*.5,1.5,7.2)
     vs=np.r_[np.arange(28.6,46,1.25),46.6,48.2,49.4,50.,50.35,50.7,51.2,52.1,52.9,53.3,53.6,53.9,54.3,55.2,56.6,58,59.4,60.8,62.2,np.arange(63.6,74,1.4)]
     us=lines(-146,146,1.8,((-89,-71,1.0),(71,89,1.0)));us=np.array(sorted([*us,-80.35,-79.65,79.65,80.35]))
@@ -208,9 +209,9 @@ def build_bumper():
         p,n=frame(mp,u,v);nm='parking_sensor_'+('inner' if k[0:1]=='i' else 'outer')+('_r' if k.endswith('_r') else '')
         V,F=turned([(1.5,-1.6),(1.5,-.5),(1.12,-.5),(1.12,-.42),(1.04,-.34),(.8,-.3),(.01,-.28)],p,n,36);kit.obj(nm,V,F,['black','sensor' if k[0:1]=='i' else 'plastic'],mi=[0]*36*2+[1]*36*4)
         outward(nm)
-    # dark sheet behind the slot between bumper and tailgate
-    X=np.linspace(-66,66,34);xx=abs(X);Y=I(xx,[0,40,60,66],[366.6,366.2,365,364.]);G=np.array([np.stack([X,Y,np.full(34,66.)],1),np.stack([X,Y,np.full(34,60.)],1)]);kit.grid('rear_bumper_gap_lining',G,'black')
-    G=np.array([np.stack([X,Y+d,np.full(34,60.2)],1) for d in(-.2,9.)]);kit.grid('rear_bumper_shelf',G,'plastic')
+    # dark sheet behind the slot between bumper and tailgate (raised shelf narrows the dark slot)
+    X=np.linspace(-66,66,34);xx=abs(X);Y=I(xx,[0,40,60,66],[368.0,367.6,366.4,365.2]);G=np.array([np.stack([X,Y,np.full(34,65.5)],1),np.stack([X,Y,np.full(34,60.8)],1)]);kit.grid('rear_bumper_gap_lining',G,'black')
+    G=np.array([np.stack([X,Y+d,np.full(34,61.15)],1) for d in(-.2,8.5)]);kit.grid('rear_bumper_shelf',G,'plastic')
     outward('rear_bumper_gap_lining');b=bpy.data.objects['rear_bumper_shelf'].data
     if b.polygons[0].normal.z<0:b.flip_normals()
 
@@ -263,11 +264,11 @@ def build_lamps():
         for h in holes:P=P.difference(h)
         a,b,c,d=P.bounds;sheet(n,lamp(.04),P,m,lines(a+.5,c-.3,1.05),lines(b+.6,d-.3,1.5),.22,1.1,r=r,mirror=True,seg=.7,out=LO,near=.35)
     Q=lambda a,b:Polygon([(.2,a),(19.85,a),(19.85,b),(.2,b)]);win=kit.rnd(box(.55,116.6,11.6,126.4),1.1)
-    lens('tail_lamp_indicator_lens',Q(74.9,82.25),'lamp_clear');lens('tail_lamp_lower_lens',Q(82.4,105.45),'lamp_red');lens('tail_lamp_upper_lens',Q(105.95,144.4),'lamp_red',1.2,[win.buffer(.07)]);lens('tail_lamp_reversing_lens',win.buffer(-.05),'lamp_clear',0)
-    # closed dark case: walls from the edge of the lens to a back, 3.4 cm in
-    n=60;e=[(0.02,z) for z in np.linspace(74.6,144.8,n)]+[(u,144.8) for u in np.linspace(1,19,12)]+[(19.98,z) for z in np.linspace(144.8,74.6,n)]+[(u,74.6) for u in np.linspace(19,1,12)];e=np.array(e)
-    G=np.array([lamp(d)(e[:,0],e[:,1]) for d in(.5,.14,.7,3.6)]);G[0]=lamp(.5)(*(e+(np.array([10,110])-e)*np.array([.022,.006])).T);kit.grid('tail_lamp_case',G,'lamp_dark',mirror=True,closeu=True)
-    g=np.meshgrid(np.linspace(0,20,16),np.linspace(74.6,144.8,40));B=lamp(3.5)(g[0],g[1]);kit.grid('tail_lamp_case_back',B,'lamp_dark',mirror=True,flip=True)
+    lens('tail_lamp_indicator_lens',Q(74.9,82.25),'lamp_clear');lens('tail_lamp_lower_lens',Q(82.4,105.45),'lamp_red_deep');lens('tail_lamp_upper_lens',Q(105.95,144.35),'lamp_red_deep',1.2,[win.buffer(.07)]);lens('tail_lamp_reversing_lens',win.buffer(-.05),'lamp_clear',0)
+    # closed dark case: rounded top matches tail_lamp_upper_lens (removes stray tabs at top corners)
+    cp=kit.rnd(box(.08,74.7,19.92,144.22),1.15);L_c=LineString(cp.exterior.coords);e=np.array([L_c.interpolate(t,normalized=True).coords[0] for t in np.linspace(0,1,144,endpoint=False)])
+    G=np.array([lamp(d)(e[:,0],e[:,1]) for d in(.5,.16,.7,3.6)]);G[0]=lamp(.5)(*(e+(np.array([10,110])-e)*np.array([.022,.006])).T);kit.grid('tail_lamp_case',G,'lamp_dark',mirror=True,closeu=True)
+    g=np.meshgrid(np.linspace(.4,19.6,16),np.linspace(75.0,143.6,40));B=lamp(3.5)(g[0],g[1]);kit.grid('tail_lamp_case_back',B,'lamp_dark',mirror=True,flip=True)
     def bar(z,n,m='lamp_dark'):
         u=np.linspace(0.1,19.9,24);G=np.array([lamp(d)(u,np.full(24,q)) for d,q in((3.5,z-.12),(.5,z-.12),(.5,z+.12),(3.5,z+.12))]);kit.grid(n,G,m,mirror=True,flip=True)
     bar(82.32,'tail_lamp_divider_indicator','lamp_silver');bar(105.7,'tail_lamp_divider_middle')
@@ -276,11 +277,11 @@ def build_lamps():
         a,b,c,e=P.bounds;w=(lambda u,v:np.clip((np.minimum(v-b,e-v)-.45)/.75,0,1) if ax==0 else np.clip((np.minimum(u-a,c-u)-.35)/.5,0,1));f=(lambda u,v:w(u,v)*amp*np.cos(2*np.pi*(u if ax==0 else v)/per)) if per else None   # ribs run out towards a straight border
         us=lines(a+.2,c-.1,per/4 if per and ax==0 else 1.2);vs=lines(b+1.2,e-1.2,(e-b-2.4)/max(1,round((e-b-2.4)/2.6))) if per and ax==0 else lines(b+.2,e-.1,per/4 if per else 2.2);sheet(n,lamp(d,f),P,m,us,vs,.12,rim,r=r,mirror=True,seg=.5 if per else .8,out=LO,near=.1,nr=1)
     refl('tail_lamp_reflector_indicator',box(.6,75.3,13.2,81.9),1.5,'lamp_silver',1.,.2);refl('tail_lamp_reflector_indicator_side',box(13.5,75.3,19.4,81.9),1.3,'lamp_silver')
-    refl('tail_lamp_reflector_brake',box(.8,83.2,12.8,93.4),1.7,'lamp_red_ribs',1.,.2);refl('tail_lamp_reflector_tail',box(.8,93.9,12.8,103.4),1.7,'lamp_red_ribs',1.,.2)
-    refl('tail_lamp_side_reflector',box(14.2,84.2,19.2,97.),.6,'lamp_red_solid')
-    refl('tail_lamp_reflector_fog',box(.8,107.,12.2,115.6),1.7,'lamp_red_ribs',1.,.2)
+    refl('tail_lamp_reflector_brake',box(.8,83.2,12.8,93.4),1.7,'lamp_red_ribs_deep',1.,.2);refl('tail_lamp_reflector_tail',box(.8,93.9,12.8,103.4),1.7,'lamp_red_ribs_deep',1.,.2)
+    refl('tail_lamp_side_reflector',box(14.2,84.2,19.2,97.),.6,'lamp_red_solid_deep')
+    refl('tail_lamp_reflector_fog',box(.8,107.,12.2,115.6),1.7,'lamp_red_ribs_deep',1.,.2)
     refl('tail_lamp_reflector_reversing',win.buffer(-.15),1.4,'lamp_silver',.7,.10,rim=1.5)
-    refl('tail_lamp_reflector_upper',box(6.2,128.2,12.2,141.),1.7,'lamp_red_ribs',.9,.13,1)
+    refl('tail_lamp_reflector_upper',box(6.2,128.2,12.2,141.),1.7,'lamp_red_ribs_deep',.9,.13,1)
 
 # ---------------------------------------------------------------- tow bar
 def build_towbar():
@@ -303,7 +304,9 @@ def build_towbar():
 
 # ---------------------------------------------------------------- rear wiper, badges, handle
 def glass(x,z):return I(abs(np.asarray(x,float)),[0,20,40,55,62],[368.4,368.35,367.3,366.2,365.5])-np.clip(np.asarray(z,float)-103,0,40)*.17
-def tail(x,z=80):return np.clip(np.asarray(z,float)-65,0,5)*.09*(np.asarray(z,float)<74)+I(abs(np.asarray(x,float)),[0,20,40,50,60,64],[368.9,368.9,368.35,367.75,366.9,366.55])
+def tail(x,z=80):
+    zz=np.asarray(z,float);dy=1.6*sm(96.,62.,zz)   # matches lower-tailgate rearward shift in rear_extras.py
+    return dy+np.clip(zz-65,0,5)*.09*(zz<74)+I(abs(np.asarray(x,float)),[0,20,40,50,60,64],[368.9,368.9,368.35,367.75,366.9,366.55])
 def build_wiper():
     g=lambda x,z,d:(x+I(x,[-37,-4],[0,1.6]),float(glass(x,z))+d,z+.8)
     solid('wiper_rear_pivot',[turned([(1.9,-.6),(1.9,.35),(1.6,.6),(1.05,.7),(1.05,1.6),(.01,1.6)],g(-1.2,102.4,0),(0,1,.08),32)],'black')

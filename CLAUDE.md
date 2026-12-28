@@ -95,7 +95,7 @@ Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
 ## State (2026-12-28)
-529 objects, 789,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
+583 objects, 820,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
 
 | Area | State |
 |---|---|
@@ -108,6 +108,7 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `engine_head` | first version by Gemini: head, cam cover, intake, 5 injectors, fuel rail and pipes, glow plugs, harness; also estimates |
 | `engine_cover`, `engine_extras` | by Gemini: cover with VOLVO lettering; belt, pulleys, heat shields; estimates |
 | `cooling` | radiator, A/C condenser, intercooler, fan and shroud, hoses; made by a helper; **all estimates**, none of it visible in the photos |
+| `rear_extras` | by Gemini, runs after `body`: exhaust (muffler, tail pipe, tip), third brake light, tailgate glass edge and position fixes; estimates |
 | `bonnet` | open at 55 degrees (`OPEN_DEG`, 0 closes it): frame, pad, clips, striker, hinges, gas struts; estimates, frame under the pad invented. Runs after `body`; `areas.live` rebuilds `body`, so re-run `bonnet` after it |
 | battery, interior | not started, need photos |
 
@@ -117,8 +118,7 @@ Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car
 - [ ] Battery area, then its guide
 - [ ] Engine: engine label for the code; a shot with a tape for scale; cowl seal shows as a bare rod with the bonnet open; closed bonnet frame touches the headlamps at the front corners
 - [ ] Correct the Haldex area from underside photos; find out if it is generation 2 or 3 (label on the control unit)
-- [ ] Rear: small stray tabs on top of the tail lamps; top edge of the tailgate glass is wavy; tailgate 1.5 to 2 cm too far forward;
-      dark slot under it too wide; lamp red a bit bright; exhaust tip and third brake light missing
+- [x] Rear lamp tabs, tailgate glass edge and position, slot, lamp red, exhaust tip, third brake light (Gemini, 2026-12-28)
 - [ ] Rear arch should run down to the bumper's lower edge; kink at the bumper corner; claddings 2 cm apart at the sill
 - [ ] Front: grille and plate corners should be round; front plate 0.9 cm too far back; fog lamp glass is plain
 - [ ] Wheels: no hub behind the disc; thin bright ring between disc and rim; drive shafts pass through the wheel wells
