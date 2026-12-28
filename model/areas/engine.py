@@ -37,6 +37,8 @@ APRON_Z=72.8                 # ledge on top of the inner wing, level with the wh
 SCUTTLE_Y=20.                # front face of the wall under the cowl
 LC_Z=69.5                    # top of the lock carrier
 ENG=(-17.,-12.)              # engine centre x, y (offset to the right, gearbox on the left)
+ENGINE_AT=(-14.3,-3.75,40.8) # crank axis under cylinder 3: x and y of the injectors (photos 135652, 135654, 135721),
+                             # deck (crank + 24.2) at the head's base z 65; estimate until a tape on the car
 COVER=(-42.,16.,-32.,4.)     # engine cover x0,x1,y0,y1 in plan
 COVER_TOP=(81.,73.)          # its top at the rear and at the front edge (slopes down forward)
 FUSE=(37.,-9.)               # fuse box centre
@@ -85,7 +87,6 @@ def lock_carrier():
 
 def engine():
     ex,ey=ENG
-    put('engine_block',[prism(rr(24,14,3,(ex,ey)),(0,0,38),X,Y,33,.6)],'alu_dirty')
     put('engine_head',[prism(rr(23,12,2,(ex,ey-1)),(0,0,65),X,Y,6,.5)],AL)     # placeholder until engine_head.py
     x0,x1,y0,y1=COVER;rt,ft=COVER_TOP
     P=box(x0,y0,x1,y1).difference(box(x1-7,y0-1,x1+1,y0+12)).buffer(-4).buffer(4)       # front-left corner cut back for the intake hose
@@ -95,23 +96,23 @@ def engine():
     cz=lambda q:float(shell(np.array([[0,q,9.]]))[0,2])
     c=(-33.,-12.,cz(-12)-.8)
     put('oil_filler_cap',[rev([(4.1,0),(4.1,1.4),(3.8,1.9),(1,2)],c,Z,40)]+[prism(box(-3.2,-.5,3.2,.5),(c[0],c[1],c[2]+1.9),X,Y,1.1,.15)],PL)
-    put('gearbox',[rev([(15.5,0),(16.5,1.5),(15,9),(11.5,17),(10,27)],(ex+25,ey+2,47),X,40)],AL)
+    put('gearbox',[rev([(15.5,0),(16.5,1.5),(15,9),(11.5,17),(10,27)],(ENGINE_AT[0]+26.5,ENGINE_AT[1],ENGINE_AT[2]),X,40)],AL)   # bell face on the block's flange, on the crank axis
 
 def right_side():
     # coolant expansion tank and its cap
-    put('coolant_expansion_tank',[prism(rr(11,7,3.5,(-50,-6)),(0,0,68),X,Y,11,1.2)],'tank')
+    put('coolant_expansion_tank',[prism(rr(7,7,3.5,(-54,-6)),(0,0,68),X,Y,11,1.2)],'tank')     # inner side -47, clear of the timing belt cover (estimate)
     g=Point(0,0).buffer(4.4,quad_segs=10).union(box(-.9,-4.6,.9,4.6)).union(box(-4.6,-.9,4.6,.9))
     put('coolant_cap',[prism(g,(-47,-7,79),X,Y,2.4,.35)],'cap_green')
     # power steering reservoir
-    put('power_steering_reservoir',[prism(rr(10,3.4,2.4,(-50,-18.5)),(0,0,67),X,Y,8.5,.8)],CB)
-    put('power_steering_cap',[cyl(2.9,0,2.4,(-42.5,-18.5,75.5),Z,28,.3)],CB)
+    put('power_steering_reservoir',[prism(rr(5,3.4,2.4,(-53,-18.5)),(0,0,67),X,Y,8.5,.8)],CB)
+    put('power_steering_cap',[cyl(2.9,0,2.4,(-51,-18.5,75.5),Z,28,.3)],CB)
     # engine control unit box at the front right corner; Volvo's belt exchange sticker and the belt warning are on its lid
-    put('ecm_box',[prism(rr(8,11,2.2,(-52,-38)),(0,0,50),X,Y,23.5,.8)],CB)
-    put('ecm_box_sticker',[prism(rr(3,4.5,.3,(-51,-33)),(0,0,73.5),X,Y,.06,0)],'sticker_white')
-    put('ecm_box_warning',[prism(rr(3.8,2.4,.3,(-51,-44)),(0,0,73.5),X,Y,.06,0)],'sticker_yellow')
+    put('ecm_box',[prism(rr(4.15,11,2.2,(-53.35,-38)),(0,0,50),X,Y,23.5,.8)],CB)     # -57.5..-49.2: between the inner wing and the belt drive, as in photo 135631; narrower than it looks there (estimate)
+    put('ecm_box_sticker',[prism(rr(3,4.5,.3,(-53.35,-33)),(0,0,73.5),X,Y,.06,0)],'sticker_white')
+    put('ecm_box_warning',[prism(rr(3.6,2.4,.3,(-53.35,-44)),(0,0,73.5),X,Y,.06,0)],'sticker_yellow')
     # upper timing belt cover, standing at the right end of the engine between the box and the head (photo 135727)
     P=Polygon([(0,0),(21,0),(21,23.5),(17,29.5),(4,29.5),(0,25.5)]).buffer(-2).buffer(2)
-    put('timing_belt_cover',[prism(P,(-41.5,-22,46),Y,Z,4.5,.6)],CB)
+    put('timing_belt_cover',[prism(P,(ENGINE_AT[0]-26.5-5.6,-22,46),Y,Z,4.5,.6)],CB)   # 1.1 cm off the block's timing face for the sprockets
     # washer fluid filler at the front corner
     d=hx.unit((.15,-.35,1.));c=np.array((-58.,-52.,60.))
     put('washer_filler_neck',[cyl(2.,0,9,c,d,24,.2)],'tank')
@@ -140,9 +141,11 @@ def parts():
     """Parts from model/lib, placed in the car. Positions are estimates until photos of the engine's front and underside."""
     import lib
     # starter: on the bell housing at the engine's front, under the intake manifold, pinion into the gearbox (+x), solenoid up
-    lib.place('starter_motor',(8,-31,45),rz=180)
+    lib.place('starter_motor',(12.2,-31,45),rz=180)                    # moved with the gearbox's bell face
     # alternator: where the old placeholder sat, pulley in the belt plane (engine_extras BELT_X -35.4), bracket foot down
-    lib.place('alternator',(-35.4,-35,52))
+    lib.place('alternator',(-46.7,-35,52))     # housing 0.4 cm behind the belt-plane pulleys
+    # the engine itself: block, lower crankcase, crank, rods, pistons (model/lib), on the crank axis ENGINE_AT
+    for n in ('engine_block','lower_crankcase','crank_drive'):lib.place(n,ENGINE_AT)
 
 def build():
     structure();lock_carrier();engine();right_side();left_side();parts()

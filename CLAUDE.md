@@ -117,7 +117,7 @@ Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
 ## State (2026-12-28)
-583 objects, 820,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
+730 objects, 1,140,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
 
 | Area | State |
 |---|---|
@@ -127,6 +127,7 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `body` | done: doors, bonnet, tailgate, glass, mirrors, rails split into named parts |
 | `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
 | `engine` | first version from 19 phone photos, **no tape in any shot, sizes estimated** from strut towers and known neighbours: strut towers and brace, lock carrier, cover, coolant and steering tanks, ECM box (front right, not the battery), timing belt cover, fuse box, air box, intake ducts; alternator from `model/lib` (Bosch 0 124 525 060, breakers' photos, scaled from the 6PK pulley; turn on the engine estimated) |
+| engine parts in `model/lib` | block, lower crankcase, crankshaft, rods, pistons, placed by `ENGINE_AT` in `engine.py` (crank axis under the injectors of cylinder 3); belt drive, gearbox, ECM box, tanks moved to fit. **Position is an estimate.** Known faults: starter pinion meets no ring gear, dipstick floats in front of the block, head 9 cm shorter than the block, ECM box too narrow |
 | `engine_head` | first version by Gemini: head, cam cover, intake, 5 injectors, fuel rail and pipes, glow plugs, harness; also estimates |
 | `engine_cover`, `engine_extras` | by Gemini: cover with VOLVO lettering; belt, pulleys, heat shields; estimates |
 | `cooling` | radiator, A/C condenser, intercooler, fan and shroud, hoses; made by a helper; **all estimates**, none of it visible in the photos |

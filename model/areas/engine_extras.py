@@ -53,13 +53,13 @@ M('steel_pipe',((.32,.32,.31),.88,.32,1))
 AL,AD,HS,FS,BR,CV,CS,CB,BO,BT,DR,RB,SP='alu_cast','alu_dirty','heat_shield','foil_shield','belt_rubber','cover_volvo','cover_sub','cover_black','bolt','brake_tank','dot4_ring','rubber','steel_pipe'
 
 # ---- positions (cm, estimates matched to engine.py & 135727) ----
-BELT_X=-35.4                   # serpentine belt mid-plane (aligns with alternator pulley x -37.5..-34)
-PS_POS=(-36.66,-32.9,61.85)    # lib/power_steering_pump origin (pulley groove centre x_local=1.26 -> x=-35.40)
+BELT_X=-47.3                   # serpentine belt mid-plane: crank damper outboard of the timing belt cover (engine.ENGINE_AT, block end -40.8)
+PS_POS=(-48.56,-32.9,61.85)    # lib/power_steering_pump origin (pulley groove centre x_local=1.26 -> x=-35.40)
 PS_PULLEY=(PS_POS[1],PS_POS[2],6.8) # (y, z, outer R=6.8 cm; 6PK groove root r=6.27, crest r=6.56)
 IDLER_PULLEY=(-41.0,56.0,2.75) # smooth bright steel idler/tensioner pulley (clears 6.8 cm PS pulley, alternator & AC)
-ALT_PULLEY=(-35.0,52.0,3.0)    # matches engine.py alternator (-26,-35,52), r 3.0
-AC_PULLEY=(-42.8,47.8,4.9)     # lower-front A/C compressor clutch pulley
-CRANK_PULLEY=(-22.8,46.2,6.3)  # lower crankshaft harmonic balancer pulley
+ALT_PULLEY=(-35.0,52.0,3.0)    # matches engine.py alternator (-47.3,-35,52), r 3.0
+AC_PULLEY=(-47.0,39.5,4.9)     # lower-front A/C compressor clutch pulley, below the alternator (estimate)
+CRANK_PULLEY=(-3.75,40.8,6.3)  # crankshaft damper pulley, on the crank axis (engine.ENGINE_AT)
 
 # Matches engine.py COVER=(-42.,16.,-32.,4.), COVER_TOP=(81.,73.)
 def _cover_top_z(y):
@@ -206,23 +206,25 @@ def power_steering_hoses():
     clip_c=(px-2.35,py-3.50,pz+9.95)   # (-39.01, -36.40, 71.80): centre of bracket C-clip (r_in=1.46 cm)
     stub_tip=(px+8.90,py-7.72,pz-1.30) # (-27.76, -40.62, 60.55): suction stub tip on pump
     out_pt=(px+6.10,py-4.90,pz+2.75)   # (-30.56, -37.80, 64.60): outlet port face on pump
+    DX=px-(-36.66)                     # the pump moved out with the belt plane when the real engine went in; hoses follow
+    sh=lambda P,w=1.:(P[0]+DX*w,P[1],P[2])
 
     # 1. Power steering suction hose (Volvo OE 30645081, OD 2.2 cm / r 1.1 cm, photo 135727)
     # Exits power_steering_reservoir (-Y), passes between ecm_box and timing_belt_cover, straight through real C-clip,
     # drops cleanly ahead of the pulley & below radiator_upper_hose, and sweeps onto the real suction stub tip.
     suction_pts=[
-        (-45.5,-22.15,69.0),
-        (-45.4,-23.6,69.0),
-        (-43.8,-25.4,69.6),
-        (-41.4,-28.4,70.7),
-        (-39.4,-31.8,71.6),
+        (-50.0,-22.15,69.0),
+        (-49.9,-23.6,69.0),
+        (-48.3,-25.4,69.6),
+        sh((-41.4,-28.4,70.7),.5),
+        sh((-39.4,-31.8,71.6),.8),
         (clip_c[0],clip_c[1]+1.8,clip_c[2]),
         clip_c,
         (clip_c[0],clip_c[1]-1.8,clip_c[2]),
-        (-38.4,-41.4,69.8),
-        (-36.4,-43.4,65.8),
-        (-33.5,-44.0,60.6),
-        (-29.5,-43.6,59.5),
+        sh((-38.4,-41.4,69.8),1),
+        sh((-36.4,-43.4,65.8),1),
+        sh((-33.5,-44.0,60.6),1),
+        sh((-29.5,-43.6,59.5),1),
         (stub_tip[0],stub_tip[1]-1.8,stub_tip[2]-.15),
         (stub_tip[0],stub_tip[1]-.08,stub_tip[2]),
     ]
@@ -230,8 +232,8 @@ def power_steering_hoses():
     put('power_steering_suction_hose',[
         sweep(suction_sp,1.1,20)+(0,),
         ring(1.16,1.03,stub_tip[1]-.10,stub_tip[1]+1.95,(stub_tip[0],0,stub_tip[2]),Y,24,.03)+(0,),
-        ring(1.16,.95,-22.25,-21.92,(-45.5,0,69.0),Y,24,.02)+(0,),
-        ring(1.26,1.13,-23.2,-22.5,(-45.5,0,69.0),Y,24,.04)+(1,),
+        ring(1.16,.95,-22.25,-21.92,(-50.0,0,69.0),Y,24,.02)+(0,),
+        ring(1.26,1.13,-23.2,-22.5,(-50.0,0,69.0),Y,24,.04)+(1,),
         ring(1.28,1.16,stub_tip[1]+.60,stub_tip[1]+1.30,(stub_tip[0],0,stub_tip[2]),Y,24,.03)+(1,),
     ],[RB,SP],ang=36)
 
@@ -255,9 +257,9 @@ def power_steering_hoses():
     press_pts=[
         (out_pt[0],out_pt[1]-1.25,out_pt[2]),
         (out_pt[0],out_pt[1]-2.4,out_pt[2]-1.6),
-        (-30.8,-41.0,60.0),
-        (-29.2,-40.6,58.2),
-        (-24.8,-39.4,58.8),
+        sh((-30.8,-41.0,60.0),1),
+        sh((-29.2,-40.6,58.2),0.9),
+        sh((-24.8,-39.4,58.8),0.6),
         (-20.2,-37.4,60.3),
         (-16.0,-35.8,60.8),
         (-13.2,-34.4,58.6),
