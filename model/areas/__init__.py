@@ -38,8 +38,11 @@ def restore():
 def live(*names):
     """rebuild areas in an open Blender: base objects back in, run, then drop the ones that were only needed as input"""
     back=restore()
-    for n in names:run(n)
-    if 'body' not in names:run('body')
+    after=AREAS[AREAS.index('body')+1:]           # these change the body's objects (bonnet hinges the skin), so they go after it
+    for n in names:
+        if n!='body' and n not in after:run(n)
+    run('body')
+    for n in after:run(n)
     for n in back:
         o=bpy.data.objects.get(n)
         if o:bpy.data.objects.remove(o)

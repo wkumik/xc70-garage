@@ -126,12 +126,12 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `rear_end` | done: lamps, bumper, tow bar, badges, wiper |
 | `body` | done: doors, bonnet, tailgate, glass, mirrors, rails split into named parts |
 | `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
-| `engine` | first version from 19 phone photos, **no tape in any shot, sizes estimated** from strut towers and known neighbours: strut towers and brace, lock carrier, cover, coolant and steering tanks, ECM box (front right, not the battery), timing belt cover, fuse box, air box, intake ducts |
+| `engine` | first version from 19 phone photos, **no tape in any shot, sizes estimated** from strut towers and known neighbours: strut towers and brace, lock carrier, cover, coolant and steering tanks, ECM box (front right, not the battery), timing belt cover, fuse box, air box, intake ducts; alternator from `model/lib` (Bosch 0 124 525 060, breakers' photos, scaled from the 6PK pulley; turn on the engine estimated) |
 | `engine_head` | first version by Gemini: head, cam cover, intake, 5 injectors, fuel rail and pipes, glow plugs, harness; also estimates |
 | `engine_cover`, `engine_extras` | by Gemini: cover with VOLVO lettering; belt, pulleys, heat shields; estimates |
 | `cooling` | radiator, A/C condenser, intercooler, fan and shroud, hoses; made by a helper; **all estimates**, none of it visible in the photos |
 | `rear_extras` | by Gemini, runs after `body`: exhaust (muffler, tail pipe, tip), third brake light, tailgate glass edge and position fixes; estimates |
-| `bonnet` | open at 55 degrees (`OPEN_DEG`, 0 closes it): frame, pad, clips, striker, hinges, gas struts; estimates, frame under the pad invented. Runs after `body`; `areas.live` rebuilds `body`, so re-run `bonnet` after it |
+| `bonnet` | open at 55 degrees (`OPEN_DEG`, 0 closes it): frame, pad, clips, striker, hinges, gas struts; estimates, frame under the pad invented. Runs after `body`; `areas.live` always rebuilds `body` and then `bonnet` and `rear_extras` |
 | `interior` | **out of the build** (not in `AREAS`): two scripted dashboards from ad photos were rejected as bad. Wait for the owner's interior photos, then one smooth surface fitted to them. `model/lib/steering_wheel.py` half done (stopped) |
 | battery | not started, need photos |
 

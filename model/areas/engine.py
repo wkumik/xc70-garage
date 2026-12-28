@@ -96,7 +96,6 @@ def engine():
     c=(-33.,-12.,cz(-12)-.8)
     put('oil_filler_cap',[rev([(4.1,0),(4.1,1.4),(3.8,1.9),(1,2)],c,Z,40)]+[prism(box(-3.2,-.5,3.2,.5),(c[0],c[1],c[2]+1.9),X,Y,1.1,.15)],PL)
     put('gearbox',[rev([(15.5,0),(16.5,1.5),(15,9),(11.5,17),(10,27)],(ex+25,ey+2,47),X,40)],AL)
-    put('alternator',[cyl(7,-8,8,(-26,-35,52),X,32,.6),cyl(3,-11.5,-8,(-26,-35,52),X,24,.2)],[AL])
 
 def right_side():
     # coolant expansion tank and its cap
@@ -142,6 +141,8 @@ def parts():
     import lib
     # starter: on the bell housing at the engine's front, under the intake manifold, pinion into the gearbox (+x), solenoid up
     lib.place('starter_motor',(8,-31,45),rz=180)
+    # alternator: where the old placeholder sat, pulley in the belt plane (engine_extras BELT_X -35.4), bracket foot down
+    lib.place('alternator',(-35.4,-35,52))
 
 def build():
     structure();lock_carrier();engine();right_side();left_side();parts()

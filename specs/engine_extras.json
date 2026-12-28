@@ -386,6 +386,63 @@
     }
    ],
    "look": "tape measurement of steel pipe OD (8/10 mm) and Volvo OE part number"
+  },
+  {
+   "name": "alternator",
+   "objs": [
+    "alternator"
+   ],
+   "where": "front right of the engine, pulley in the accessory belt plane; turn about the shaft and bracket side are estimates",
+   "pos_cm": [
+    -35.4,
+    -35.0,
+    52.0
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "length",
+     "axis": "x",
+     "cm": 16.6,
+     "src": "estimate from olx 1021957248/05 at 34 px/cm, scaled from the 6PK pulley (model/lib/alternator.py)"
+    },
+    {
+     "what": "housing diameter",
+     "cm": 11.6,
+     "src": "estimate from olx 1021957248/05 at 34 px/cm"
+    }
+   ],
+   "partno": [
+    {
+     "no": "0124525060",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "olx 1021957248",
+     "fits": "P2 2.4 D5"
+    },
+    {
+     "no": "30658085",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1021957248 (label)",
+     "fits": "P2 2.4 D5"
+    },
+    {
+     "no": "30667787",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1102765649 (label)",
+     "fits": "P2 2.4 D5, same Bosch number"
+    }
+   ],
+   "facts": [
+    {
+     "what": "max current",
+     "value": "140 A",
+     "src": "manual owners-manual-my06-web.pdf p244"
+    }
+   ],
+   "look": "photo of the alternator on the car (from below, front right) for its turn and the bracket; tape on the housing"
   }
  ]
 }
