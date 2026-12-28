@@ -1,0 +1,86 @@
+{
+ "note": "Published sizes in measurements.txt.",
+ "parts": [
+  {
+   "name": "brake_disc_front",
+   "objs": [
+    "brake_disc_front"
+   ],
+   "where": "front hubs",
+   "status": "built",
+   "partno": [],
+   "dims": [
+    {
+     "what": "diameter",
+     "axis": "z",
+     "cm": 30.5,
+     "src": "manual measurements.txt (published spec)"
+    }
+   ],
+   "facts": [],
+   "look": "motostacja tarcze: 288/305/316/320 mm listed for this type; OE number on the disc settles it"
+  },
+  {
+   "name": "brake_disc_rear",
+   "objs": [
+    "brake_disc_rear"
+   ],
+   "where": "rear hubs",
+   "status": "built",
+   "partno": [],
+   "dims": [
+    {
+     "what": "diameter",
+     "axis": "z",
+     "cm": 28.8,
+     "src": "manual measurements.txt (published spec)"
+    }
+   ],
+   "facts": []
+  },
+  {
+   "name": "wheel_bolt",
+   "objs": [],
+   "where": "5 per wheel",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "torque",
+     "value": "140 Nm",
+     "src": "manual owners-manual-my06-web.pdf p156"
+    },
+    {
+     "what": "count",
+     "value": "5 per wheel (catalogue: 5 holes)",
+     "src": "catalogue motostacja brake discs, ktypenr 16845"
+    }
+   ]
+  },
+  {
+   "name": "tyre",
+   "objs": [
+    "wheel_front_tyre"
+   ],
+   "where": "4 corners",
+   "status": "built",
+   "partno": [],
+   "dims": [
+    {
+     "what": "diameter",
+     "cm": 66,
+     "src": "photo DSC03628 (measured in scan)",
+     "axis": "z"
+    }
+   ],
+   "facts": [
+    {
+     "what": "make",
+     "value": "Yokohama Geolandar A/T G015",
+     "src": "photo DSC03632"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "note": "Bulb types from the manual table (p245). The owner says the headlamps are HID with a lens; the MY06 manual lists D2R (reflector xenon). Check the bulb on the car.",
+ "parts": [
+  {
+   "name": "headlamp_xenon",
+   "objs": [],
+   "where": "headlamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "35 W D2R (MY06 table); owner: HID projector",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "headlamp_halogen_low",
+   "objs": [],
+   "where": "headlamp, halogen cars",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "55 W H7",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "headlamp_main_beam",
+   "objs": [],
+   "where": "headlamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "65 W H9",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "front_fog",
+   "objs": [],
+   "where": "bumper",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "55 W H1",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "position_front",
+   "objs": [],
+   "where": "headlamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "5 W W2.1x9.5d (W5W)",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "indicator_front_rear",
+   "objs": [],
+   "where": "headlamp, tail lamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "21 W BAU15s (PY21W)",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "indicator_side",
+   "objs": [],
+   "where": "mirror/wing",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "5 W W2.1x9.5d",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "brake_reverse",
+   "objs": [],
+   "where": "tail lamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "21 W BA15s (P21W)",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "rear_fog",
+   "objs": [],
+   "where": "tail lamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "4 W BAZ15d as printed",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "position_rear",
+   "objs": [],
+   "where": "tail lamp",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "5 W BA15s",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  },
+  {
+   "name": "plate_lamp",
+   "objs": [],
+   "where": "tailgate",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bulb",
+     "value": "5 W SV8.5",
+     "src": "manual owners-manual-my06-web.pdf p245"
+    }
+   ]
+  }
+ ]
+}

@@ -11,6 +11,8 @@ jobs:
         with: {python-version: '3.13'}
       - name: Scripts compile
         run: python -m compileall -q model tools
+      - name: Part specs (every size and part number has a source)
+        run: python tools/specs.py check
       - name: Only scripts, notes and data (no photos, meshes or .blend files)
         run: |
           bad=$(git ls-files | grep -vE '\.(py|md|txt|json|yml)$|^\.gitignore$|^LICENSE$' || true)

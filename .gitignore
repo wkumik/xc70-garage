@@ -19,6 +19,10 @@
 /model/areas/*
 !/model/areas/*.py
 !/model/areas/*.md
+!/specs/
+/specs/*
+!/specs/*.json
+!/specs/*.md
 !/tools/
 /tools/*
 !/tools/*.py

@@ -17,10 +17,26 @@ This is an ongoing project. The owner comes back every few weeks with photos of 
 4. Work out positions first: where each part sits and meets its neighbours, in cm. Then the shapes.
 5. Build a small group of parts at a time in Blender. Scale from known sizes (wheelbase, wheels, battery case, bolt heads).
 6. Render from the same angle as the photo, put them side by side, fix what differs. At least three rounds.
-7. Run the clean build check, update "State" and "To do" here, commit and push.
+7. Run the clean build check and the spec checks, update "State" and "To do" here, commit and push.
 8. Tell the owner what is done and which photos are missing.
 
 Anything not measured or not visible in a photo is an estimate: write it down as one.
+
+## Parts pipeline (specs first, then shapes)
+Every part gets an entry in `specs/<area>.json` before or while it is built: where it sits, sizes, OE and aftermarket
+part numbers, and a source for every number. `tools/specs.py` holds the format.
+1. **Manual**: `python tools/specs.py manual WORDS` finds the page (location drawings: p168 engine bay, p176 battery,
+   p186/188/190 fuse boxes, p155 jacking points, p178-183 bulbs). Facts go in our own words with the page.
+2. **Catalogue**: motostacja.com, type `ktypenr=16845` (XC70 I 295, D5 AWD, D5244T). Cloudflare: use Chrome. Take sizes
+   and OE numbers from the part listing; where it lists several versions, note each with `fits` and let a photo of
+   the part's number settle it.
+3. **OLX**: `python olx-parts/fetch.py` (resumable), `python tools/specs.py olx AREA` lists ads and photo folders.
+   Shape reference only: other people's photos never leave this PC.
+4. **Owner's photos and tape**: the position (`where`, `pos_cm`) and anything measured beat every other source.
+5. Build the part in its area script, named as in `objs`, set `status` to built.
+6. `python tools/specs.py check` (also runs on GitHub), `blender ... -P tools/specs.py -- fit` (model against spec
+   sizes), `python tools/specs.py todo` (what is missing and where to look), `python tools/specs.py report` (specs/README.md).
+Trust order when sources disagree: measured > manual > catalogue > photo > olx > estimate.
 
 ## Folders
 In git: `model/*.py`, `tools/`, the notes. Everything else stays on the PC only (see `.gitignore`, which is an allow list).
@@ -32,6 +48,8 @@ In git: `model/*.py`, `tools/`, the notes. Everything else stays on the PC only 
 | `battery/`, `engine/` | empty, waiting for photos |
 | `model/` | scripts; `xc70_work.blend` is a saved build, `xc70_base.blend` the car before the areas (the tools need it) |
 | `model/areas/` | one script per area of the car, `model/anchors.json` lists where everything sits |
+| `specs/` | one file per area: where each part sits, sizes, part numbers, sources |
+| `olx-parts/` | OLX ad photos by area, `index.md`; others' photos, never in git |
 | `tools/` | checks and renders |
 | `base-models/` | downloaded V70 meshes |
 | `manuals/` | owner's manual, specs, price list, petrol workshop pages |

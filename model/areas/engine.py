@@ -72,6 +72,12 @@ def structure():
 def lock_carrier():
     """black plastic across the front, arms back over the headlamps to the inner wings"""
     P=Polygon([(-42,-81),(42,-81),(52,-73),(64,-55),(64,-47),(57,-47),(47,-62),(40,-70),(-40,-70),(-47,-62),(-57,-47),(-64,-47),(-64,-55),(-52,-73)]).buffer(1.5).buffer(-1.5)
+    for n in ('headlamp','headlamp_frame','headlamp_r','headlamp_frame_r'):     # the arms pass behind the lamps, not through them
+        o=bpy.data.objects.get(n)
+        if o:
+            V=np.array([o.matrix_world@v.co for v in o.data.vertices])*10;V=V[V[:,2]<LC_Z+1.5]
+            if len(V)>2:P=P.difference(shapely.MultiPoint(V[:,:2].tolist()).convex_hull.buffer(.8))
+    P=max(getattr(P,'geoms',[P]),key=lambda g:g.area)
     lc=put('lock_carrier',[prism(P,(0,0,LC_Z-2.),X,Y,2.,.4,4),prism(box(-40,LC_Z-12,40,LC_Z-1),(0,-70,0),X,Z,1.6,.3)],CB)
     put('bonnet_latch',[prism(rr(3.5,2.5,.6),(0,-76,LC_Z),X,Y,3.2,.3),cyl(.6,0,4.5,(0,-76,LC_Z+3),Z,12,.1)],'steel')
     for i,(cx,cy,w,h) in enumerate(((-24,-76,10,3.2),(24,-76,8,3.2),(-50,-60,7,2.6))):

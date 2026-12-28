@@ -1,0 +1,88 @@
+{
+ "note": "Battery sits under the cargo floor (manual p168 item 11, p176). Two versions: cover over the whole battery, or cover on the positive terminal only. Which one this car has: from the battery photos.",
+ "parts": [
+  {
+   "name": "battery",
+   "objs": [
+    "battery"
+   ],
+   "where": "under the cargo floor hatch, held by a lock brace screwed over it and a lower console",
+   "status": "todo",
+   "facts": [
+    {
+     "what": "cold cranking / reserve",
+     "value": "520 A/100 min, 600 A/120 min or 800 A/170 min; 800 A for diesel with parking heater",
+     "src": "manual owners-manual-my06-web.pdf p244"
+    },
+    {
+     "what": "removal order",
+     "value": "ignition off, key out, wait 5 min; brace off, negative off first, lower console off, positive off",
+     "src": "manual owners-manual-my06-web.pdf p176"
+    }
+   ],
+   "dims": [],
+   "partno": [],
+   "look": "label on the battery (photo); motostacja akumulatory for ktypenr 16845 for case size and OE number"
+  },
+  {
+   "name": "battery_lock_brace",
+   "objs": [
+    "battery_brace"
+   ],
+   "where": "across the top of the battery, screwed down",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "hold-down screw torque",
+     "value": "25 Nm (petrol XC70, same body)",
+     "src": "manual lemon-petrol-reference battery pages"
+    }
+   ],
+   "look": "battery photos"
+  },
+  {
+   "name": "battery_lower_console",
+   "objs": [],
+   "where": "holds the battery at its base, screwed to the floor",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [],
+   "look": "battery photos with the battery out"
+  },
+  {
+   "name": "battery_vent_hose",
+   "objs": [],
+   "where": "from the battery to an outlet in the body",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "fitting",
+     "value": "must be connected at the battery and at the body outlet",
+     "src": "manual owners-manual-my06-web.pdf p176"
+    }
+   ],
+   "look": "photo of the hose at both ends"
+  },
+  {
+   "name": "fuse_box_cargo",
+   "objs": [],
+   "where": "cargo area",
+   "status": "todo",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "contents",
+     "value": "reversing lamp 10 A, position/fog/plate/brake LEDs 20 A, tow bar 15 A among others",
+     "src": "manual owners-manual-my06-web.pdf p190"
+    }
+   ],
+   "look": "boot photos"
+  }
+ ]
+}

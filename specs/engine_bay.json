@@ -1,0 +1,171 @@
+{
+ "note": "Layout list from the manual (p168): same positions for every engine. Sides from the owner's photos (engine/).",
+ "parts": [
+  {
+   "name": "coolant_expansion_tank",
+   "objs": [
+    "coolant_expansion_tank"
+   ],
+   "where": "front right corner by the strut tower (photos)",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 1",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "power_steering_reservoir",
+   "objs": [
+    "power_steering_reservoir"
+   ],
+   "where": "by the coolant tank (photos)",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 2",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "washer_filler",
+   "objs": [
+    "washer_filler_neck"
+   ],
+   "where": "front corner, filler neck only visible",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 3",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "radiator",
+   "objs": [
+    "radiator_core",
+    "radiator_tank",
+    "radiator_tank_r"
+   ],
+   "where": "front, behind the bumper and condenser",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 5",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "cooling_fan",
+   "objs": [
+    "cooling_fan",
+    "fan_shroud"
+   ],
+   "where": "behind the radiator",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 6",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "oil_filler",
+   "objs": [
+    "oil_filler_cap"
+   ],
+   "where": "on the cam cover",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 7",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "fuse_box_engine",
+   "objs": [
+    "fuse_box"
+   ],
+   "where": "engine bay, relay/fuse box (photos)",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 9",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "air_filter_box",
+   "objs": [
+    "air_filter_box",
+    "air_filter_lid"
+   ],
+   "where": "engine bay, beside the engine (photos)",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 10",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  },
+  {
+   "name": "ecm_box",
+   "objs": [
+    "ecm_box"
+   ],
+   "where": "front right (photos); not the battery",
+   "status": "built",
+   "dims": [],
+   "partno": [],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item -",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    }
+   ],
+   "look": "tape in an engine photo; motostacja for OE number"
+  }
+ ]
+}
