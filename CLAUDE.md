@@ -107,10 +107,11 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `engine` | first version from 19 phone photos, **no tape in any shot, sizes estimated** from strut towers and known neighbours: strut towers and brace, lock carrier, cover, coolant and steering tanks, ECM box (front right, not the battery), timing belt cover, fuse box, air box, intake ducts |
 | `engine_head` | first version by Gemini: head, cam cover, intake, 5 injectors, fuel rail and pipes, glow plugs, harness; also estimates |
 | `engine_cover`, `engine_extras` | by Gemini: cover with VOLVO lettering; belt, pulleys, heat shields; estimates |
+| `cooling` | radiator, A/C condenser, intercooler, fan and shroud, hoses; made by a helper; **all estimates**, none of it visible in the photos |
 | `bonnet` | open at 55 degrees (`OPEN_DEG`, 0 closes it): frame, pad, clips, striker, hinges, gas struts; estimates, frame under the pad invented. Runs after `body`; `areas.live` rebuilds `body`, so re-run `bonnet` after it |
 | battery, interior | not started, need photos |
 
-Issue #16 has no answer yet.
+Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car, no jobs). Garage folder: ../garage (fork wkumik/garage).
 
 ## To do
 - [ ] Battery area, then its guide

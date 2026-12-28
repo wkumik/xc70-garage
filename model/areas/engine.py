@@ -125,10 +125,11 @@ def left_side():
     put('air_flow_meter',[cyl(4,-6,0,(ax-13,ay+12,70),X,32,.3),prism(rr(1.6,2.2,.3),(ax-16,ay+12,73.6),X,Y,2.4,.2)],PL)
     P=spline([(ax-19,ay+12,70),(12,ay+12,70),(6,-18,69),(2,-12,67)],6);put('air_intake_hose',[sweep(P,4.2,20)],RB)
     # fresh air duct behind the lock carrier into the front of the air box, bellows in the middle
-    P=spline([(-15,-60,64),(0,-58,64),(14,-55,63),(24,-53,63),(ax-8,ay-14,63)],8);put('air_intake_duct',[sweep(P,4.,20)],RB)
+    P=spline([(-15,-49,64),(0,-49,64),(14,-49,63.5),(24,-50,63),(ax-8,ay-14,63)],8);put('air_intake_duct',[sweep(P,4.,20),ring(4.7,3.4,-.4,1.8,P[0],P[1]-P[0],28,.3)],RB)     # cooling.py round: front end moved back to y -49, lip closes the mouth
     T=np.gradient(P,axis=0);k=[i for i in range(len(P)) if 6<P[i,0]<17][::2]
     put('air_intake_duct_bellows',[ring(4.6,3.9,-.5,.5,P[i],T[i],28,.2) for i in k],RB)
-    P=spline([(-27,-25,67),(-24,-36,65),(-12,-44,63),(-4,-52,61),(-2,-58,60)],6);put('charge_air_hose',[sweep(P,3.8,20)],RB)
+    # cooling.py round: was 'charge_air_hose'; it is the upper radiator hose, now ends on cooling's neck on the right tank; duct front moved back over the fan shroud
+    P=spline([(-27,-25,67),(-27,-36,66.5),(-28,-45,64),(-33,-50,59.5),(-35.3,-54,57),(-35.3,-58.2,57)],6);put('radiator_upper_hose',[sweep(P,3.8,20)],RB)
 
 def build():
     structure();lock_carrier();engine();right_side();left_side()

@@ -1,13 +1,14 @@
 """One file per area of the car. Each has REPLACES (names of objects it takes over) and build()."""
 import importlib,bpy
-AREAS=('front_bumper','wheels','rear_end','haldex','engine','engine_head','engine_cover','engine_extras','body','bonnet')   # finished areas, in build order; body goes last (it removes base objects others read)
+AREAS=('front_bumper','wheels','rear_end','haldex','engine','engine_head','cooling','engine_cover','engine_extras','body','bonnet')   # finished areas, in build order; body goes last (it removes base objects others read)
 def run(n):
     m=importlib.reload(importlib.import_module('areas.'+n))
     for k in getattr(m,'REPLACES',()):
         o=bpy.data.objects.get(k)
         if o:bpy.data.objects.remove(o)
-    before=set(bpy.data.objects.keys());m.build()
-    file([k for k in bpy.data.objects.keys() if k not in before],n)
+    before={o.as_pointer() for o in bpy.data.objects};m.build()     # by object, not name: a rerun recreates objects under the same names
+    top=bpy.data.collections.get('XC70 car');loose={o.name for o in top.objects} if top else set()   # parts reused in place end up loose
+    file([o.name for o in bpy.data.objects if o.as_pointer() not in before or o.name in loose],n)
 def file(names,n):
     """tidy outliner: objects an area made go into a child collection of 'XC70 car' named after the area; the rest of the car into 'base'"""
     top=bpy.data.collections.get('XC70 car')
