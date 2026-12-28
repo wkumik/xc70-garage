@@ -1,0 +1,21 @@
+name: checks
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Scripts compile
+        run: python -m compileall -q model tools
+      - name: Only scripts, notes and data (no photos, meshes or .blend files)
+        run: |
+          bad=$(git ls-files | grep -vE '\.(py|md|txt|json|yml)$|^\.gitignore$|^LICENSE$' || true)
+          if [ -n "$bad" ]; then echo "Not allowed in this repo:"; echo "$bad"; exit 1; fi
+      - name: No file over 1 MB
+        run: |
+          big=$(git ls-files -z | xargs -0 du -k | awk '$1>1024{print $2}')
+          if [ -n "$big" ]; then echo "Too big: $big"; exit 1; fi

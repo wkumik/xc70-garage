@@ -24,15 +24,26 @@ It builds the car from nothing and saves `model/xc70_work.blend`.
 
 ## Contributing
 
-Work like code: one area, or one fix to an area, per pull request.
+Contributions are 3D only, as scripts: no photos, no meshes, no .blend files. One area, or one fix to an area, per pull request.
 
-- Add or change a file in `model/areas/`; reuse the helpers in `model/areas/haldex.py` and `model/kit.py`.
-- Name every removable part; the right side ends in `_r`; bolt counts must be right; nothing floats.
-- Say in the file which sizes you measured and which you guessed.
-- Run the clean build and attach a render next to the photo you worked from. Never commit photos with a readable number plate or VIN.
+- Add or change a file in `model/areas/` and add it to `AREAS`; reuse the helpers in `model/areas/haldex.py` and `model/kit.py`.
+- Every part that comes off or turns is its own named object; of a mirrored pair the right one ends in `_r`; bolt counts must be right.
+- Parts meet their neighbours at the positions in `model/anchors.json`. If you move a meeting point, change it there and say so.
+- Say at the top of the file which sizes are measured and which are estimates.
+- Before opening the PR, run the clean build and the rules check, and paste the last lines of both into the PR:
+
+      blender -b --factory-startup -P tools/build_check.py
+      blender -b --factory-startup -Y model/xc70_work.blend -P tools/rules.py -- YOUR_AREA
+
+  The rules check fails on misnamed pairs, parts that float, copies (`.001`) and anything below the ground.
+- GitHub runs the file checks on every PR (scripts compile, only allowed file types). It can't run Blender: the base mesh isn't in the repo.
 
 ## Credits
 
 Body base mesh: "volvo v70" by Dennis Andersson (@bigslavehd), CC-BY,
 https://sketchfab.com/3d-models/volvo-v70-6a1aed1ffa8741e292d5b9043fdaaf9c. Not included here; download it from that page.
 Volvo is a trademark of Volvo Car Corporation; this project is not connected to it.
+
+## Licence
+
+Scripts: MIT, see `LICENSE`. The body base mesh keeps its own CC-BY licence and credit above.
