@@ -132,7 +132,8 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `cooling` | radiator, A/C condenser, intercooler, fan and shroud, hoses; made by a helper; **all estimates**, none of it visible in the photos |
 | `rear_extras` | by Gemini, runs after `body`: exhaust (muffler, tail pipe, tip), third brake light, tailgate glass edge and position fixes; estimates |
 | `bonnet` | open at 55 degrees (`OPEN_DEG`, 0 closes it): frame, pad, clips, striker, hinges, gas struts; estimates, frame under the pad invented. Runs after `body`; `areas.live` rebuilds `body`, so re-run `bonnet` after it |
-| battery, interior | not started, need photos |
+| `interior` | **out of the build** (not in `AREAS`): two scripted dashboards from ad photos were rejected as bad. Wait for the owner's interior photos, then one smooth surface fitted to them. `model/lib/steering_wheel.py` half done (stopped) |
+| battery | not started, need photos |
 
 Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car, no jobs). Garage folder: ../garage (fork wkumik/garage).
 
@@ -147,6 +148,8 @@ Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car
 - [ ] Mesh checks before export: 1 to 3 % of body faces point the wrong way; open edges on tyres and subframe
 - [ ] Badge lettering isn't Volvo's own typeface
 - [ ] GLB export, data files, README with credit
+- [ ] Interior: owner's photos first (wide from each front door, from the back seat, tape across the dash); finish the steering wheel (manual facts and part numbers in `specs/interior.json`)
+- [ ] Never run two agents on the same part
 
 ## Photos wanted
 Overlap the shots, even light, no flash, a ruler or tape in some of them. One wide shot, then closer.

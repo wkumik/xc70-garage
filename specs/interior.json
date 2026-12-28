@@ -16,12 +16,62 @@
     {
      "what": "width",
      "axis": "x",
-     "cm": 120,
-     "src": "estimate cabin width between the front doors"
+     "cm": 146,
+     "src": "estimate from the windscreen base width and the photo fit of 1109558630/01 and 03"
     }
    ],
    "partno": [],
    "look": "olx-parts/interior/1109558630/, 636968083/, 666663048/"
+  },
+  {
+   "name": "steering_wheel",
+   "objs": [
+    "steering_wheel",
+    "steering_wheel_airbag",
+    "steering_wheel_bolt"
+   ],
+   "where": "on the steering column in front of the driver (left), in front of the instrument cluster",
+   "status": "todo",
+   "facts": [
+    {
+     "what": "airbag fixing",
+     "value": "spring clips, no screws; released through two holes in the rear of the wheel, reached by turning the wheel a quarter turn each way",
+     "src": "manual lemon-manuals 2004 XC70, steering wheel and driver airbag removal (2001-2004)"
+    },
+    {
+     "what": "airbag connectors",
+     "value": "2 (the manual says there may be more or fewer)",
+     "src": "manual lemon-manuals 2004 XC70, steering wheel and driver airbag removal (2001-2004)"
+    },
+    {
+     "what": "wheel fixing",
+     "value": "one screw into the column; fit a new one; contact reel locked with a screw before the wheel comes off",
+     "src": "manual lemon-manuals 2004 XC70, steering wheel and driver airbag removal (2001-2004)"
+    },
+    {
+     "what": "before work",
+     "value": "ignition off, battery negative off; never put a meter on a disconnected airbag",
+     "src": "manual lemon-manuals 2004 XC70, steering wheel and driver airbag removal (2001-2004)"
+    }
+   ],
+   "dims": [],
+   "partno": [
+    {
+     "no": "30698664",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6132411886",
+     "fits": "facelift wheel"
+    },
+    {
+     "no": "30741504",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx ebay 125446088601",
+     "fits": "2006 XC70, grey, sold without airbag"
+    }
+   ],
+   "look": "olx-parts/interior/oto6132411886/, 1114492450/, 1077973041/, ebay125446088601/"
   }
  ]
 }
