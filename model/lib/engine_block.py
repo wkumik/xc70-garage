@@ -38,11 +38,11 @@ PITCH=9.0;BORE=8.1;STROKE=9.32
 N=5
 END=8.5                               # wall beyond the outer bore centres
 X0,X1=-(2*PITCH+END),2*PITCH+END      # -26.5 .. 26.5, the end faces
-DECK=23.0;SPLIT=-2.5
+DECK=24.2;SPLIT=-2.5                 # deck: piston crown at top dead centre (crank_drive: 4.66+14.7+4.8)
 WD=13.0;WS=15.0;WF=20.5               # half widths: deck, skirt at the crank, gearbox flange
 XC=[(i-2)*PITCH for i in range(N)]    # cylinder centres, cylinder 1 at the timing belt end (estimate)
 LINER=.25                             # liner wall (estimate)
-ROD=15.0                              # connecting rod centres (estimate, not published)
+ROD=14.7                              # connecting rod centres, photo (see crank_drive)
 FIRING=(1,2,4,5,3)                    # firing order of the Volvo five; cranks 72 degrees apart
 CRANK=0                               # crank angle shown, degrees after cylinder 1 at top dead centre
 
@@ -75,13 +75,14 @@ def body():
     for a in (-1,1):                                                                                     # gussets (photo 07)
         P.append(prism(Polygon([(a*3,DECK-1.5),(a*WD*.8,DECK-1.5),(a*6.5,6.0)]).buffer(.4),(X1,0,0),Y,Z,.8+1.6,.15))     # stand .8 proud of the flange face
     # timing end: plain face with the front main seal housing and an engine mount pad (photos 06, 08)
-    P.append(prism(Polygon([(-WS+.5,SPLIT),(WS-.5,SPLIT),(WS-.5,6),(WD-1,12),(-WD+1,12),(-WS+.5,6)]).buffer(.3).difference(C((0,0),3.2,24)),(X0-1.0,0,0),Y,Z,1.0,.2))
+    P.append(prism(Polygon([(-WS+.5,SPLIT),(WS-.5,SPLIT),(WS-.5,6),(WD-1,12),(-WD+1,12),(-WS+.5,6)]).buffer(.3).difference(C((0,0),3.6,24)),(X0-1.0,0,0),Y,Z,1.1,.2))
     P.append(prism(box(-WD+1,DECK-9,-WD+7,DECK-2.5).buffer(.4),(X0-1.4,0,0),Y,Z,1.4,.2))
     # oil filter housing pad on the intake side, between cylinders 2 and 3 (photo 01)
     P.append(prism(box(XC[1]-1,7,XC[2]+1.5,15).buffer(.5),(0,-WD-.2+1.6,0),X,Z,1.6,.2))
     P+=details()
     o=put(NAME,P,'eb_cast',ang=35)
-    solid(o,'DIFFERENCE',[cyl(BORE/2+LINER,DECK-15,DECK+1,(x,0,0),Z,48,0) for x in XC])     # the five bores
+    solid(o,'DIFFERENCE',[cyl(BORE/2+LINER,6.5,DECK+1,(x,0,0),Z,48,0) for x in XC])     # the five bores, on through the bulkheads for the skirts at bottom dead centre
+    crankcase(o)
     put(NAME+'_holes',HOLES,'eb_hole',ang=35)
 
 # ---------------- details from the intake side photo oto6151316585/04 (0.08 cm/px both ways) ----------------
@@ -166,20 +167,17 @@ def drop(i):
     return r+ROD-(r*np.cos(t)+np.sqrt(ROD**2-(r*np.sin(t))**2))
 
 def bores():
-    """liners in the bores and the five pistons (each its own part: they move)"""
+    """liners in the bores (pistons, rods and crank are in crank_drive)"""
     put(NAME+'_liners',[ring(BORE/2+LINER+.01,BORE/2,DECK-15,DECK-.02,(x,0,0),Z,48,.03) for x in XC],'eb_liner',ang=40)
-    R=BORE/2-.02;H=7.0                 # piston radius, height (crown to skirt bottom, estimate)
-    for i,x in enumerate(XC,1):
-        top=DECK-.03-drop(i)
-        # crown with the re-entrant (omega) bowl of a direct injection diesel, centre pip
-        prof=[(0,0),(.55,-.25),(1.4,-1.35),(2.1,-1.55),(2.45,-1.2),(2.3,-.35),(2.45,0),(R-.15,0),(R,-.15)]
-        # three ring grooves, then the skirt
-        z=-.15
-        for d,w in [(.75,.2),(.55,.2),(.55,.3)]:
-            z-=d;prof+=[(R,z),(R-.3,z),(R-.3,z-w),(R,z-w)];z-=w
-        prof+=[(R,-H+.2),(R-.15,-H),(R-.6,-H),(R-.6,-H+.8),(0,-H+.8)]
-        put(f'piston_{i}',[rev(prof[::-1],(x,0,top),Z,48)],'eb_piston',ang=40)
-        put(f'piston_{i}_rings',[ring(R+.005,R-.28,top+zz,top+zz+.18,(x,0,0),Z,48,.02) for zz in (-1.08,-1.81,-2.62)],'eb_steel',ang=40)
+
+def crankcase(o):
+    """the space for the crank: a bay under each bore between the main bearing bulkheads, the saddles of the
+    six mains (65 mm journal + shells), the openings for the nose and the flange in the end walls"""
+    sec=Polygon([(-5.5,9.6),(5.5,9.6),(10.6,8.0),(13.4,2.0),(13.9,SPLIT-1),(-13.9,SPLIT-1),(-13.4,2.0),(-10.6,8.0)])
+    B=[prism(sec,(x-(PITCH-2.2)/2,0,0),Y,Z,PITCH-2.2,.3) for x in XC]
+    B.append(cyl(3.4,X0-1,X1+1,(0,0,0),X,48,0))
+    B.append(cyl(5.05,X1-3.0,X1+1,(0,0,0),X,48,0))
+    solid(o,'DIFFERENCE',B)
 
 def build():
     HOLES.clear();body();plugs();gasket();fittings();bores()

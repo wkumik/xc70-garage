@@ -75,17 +75,7 @@
     "oil_pressure_sensor_body",
     "coolant_drain_plug",
     "crank_position_sensor",
-    "engine_block_liners",
-    "piston_1",
-    "piston_2",
-    "piston_3",
-    "piston_4",
-    "piston_5",
-    "piston_1_rings",
-    "piston_2_rings",
-    "piston_3_rings",
-    "piston_4_rings",
-    "piston_5_rings"
+    "engine_block_liners"
    ],
    "where": "engine across the car, crankshaft along x, gearbox end at +x (car's left), intake side forward; not yet placed in the car (old placeholder still there)",
    "status": "built",
@@ -98,8 +88,8 @@
     },
     {
      "what": "deck height above crank",
-     "cm": 23.0,
-     "src": "estimate half stroke + typical diesel rod and piston (rod length not published)"
+     "cm": 24.2,
+     "src": "photo half stroke 4.66 (manual) + rod 14.7 + pin to crown 4.8, both measured on olx 920748668/06 and 925315926/01 against the 81 mm piston"
     },
     {
      "what": "width at gearbox flange",
@@ -124,12 +114,246 @@
      "src": "manual owners-manual-my06-web.pdf p235"
     },
     {
-     "what": "pistons",
-     "value": "bowl, ring grooves, compression height and rod length are estimates; shown with cylinder 1 at top dead centre, firing order 1-2-4-5-3",
-     "src": "estimate (model/lib/engine_block.py)"
+     "what": "crankcase",
+     "value": "open under the bores between six main bulkheads, saddles for the 65 mm mains with shells, bores run on through the bulkheads to clear the skirts at bottom dead centre; checked with crank_drive turned through a full turn, no clashes",
+     "src": "photo olx 1102765611, 1102766443 (bare blocks with crank)"
     }
    ],
    "look": "tape along the cam cover on the car (sets the cylinder pitch and the scale of the whole engine); engine label on the car"
+  },
+  {
+   "name": "crankshaft",
+   "objs": [
+    "crankshaft",
+    "crankshaft_journals",
+    "crankshaft_holes",
+    "main_bearings",
+    "conrod_1",
+    "conrod_1_cap",
+    "conrod_1_bearing",
+    "conrod_1_bolts",
+    "conrod_2",
+    "conrod_2_cap",
+    "conrod_2_bearing",
+    "conrod_2_bolts",
+    "conrod_3",
+    "conrod_3_cap",
+    "conrod_3_bearing",
+    "conrod_3_bolts",
+    "conrod_4",
+    "conrod_4_cap",
+    "conrod_4_bearing",
+    "conrod_4_bolts",
+    "conrod_5",
+    "conrod_5_cap",
+    "conrod_5_bearing",
+    "conrod_5_bolts",
+    "piston_1",
+    "piston_1_rings",
+    "piston_1_pin",
+    "piston_1_clips",
+    "piston_2",
+    "piston_2_rings",
+    "piston_2_pin",
+    "piston_2_clips",
+    "piston_3",
+    "piston_3_rings",
+    "piston_3_pin",
+    "piston_3_clips",
+    "piston_4",
+    "piston_4_rings",
+    "piston_4_pin",
+    "piston_4_clips",
+    "piston_5",
+    "piston_5_rings",
+    "piston_5_pin",
+    "piston_5_clips"
+   ],
+   "where": "in engine_block, on its crank axis (model/lib/crank_drive.py, same origin as the block); shown with cylinder 1 at top dead centre",
+   "status": "built",
+   "dims": [
+    {
+     "what": "main journal diameter",
+     "cm": 6.5,
+     "src": "catalogue athousakis.gr crankshaft 9465781, casting 1936, for D5244T to T8: 64.99 mm"
+    },
+    {
+     "what": "crank pin diameter",
+     "cm": 5.0,
+     "src": "catalogue athousakis.gr crankshaft 9465781: 49.98 mm"
+    },
+    {
+     "what": "rear seal diameter on the flange",
+     "cm": 9.8,
+     "src": "catalogue athousakis.gr crankshaft 9465781: 98 mm"
+    },
+    {
+     "what": "stroke",
+     "cm": 9.32,
+     "src": "manual owners-manual-my06-web.pdf p235"
+    },
+    {
+     "what": "connecting rod centres",
+     "cm": 14.7,
+     "src": "photo olx 920748668/06, 925315926/01, 81 mm piston as scale, two photos within 3 mm"
+    },
+    {
+     "what": "gudgeon pin centre to crown",
+     "cm": 4.8,
+     "src": "photo olx 920748668/06, 925315926/01"
+    },
+    {
+     "what": "piston length",
+     "cm": 7.8,
+     "src": "photo olx 920748668/06, 925315926/01"
+    },
+    {
+     "what": "gudgeon pin outside diameter",
+     "cm": 2.9,
+     "src": "photo olx 920748668/06"
+    },
+    {
+     "what": "rod cap bolt spacing",
+     "cm": 6.0,
+     "src": "photo olx 920748668/06"
+    },
+    {
+     "what": "main journal length",
+     "cm": 2.4,
+     "src": "estimate from olx 1088634581/05 with the cylinder pitch (estimate) as scale"
+    },
+    {
+     "what": "crank pin length",
+     "cm": 2.6,
+     "src": "estimate as above"
+    },
+    {
+     "what": "web thickness",
+     "cm": 2.0,
+     "src": "estimate as above"
+    },
+    {
+     "what": "counterweight radius",
+     "cm": 6.6,
+     "src": "estimate from olx 1088634581/05, kept clear of the piston skirts at bottom dead centre"
+    }
+   ],
+   "partno": [
+    {
+     "no": "9465781",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue athousakis.gr (crankshaft, casting number 1936)",
+     "fits": "D5244T, T2, T3, T4, T5, T8"
+    },
+    {
+     "no": "8631505",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue athousakis.gr (connecting rod, related item on the same page)",
+     "fits": "D5244T"
+    }
+   ],
+   "facts": [
+    {
+     "what": "crank",
+     "value": "6 mains, 5 throws 72 degrees apart, counterweights on all 10 webs, splined and threaded nose, flange with 8 bolt holes and a dowel",
+     "src": "photo olx 1088634581, 1088042840, 822194302, 875941465"
+    },
+    {
+     "what": "connecting rods",
+     "value": "I-beam, cap fractured across the big end centre, 2 bolts with 12 point heads",
+     "src": "photo olx 925315926/01, 920748668/01"
+    },
+    {
+     "what": "pistons",
+     "value": "re-entrant bowl with centre pip, 4 shallow valve pockets, 3 rings, windows in the skirt over the pin bosses, pin held by 2 clips; piston casting mark 81L118",
+     "src": "photo olx 925315926/02, 920748668/04-05, 1106040610"
+    },
+    {
+     "what": "firing order",
+     "value": "1-2-4-5-3",
+     "src": "estimate Volvo five cylinder (model/lib/engine_block.py)"
+    }
+   ],
+   "look": "nothing on this car: these sit inside the engine"
+  },
+  {
+   "name": "lower_crankcase",
+   "objs": [
+    "lower_crankcase",
+    "lower_crankcase_holes",
+    "lower_crankcase_bolt_1",
+    "lower_crankcase_bolt_2",
+    "lower_crankcase_bolt_3",
+    "lower_crankcase_bolt_4",
+    "lower_crankcase_bolt_5",
+    "lower_crankcase_bolt_6",
+    "lower_crankcase_bolt_7",
+    "lower_crankcase_bolt_8",
+    "lower_crankcase_bolt_9",
+    "lower_crankcase_bolt_10",
+    "lower_crankcase_bolt_11",
+    "lower_crankcase_bolt_12",
+    "lower_crankcase_bolt_13",
+    "lower_crankcase_bolt_14",
+    "lower_crankcase_bolt_15",
+    "lower_crankcase_bolt_16",
+    "lower_crankcase_bolt_17",
+    "lower_crankcase_bolt_18",
+    "lower_crankcase_bolt_19",
+    "lower_crankcase_bolt_20",
+    "lower_crankcase_bolt_21",
+    "lower_crankcase_bolt_22",
+    "lower_crankcase_main_bolt_1",
+    "lower_crankcase_main_bolt_2",
+    "lower_crankcase_main_bolt_3",
+    "lower_crankcase_main_bolt_4",
+    "lower_crankcase_main_bolt_5",
+    "lower_crankcase_main_bolt_6",
+    "lower_crankcase_main_bolt_7",
+    "lower_crankcase_main_bolt_8",
+    "lower_crankcase_main_bolt_9",
+    "lower_crankcase_main_bolt_10",
+    "lower_crankcase_main_bolt_11",
+    "lower_crankcase_main_bolt_12"
+   ],
+   "where": "under engine_block, joint at 2.5 cm below the crank axis (model/lib/lower_crankcase.py)",
+   "status": "built",
+   "dims": [
+    {
+     "what": "height",
+     "cm": 6.5,
+     "src": "estimate proportions of olx 1121006345/05"
+    },
+    {
+     "what": "main bearing saddle radius",
+     "cm": 3.4,
+     "src": "catalogue 65 mm main journal + shells (see crankshaft)"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30777886",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1121006345 (casting number in photo 08)",
+     "fits": "listed for D5244T4/T5; same casting on D5244T is an estimate"
+    }
+   ],
+   "facts": [
+    {
+     "what": "shape",
+     "value": "ladder frame: 5 open bays, 6 webs with 2 main bolts and an oil slot each, bolted rim, triangular ribs inside the long walls",
+     "src": "photo olx 1121006345/01-07"
+    },
+    {
+     "what": "bolt counts",
+     "value": "22 rim bolts and 12 main bolts",
+     "src": "estimate rim bolts follow the block's lip bosses; 2 main bolts per web seen in olx 1121006345/02"
+    }
+   ],
+   "look": "part number on the car's lower crankcase (from below, on a lift)"
   }
  ]
 }
