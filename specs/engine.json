@@ -66,8 +66,15 @@
    "name": "engine_block",
    "objs": [
     "engine_block",
+    "engine_block_holes",
     "engine_block_core_plugs",
-    "engine_block_head_gasket"
+    "engine_block_head_gasket",
+    "engine_block_plug_1",
+    "engine_block_plug_2",
+    "oil_pressure_sensor",
+    "oil_pressure_sensor_body",
+    "coolant_drain_plug",
+    "crank_position_sensor"
    ],
    "where": "engine across the car, crankshaft along x, gearbox end at +x (car's left), intake side forward; not yet placed in the car (old placeholder still there)",
    "status": "built",

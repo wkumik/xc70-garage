@@ -23,7 +23,7 @@ import numpy as np
 from shapely.geometry import Polygon,Point,box
 from shapely.ops import unary_union
 import kit
-from areas.haldex import put,prism,rev,cyl,ring,X,Y,Z
+from areas.haldex import put,prism,rev,cyl,ring,hexa,frame,X,Y,Z
 
 NAME='engine_block'
 SPEC='engine/engine_block'
@@ -31,11 +31,12 @@ ORIGIN='on the crankshaft axis, half way along the block'
 
 M=kit.MAT.setdefault
 M('eb_cast',((.30,.29,.27),.55,.62,1));M('eb_gasket',((.07,.07,.075),.6,.45,1));M('eb_plug',((.36,.34,.30),.9,.35,1))
+M('eb_hole',((.012,.011,.01),.3,.7,1));M('eb_black',((.02,.02,.022),0,.5,1));M('eb_steel',((.42,.41,.39),.9,.3,1))
 
 PITCH=9.0;BORE=8.1;STROKE=9.32
 N=5
 END=8.5                               # wall beyond the outer bore centres
-X0,X1=-(2*PITCH+END),2*PITCH+END      # -22.75 .. 22.75 measured to the end faces
+X0,X1=-(2*PITCH+END),2*PITCH+END      # -26.5 .. 26.5, the end faces
 DECK=23.0;SPLIT=-2.5
 WD=13.0;WS=15.0;WF=20.5               # half widths: deck, skirt at the crank, gearbox flange
 XC=[(i-2)*PITCH for i in range(N)]    # cylinder centres
@@ -50,7 +51,7 @@ def body():
     # barrel bulges round each bore, both sides, between the ribs
     for x in XC:
         for s in (-1,1):
-            P.append(cyl(4.0,9.5,DECK-2.7,(x,s*(WD-4.35),0),Z,32,.4))
+            P.append(rev([(3.0,8.2),(3.7,8.9),(4.0,9.8),(4.0,DECK-1.7),(3.6,DECK-1.2),(0,DECK-1.2)],(x,s*(WD-4.35),0),Z,36))   # up into the deck, feet into the skirt
     # vertical ribs between the cylinders and at the ends, both sides
     fin=Polygon([(WD-.9,DECK-2.0),(WD+.6,DECK-3.0),(WS+.5,2.2),(WS+.5,SPLIT),(WS-.3,SPLIT),(WS-.3,2.5),(WD-.9,9)])
     for x in [X0+.9]+[c+PITCH/2 for c in XC[:-1]]+[X1-.9]:
@@ -73,7 +74,71 @@ def body():
     P.append(prism(box(-WD+1,DECK-9,-WD+7,DECK-2.5).buffer(.4),(X0-1.4,0,0),Y,Z,1.4,.2))
     # oil filter housing pad on the intake side, between cylinders 2 and 3 (photo 01)
     P.append(prism(box(XC[1]-1,7,XC[2]+1.5,15).buffer(.5),(0,-WD-.2+1.6,0),X,Z,1.6,.2))
+    P+=details()
     put(NAME,P,'eb_cast',ang=35)
+    put(NAME+'_holes',HOLES,'eb_hole',ang=35)
+
+# ---------------- details from the intake side photo oto6151316585/04 (0.08 cm/px both ways) ----------------
+HOLES=[]
+def side(z):
+    """half width of the side wall at height z"""
+    if z>=9:return WD-.8
+    if z>=2.5:return WD-.8+(9-z)/6.5*(WS-WD+.8)
+    return WS
+def boss(c,n,r,h,hole=0):
+    """round boss standing h out of the wall at c along n, with a dark tapped hole"""
+    c=np.asarray(c,float);n=np.asarray(n,float)
+    if hole:HOLES.append(cyl(hole,h-.15,h+.02,c,n,16,.02))
+    return rev([(r,-.6),(r,h-.12),(r-.12,h),(0,h)],c,n,28)
+def pad(c,n,w,hgt,t,holes=(),u=None):
+    """flat pad w x hgt standing t out of the wall, holes as (du,dv,r) on its face"""
+    c=np.asarray(c,float);n=np.asarray(n,float);a,b,_=frame(n)
+    if u is not None:a=np.asarray(u,float);b=np.cross(n,a)
+    for du,dv,r in holes:HOLES.append(cyl(r,t-.15,t+.02,c+a*du+b*dv,n,16,.02))
+    return prism(box(-w/2,-hgt/2,w/2,hgt/2).buffer(.35).buffer(-.2),c-n*.6,a,b,t+.6,.12)
+
+def details():
+    P=[]
+    for s in (-1,1):
+        n=(0,s,0)
+        # mid-height rib: with the vertical ribs it makes the boxed pockets seen in 04
+        P.append(prism(box(X0+.6,10.4,X1-.6,11.3),(0,s*(WD-.8+.9) if s>0 else -(WD-.8),0),X,Z,.9,.12))
+        # lip at the joint to the lower crankcase, with a bolt boss every half pitch
+        P.append(prism(box(X0+.4,SPLIT,X1-.4,SPLIT+1.3),(0,s*(WS+.7) if s>0 else -WS,0),X,Z,.7,.12))
+        for x in np.arange(X0+2.5,X1-2,PITCH/2):
+            P.append(cyl(.95,SPLIT,SPLIT+2.4,(x,s*(WS+.25),0),Z,16,.12))
+    # intake side (-y): pads for the accessory bracket at the timing end (04: px 300..400, py 440..690)
+    for x,z in [(-22.6,12.5),(-14.6,12.5),(-23.4,3.6),(-14.4,3.6),(-18.5,17.8)]:
+        P.append(boss((x,-side(z),z),(0,-1,0),1.25,1.6 if z<9 else .9,.55))
+    # row of ports low on the skirt (04: py 735): two hex plugs, the oil pressure sensor boss, a round blank boss
+    for x,r in [(-10,1.0),(-2,1.15),(5.2,1.0),(14,1.3)]:P.append(boss((x,-WS,.4),(0,-1,0),r,.7))
+    # engine mount / gearbox bolt pads at the gearbox end of the intake side (04: px 910..940, py 620..700)
+    P.append(pad((X1-2.2,-side(6),6.0),(0,-1,0),3.6,7.5,1.0,[(0,-2.4,.6),(0,2.4,.6)],u=(0,0,1)))
+    # exhaust side (+y): turbo oil drain flange, oil cooler pad, coolant drain boss (05, estimates)
+    P.append(pad((-6,side(8),8.0),(0,1,0),3.2,2.2,.8,[(-1.1,0,.35),(1.1,0,.35)],u=(1,0,0)))
+    HOLES.append(cyl(.8,.7,.84,(-6,side(8),8.0),(0,1,0),20,.02))
+    P.append(pad((5,WS,1.2),(0,1,0),11,5.2,.6,[(-4.8,-2.0,.4),(4.8,-2.0,.4),(-4.8,2.0,.4),(4.8,2.0,.4),(-1.5,0,.9),(1.5,0,.9)],u=(1,0,0)))
+    P.append(boss((14,side(6),6.0),(0,1,0),1.2,.6))
+    # gearbox flange: crank position sensor boss low on the intake side, two dowels
+    P.append(boss((X1+1.6,-9.0,-.8),(1,0,0),1.3,1.4,.7))
+    # deck: two hollow dowels at opposite corners (under the gasket's corner holes)
+    for x,y in [(X0+2.0,-WD+1.6),(X1-2.0,WD-1.6)]:
+        P.append(ring(.75,.5,DECK-.3,DECK+.5,(x,y,0),Z,20,.05))
+    return P
+
+def fittings():
+    """loose fittings in the block: hex plugs, oil pressure sensor, coolant drain plug, crank sensor (shapes estimated)"""
+    def hexplug(c,n,af,h):
+        c=np.asarray(c,float);n=np.asarray(n,float);a,b,_=frame(n)
+        return [rev([(af*.62,0),(af*.62,.12),(af*.55,.18)],c,n,24),prism(hexa(af),c+n*.15,a,b,h,.06)]
+    put(NAME+'_plug_1',hexplug((-10,-WS-.7,.4),(0,-1,0),1.2,.55),'eb_steel')
+    put(NAME+'_plug_2',hexplug((5.2,-WS-.7,.4),(0,-1,0),1.2,.55),'eb_steel')
+    put('coolant_drain_plug',hexplug((14,side(6)+.6,6.0),(0,1,0),1.3,.6),'eb_steel')
+    c=np.array((-2,-WS-.7,.4));n=np.array((0,-1.,0))
+    put('oil_pressure_sensor',hexplug(c,n,1.9,.6),'eb_steel')
+    put('oil_pressure_sensor_body',[rev([(.85,.75),(.85,2.0),(.6,2.3),(0,2.3)],c,n,20),prism(box(-.75,-2.3,.75,-1.1),c+np.array((0,0,.5)),X,Y,1.2,.12)],'eb_black')
+    c=np.array((X1+3.0,-9.0,-.8))
+    put('crank_position_sensor',[rev([(.9,0),(.9,.4),(.55,.5),(.55,2.2),(.7,2.4),(.7,3.2),(0,3.2)],c,(1,0,0),20)],'eb_black')
 
 def plugs():
     """core plugs on the exhaust side, low on the skirt under cylinders 2 and 4 (estimate)"""
@@ -90,4 +155,4 @@ def gasket():
     put(NAME+'_head_gasket',[prism(g,(0,0,DECK),X,Y,.15,.03)],'eb_gasket',ang=35)
 
 def build():
-    body();plugs();gasket()
+    HOLES.clear();body();plugs();gasket();fittings()
