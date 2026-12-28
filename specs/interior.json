@@ -1,0 +1,27 @@
+{
+ "note": "Cabin. Shapes from breakers' ad photos until the owner's interior photos come.",
+ "parts": [
+  {
+   "name": "dashboard",
+   "objs": [
+    "dashboard",
+    "instrument_cluster",
+    "centre_stack",
+    "glovebox_lid"
+   ],
+   "where": "across the cabin under the windscreen, cluster in front of the driver (left)",
+   "status": "built",
+   "facts": [],
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 120,
+     "src": "estimate cabin width between the front doors"
+    }
+   ],
+   "partno": [],
+   "look": "olx-parts/interior/1109558630/, 636968083/, 666663048/"
+  }
+ ]
+}
