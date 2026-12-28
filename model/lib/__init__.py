@@ -16,8 +16,8 @@ BENCH_AT=(0,-250,0)     # cm: in front of the car, on the ground
 def load(n):return importlib.reload(importlib.import_module('lib.'+n))
 
 def build(n):
-    m=load(n);before={o.as_pointer() for o in bpy.data.objects};r=m.build() or []
-    return [o for o in bpy.data.objects if o.as_pointer() not in before] or r
+    m=load(n);before={o.session_uid for o in bpy.data.objects};r=m.build() or []
+    return [o for o in bpy.data.objects if o.session_uid not in before] or r     # not as_pointer: a new object can get a deleted one's address
 
 def bench(*names,gap=40):
     """build parts live, side by side in front of the car, in the collection 'parts bench'"""
