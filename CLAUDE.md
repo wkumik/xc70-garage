@@ -30,8 +30,10 @@ part numbers, and a source for every number. `tools/specs.py` holds the format.
 2. **Catalogue**: motostacja.com, type `ktypenr=16845` (XC70 I 295, D5 AWD, D5244T). Cloudflare: use Chrome. Take sizes
    and OE numbers from the part listing; where it lists several versions, note each with `fits` and let a photo of
    the part's number settle it.
-3. **OLX**: `python olx-parts/fetch.py` (resumable), `python tools/specs.py olx AREA` lists ads and photo folders.
-   Shape reference only: other people's photos never leave this PC.
+3. **Ads**: `python olx-parts/fetch.py` (OLX) and `python olx-parts/otomoto.py` (otomoto parts by donor car XC70/V70,
+   with the manufacturer's part number and often the donor's year, engine and paint), both resumable.
+   `python tools/specs.py olx AREA|WORDS|NUMBER` finds ads and photo folders. Breakers' ads with a part number are the
+   best: the number goes into `partno` (source `otomoto <ad id>`), the photos are shape reference only and never leave this PC.
 4. **Owner's photos and tape**: the position (`where`, `pos_cm`) and anything measured beat every other source.
 5. Build the part in its area script, named as in `objs`, set `status` to built.
 6. `python tools/specs.py check` (also runs on GitHub), `blender ... -P tools/specs.py -- fit` (model against spec
