@@ -137,5 +137,11 @@ def left_side():
     # cooling.py round: was 'charge_air_hose'; it is the upper radiator hose, now ends on cooling's neck on the right tank; duct front moved back over the fan shroud
     P=spline([(-27,-25,67),(-27,-36,66.5),(-28,-45,64),(-33,-50,59.5),(-35.3,-54,57),(-35.3,-58.2,57)],6);put('radiator_upper_hose',[sweep(P,3.8,20)],RB)
 
+def parts():
+    """Parts from model/lib, placed in the car. Positions are estimates until photos of the engine's front and underside."""
+    import lib
+    # starter: on the bell housing at the engine's front, under the intake manifold, pinion into the gearbox (+x), solenoid up
+    lib.place('starter_motor',(8,-31,45),rz=180)
+
 def build():
-    structure();lock_carrier();engine();right_side();left_side()
+    structure();lock_carrier();engine();right_side();left_side();parts()

@@ -20,14 +20,94 @@
      "src": "manual owners-manual-my06-web.pdf p176"
     }
    ],
+   "dims": [
+    {
+     "what": "length",
+     "axis": "x",
+     "cm": 27.8,
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28), 278x175x190 group"
+    },
+    {
+     "what": "width",
+     "axis": "y",
+     "cm": 17.5,
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)"
+    },
+    {
+     "what": "height",
+     "axis": "z",
+     "cm": 19.0,
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)"
+    }
+   ],
+   "partno": [
+    {
+     "no": "0 092 S5A 080",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)",
+     "fits": "AGM 70 Ah 760 A, 278x175x190, positive right"
+    },
+    {
+     "no": "0 092 S50 080",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)",
+     "fits": "77 Ah 780 A, positive right"
+    },
+    {
+     "no": "0 092 S40 080",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)",
+     "fits": "74 Ah 680 A, positive right"
+    },
+    {
+     "no": "0 092 S40 130",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)",
+     "fits": "95 Ah 800 A, 353x175x190 (larger case; 800 A matches the manual's diesel with parking heater)"
+    },
+    {
+     "no": "0 092 S5A 130",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "catalogue motostacja akumulatory ktypenr 16845 (2026-12-28)",
+     "fits": "AGM 95 Ah 850 A, 353x175x190"
+    }
+   ],
+   "look": "label on the car's battery settles 278 or 353 mm case and the OE number"
+  },
+  {
+   "name": "battery_clamps",
+   "objs": [
+    "battery_clamp_pos",
+    "battery_clamp_neg",
+    "battery_clamp_pos_cover"
+   ],
+   "where": "on the battery posts; positive under a red plastic cover",
+   "status": "todo",
    "dims": [],
    "partno": [],
-   "look": "label on the battery (photo); motostacja akumulatory for ktypenr 16845 for case size and OE number"
+   "facts": [
+    {
+     "what": "positive cover",
+     "value": "plastic cover over the positive terminal, bent aside to disconnect",
+     "src": "manual owners-manual-my06-web.pdf p176"
+    },
+    {
+     "what": "clamp torque",
+     "value": "2.5 Nm (petrol XC70, same body)",
+     "src": "manual lemon-petrol-reference battery pages"
+    }
+   ],
+   "look": "close photo of both clamps"
   },
   {
    "name": "battery_lock_brace",
    "objs": [
-    "battery_brace"
+    "battery_lock_brace"
    ],
    "where": "across the top of the battery, screwed down",
    "status": "todo",
@@ -44,7 +124,9 @@
   },
   {
    "name": "battery_lower_console",
-   "objs": [],
+   "objs": [
+    "battery_lower_console"
+   ],
    "where": "holds the battery at its base, screwed to the floor",
    "status": "todo",
    "dims": [],

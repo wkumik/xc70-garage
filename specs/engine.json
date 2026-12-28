@@ -1,0 +1,66 @@
+{
+ "note": "Engine block and the parts bolted to it (D5244T). Shapes from breakers' ad photos, positions still to come from the owner's photos.",
+ "parts": [
+  {
+   "name": "fuel_pump_hp",
+   "objs": [
+    "fuel_pump_hp"
+   ],
+   "where": "high-pressure diesel pump, driven by the timing belt at the engine's right end (estimate until a photo)",
+   "status": "todo",
+   "facts": [],
+   "dims": [],
+   "partno": [
+    {
+     "no": "0445010111",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "otomoto 6151304181",
+     "fits": "CP3, D5 2.4"
+    },
+    {
+     "no": "30756125",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6151304181"
+    }
+   ],
+   "look": "olx-parts/engine/oto6151304181/"
+  },
+  {
+   "name": "starter_motor",
+   "objs": [
+    "starter_motor",
+    "starter_motor_solenoid",
+    "starter_motor_pinion",
+    "starter_motor_terminal_nut"
+   ],
+   "where": "on the gearbox bell housing, below the intake side (estimate until a photo)",
+   "status": "built",
+   "facts": [],
+   "dims": [],
+   "partno": [
+    {
+     "no": "0001109264",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "otomoto 6151304105",
+     "fits": "D5 2.4 2001-2010"
+    },
+    {
+     "no": "30724473",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6151304105"
+    }
+   ],
+   "look": "olx-parts/engine/oto6151304105/",
+   "pos_cm": {
+    "x": 8,
+    "y": -31,
+    "z": 45,
+    "src": "estimate: flange on the bell housing at the engine front under the intake manifold, pinion into the gearbox"
+   }
+  }
+ ]
+}

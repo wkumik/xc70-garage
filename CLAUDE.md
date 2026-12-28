@@ -35,7 +35,9 @@ part numbers, and a source for every number. `tools/specs.py` holds the format.
    `python tools/specs.py olx AREA|WORDS|NUMBER` finds ads and photo folders. Breakers' ads with a part number are the
    best: the number goes into `partno` (source `otomoto <ad id>`), the photos are shape reference only and never leave this PC.
 4. **Owner's photos and tape**: the position (`where`, `pos_cm`) and anything measured beat every other source.
-5. Build the part in its area script, named as in `objs`, set `status` to built.
+5. Build the part on its own in `model/lib/<part>.py` (rules in `model/lib/__init__.py`), check and render it with
+   `blender -b --factory-startup -P tools/part.py -- NAME` (PNGs in parts-out/NAME/), show it live with `lib.bench('NAME')`.
+   Parts can be given to helper agents one each. Then place it in the car from its area script, set `status` to built.
 6. `python tools/specs.py check` (also runs on GitHub), `blender ... -P tools/specs.py -- fit` (model against spec
    sizes), `python tools/specs.py todo` (what is missing and where to look), `python tools/specs.py report` (specs/README.md).
 Trust order when sources disagree: measured > manual > catalogue > photo > olx > estimate.
