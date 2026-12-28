@@ -61,6 +61,52 @@
     "z": 45,
     "src": "estimate: flange on the bell housing at the engine front under the intake manifold, pinion into the gearbox"
    }
+  },
+  {
+   "name": "engine_block",
+   "objs": [
+    "engine_block",
+    "engine_block_core_plugs",
+    "engine_block_head_gasket"
+   ],
+   "where": "engine across the car, crankshaft along x, gearbox end at +x (car's left), intake side forward; not yet placed in the car (old placeholder still there)",
+   "status": "built",
+   "dims": [
+    {
+     "what": "length",
+     "axis": "x",
+     "cm": 56.8,
+     "src": "estimate: 5 cylinders at 9.0 cm pitch (estimate) + end walls, ratio checked on olx oto6150981550/06"
+    },
+    {
+     "what": "deck height above crank",
+     "cm": 23.0,
+     "src": "estimate: half stroke + typical diesel rod and piston (rod length not published)"
+    },
+    {
+     "what": "width at gearbox flange",
+     "axis": "y",
+     "cm": 41.0,
+     "src": "estimate: proportions of olx oto6151316585/07"
+    }
+   ],
+   "partno": [
+    {
+     "no": "5900813",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6150981550 (engine label, D5244T)",
+     "fits": "complete engine D5244T"
+    }
+   ],
+   "facts": [
+    {
+     "what": "cylinders, bore, stroke",
+     "value": "5, 81 mm, 93.2 mm",
+     "src": "manual owners-manual-my06-web.pdf p235"
+    }
+   ],
+   "look": "tape along the cam cover on the car (sets the cylinder pitch and the scale of the whole engine); engine label on the car"
   }
  ]
 }

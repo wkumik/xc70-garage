@@ -1,0 +1,93 @@
+"""Cylinder block (upper crankcase), Volvo D5244T, five cylinders in line, aluminium.
+Coordinates cm: x left, y rear, z up, as fitted across the car: crankshaft along x, gearbox end at +x, timing belt end at -x,
+intake side to the front (-y), exhaust side to the rear (+y).
+ORIGIN = on the crankshaft axis, half way along the block. The deck (head joint) is at z = DECK, the joint to the
+lower crankcase at z = SPLIT, just under the crank axis.
+
+SOURCES
+ Owner's manual MY06 p235: 5 cylinders, bore 81 mm, stroke 93.2 mm (measured values, not estimates).
+ Breakers' photos (looked at only, never leave this PC):
+  olx-parts/engine/oto6151316585/07.jpg  gearbox end square on: block outline, gearbox flange, crank flange, gussets
+                                 01, 14 intake side: vertical ribs, oil filter housing pad, engine mount at the timing end
+                                 06, 08 timing belt end
+  olx-parts/engine/oto6150981550/06.jpg  exhaust side near square on: five exhaust runners at the cylinder pitch
+                                 08.jpg  label: D5244T, part no 5900813
+  olx-parts/engine/1121006345/*  the lower crankcase on its own (D5244T4/5, Volvo 30777886): 5 bays, 6 main bearing webs
+ESTIMATES (no tape in any photo, the old engine in the car is not used for any size)
+ Cylinder pitch 9.0 (bore 8.1 + about 0.9 between, fits 6.1 pitches of head length in oto6150981550/06).
+ DECK 23.0 above the crank: half the stroke + a typical diesel rod and piston (rod length not published).
+ Widths from the proportions in oto6151316585/07: deck 26, skirt at the crank 30, gearbox flange 41.
+ End walls, rib count and places, plug places, bolt holes.
+LEFT OUT  bores (closed by the head), oil and water passages, the inside of the crankcase, casting numbers."""
+import numpy as np
+from shapely.geometry import Polygon,Point,box
+from shapely.ops import unary_union
+import kit
+from areas.haldex import put,prism,rev,cyl,ring,X,Y,Z
+
+NAME='engine_block'
+SPEC='engine/engine_block'
+ORIGIN='on the crankshaft axis, half way along the block'
+
+M=kit.MAT.setdefault
+M('eb_cast',((.30,.29,.27),.55,.62,1));M('eb_gasket',((.07,.07,.075),.6,.45,1));M('eb_plug',((.36,.34,.30),.9,.35,1))
+
+PITCH=9.0;BORE=8.1;STROKE=9.32
+N=5
+END=8.5                               # wall beyond the outer bore centres
+X0,X1=-(2*PITCH+END),2*PITCH+END      # -22.75 .. 22.75 measured to the end faces
+DECK=23.0;SPLIT=-2.5
+WD=13.0;WS=15.0;WF=20.5               # half widths: deck, skirt at the crank, gearbox flange
+XC=[(i-2)*PITCH for i in range(N)]    # cylinder centres
+
+def C(c,r,q=12):return Point(c).buffer(r,quad_segs=q)
+
+def body():
+    # cross section (y,z), pushed along x
+    sec=Polygon([(-WD,DECK),(WD,DECK),(WD,DECK-1.6),(WD-.8,DECK-2.6),(WD-.8,9),(WS,2.5),(WS,SPLIT),
+                 (-WS,SPLIT),(-WS,2.5),(-WD+.8,9),(-WD+.8,DECK-2.6),(-WD,DECK-1.6)])
+    P=[prism(sec,(X0,0,0),Y,Z,X1-X0,.35)]
+    # barrel bulges round each bore, both sides, between the ribs
+    for x in XC:
+        for s in (-1,1):
+            P.append(cyl(4.0,9.5,DECK-2.7,(x,s*(WD-4.35),0),Z,32,.4))
+    # vertical ribs between the cylinders and at the ends, both sides
+    fin=Polygon([(WD-.9,DECK-2.0),(WD+.6,DECK-3.0),(WS+.5,2.2),(WS+.5,SPLIT),(WS-.3,SPLIT),(WS-.3,2.5),(WD-.9,9)])
+    for x in [X0+.9]+[c+PITCH/2 for c in XC[:-1]]+[X1-.9]:
+        for s in (1,-1):
+            g=fin if s>0 else Polygon([(-a,b) for a,b in fin.exterior.coords])
+            P.append(prism(g,(x-.45,0,0),Y,Z,.9,.12))
+    # long rib along the skirt, both sides
+    for s in (1,-1):
+        P.append(prism(box(X0+.5,1.8,X1-.5,3.0),(0,WS+.5 if s>0 else -WS+.5,0),X,Z,1.0,.15))     # X,Z plates go toward -y
+    # gearbox end flange: wide at the bottom, gussets up to the deck (photo 07)
+    fl=Polygon([(-WF,SPLIT),(WF,SPLIT),(WF,4.0),(WF-2.5,8.5),(WS+.5,10.5),(WD+.5,16),(WD+.5,DECK-1),(-WD-.5,DECK-1),(-WD-.5,16),(-WS-.5,10.5),(-WF+2.5,8.5),(-WF,4.0)])
+    bolts=[(-WF+1.4,-1.2),(WF-1.4,-1.2),(-WF+1.6,3.6),(WF-1.6,3.6),(-WS+.2,9.6),(WS-.2,9.6),(-WD+1.2,15.0),(WD-1.2,15.0),(-WD+1.3,DECK-2.4),(WD-1.3,DECK-2.4)]
+    holes=unary_union([C(b,.55,10) for b in bolts]+[C((0,0),5.2,32).intersection(box(-6,SPLIT-1,6,6))])
+    P.append(prism(fl.buffer(.3).buffer(-.3).difference(holes),(X1,0,0),Y,Z,1.6,.2))
+    for b in bolts:P.append(prism(C(b,1.05,14).difference(C(b,.55,10)),(X1-1.2,0,0),Y,Z,1.2,.1))     # bosses behind the holes
+    for a in (-1,1):                                                                                     # gussets (photo 07)
+        P.append(prism(Polygon([(a*3,DECK-1.5),(a*WD*.8,DECK-1.5),(a*6.5,6.0)]).buffer(.4),(X1,0,0),Y,Z,.8+1.6,.15))     # stand .8 proud of the flange face
+    # timing end: plain face with the front main seal housing and an engine mount pad (photos 06, 08)
+    P.append(prism(Polygon([(-WS+.5,SPLIT),(WS-.5,SPLIT),(WS-.5,6),(WD-1,12),(-WD+1,12),(-WS+.5,6)]).buffer(.3).difference(C((0,0),3.2,24)),(X0-1.0,0,0),Y,Z,1.0,.2))
+    P.append(prism(box(-WD+1,DECK-9,-WD+7,DECK-2.5).buffer(.4),(X0-1.4,0,0),Y,Z,1.4,.2))
+    # oil filter housing pad on the intake side, between cylinders 2 and 3 (photo 01)
+    P.append(prism(box(XC[1]-1,7,XC[2]+1.5,15).buffer(.5),(0,-WD-.2+1.6,0),X,Z,1.6,.2))
+    put(NAME,P,'eb_cast',ang=35)
+
+def plugs():
+    """core plugs on the exhaust side, low on the skirt under cylinders 2 and 4 (estimate)"""
+    P=[]
+    z=7.3;y=WD-.8+(9-z)/(9-2.5)*(WS-WD+.8)                        # skirt surface at that height
+    for x in (XC[1],XC[3]):
+        P.append(rev([(1.6,-.3),(1.6,.3),(1.35,.4),(0,.4)],(x,y,z),Y,28))
+    put(NAME+'_core_plugs',P,'eb_plug',ang=35)
+
+def gasket():
+    """head gasket on the deck, with the five bores (dark steel layers)"""
+    g=Polygon([(X0+.2,-WD+.2),(X1-.2,-WD+.2),(X1-.2,WD-.2),(X0+.2,WD-.2)]).difference(unary_union([C((x,0),BORE/2+.15,32) for x in XC]))
+    g=g.difference(unary_union([C((x+s*PITCH/2,t*(WD-2.2)),.6,10) for x in XC[:1]+XC for s in (-1,1) for t in (-1,1)]))
+    put(NAME+'_head_gasket',[prism(g,(0,0,DECK),X,Y,.15,.03)],'eb_gasket',ang=35)
+
+def build():
+    body();plugs();gasket()
