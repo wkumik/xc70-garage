@@ -51,8 +51,8 @@ def lofx(S,m=44):
 def structure():
     # strut towers, painted, with the top plate, 3 nuts and the centre nut under a cap
     x,y,z=STRUT
-    put('strut_tower',[rev([(17,-22),(15.5,-10),(13,-3),(11.8,-.6),(11.4,0)],(x,y,z),Z,56)],PA,True)
-    put('strut_top_cap',[rev([(3.4,0),(3.4,1.6),(2.9,2.1),(1.6,2.2)],(x,y,z),Z,24)],RB,True)
+    put('strut_tower',[rev([(17,-22),(15.5,-10),(13,-3),(11.8,-.6),(11.4,0),(3.2,0),(3.2,-.25),(11.3,-.25),(11.6,-.7),(12.75,-3.1),(15.25,-10.05),(16.75,-22)],(x,y,z),Z,56,True)],PA,True)
+    put('strut_top_cap',[rev([(0,2.2),(1.6,2.2),(2.9,2.1),(3.4,1.6),(3.4,0),(3.2,0),(3.2,1.5),(2.7,1.9),(0,1.95)],(x,y,z),Z,24)],RB,True)
     put('strut_top_nut',[rev([(1.1,1.8),(1.1,3.2),(.8,3.5)],(x,y,z),Z,6)],hx.BO,True)
     for i,a in enumerate(np.radians((30,150,270))):put(f'strut_tower_nut_{i+1}',hexbolt((x+5.6*np.cos(a),y+5.6*np.sin(a),z),Z,1.3,1.8,1.05,.45),hx.BO,True)
     # ledge on top of the inner wing, from the lock carrier back to the scuttle, with a short wall down on the bay side
