@@ -23,7 +23,7 @@ import numpy as np
 from shapely.geometry import Polygon,Point,box
 from shapely.ops import unary_union
 import kit
-from areas.haldex import put,prism,rev,cyl,ring,hexa,frame,X,Y,Z
+from areas.haldex import put,prism,rev,cyl,ring,hexa,frame,solid,X,Y,Z
 
 NAME='engine_block'
 SPEC='engine/engine_block'
@@ -31,6 +31,7 @@ ORIGIN='on the crankshaft axis, half way along the block'
 
 M=kit.MAT.setdefault
 M('eb_cast',((.30,.29,.27),.55,.62,1));M('eb_gasket',((.07,.07,.075),.6,.45,1));M('eb_plug',((.36,.34,.30),.9,.35,1))
+M('eb_liner',((.20,.20,.21),.9,.32,1));M('eb_piston',((.55,.53,.50),.75,.4,1))
 M('eb_hole',((.012,.011,.01),.3,.7,1));M('eb_black',((.02,.02,.022),0,.5,1));M('eb_steel',((.42,.41,.39),.9,.3,1))
 
 PITCH=9.0;BORE=8.1;STROKE=9.32
@@ -39,7 +40,11 @@ END=8.5                               # wall beyond the outer bore centres
 X0,X1=-(2*PITCH+END),2*PITCH+END      # -26.5 .. 26.5, the end faces
 DECK=23.0;SPLIT=-2.5
 WD=13.0;WS=15.0;WF=20.5               # half widths: deck, skirt at the crank, gearbox flange
-XC=[(i-2)*PITCH for i in range(N)]    # cylinder centres
+XC=[(i-2)*PITCH for i in range(N)]    # cylinder centres, cylinder 1 at the timing belt end (estimate)
+LINER=.25                             # liner wall (estimate)
+ROD=15.0                              # connecting rod centres (estimate, not published)
+FIRING=(1,2,4,5,3)                    # firing order of the Volvo five; cranks 72 degrees apart
+CRANK=0                               # crank angle shown, degrees after cylinder 1 at top dead centre
 
 def C(c,r,q=12):return Point(c).buffer(r,quad_segs=q)
 
@@ -75,7 +80,8 @@ def body():
     # oil filter housing pad on the intake side, between cylinders 2 and 3 (photo 01)
     P.append(prism(box(XC[1]-1,7,XC[2]+1.5,15).buffer(.5),(0,-WD-.2+1.6,0),X,Z,1.6,.2))
     P+=details()
-    put(NAME,P,'eb_cast',ang=35)
+    o=put(NAME,P,'eb_cast',ang=35)
+    solid(o,'DIFFERENCE',[cyl(BORE/2+LINER,DECK-15,DECK+1,(x,0,0),Z,48,0) for x in XC])     # the five bores
     put(NAME+'_holes',HOLES,'eb_hole',ang=35)
 
 # ---------------- details from the intake side photo oto6151316585/04 (0.08 cm/px both ways) ----------------
@@ -154,5 +160,26 @@ def gasket():
     g=g.difference(unary_union([C((x+s*PITCH/2,t*(WD-2.2)),.6,10) for x in XC[:1]+XC for s in (-1,1) for t in (-1,1)]))
     put(NAME+'_head_gasket',[prism(g,(0,0,DECK),X,Y,.15,.03)],'eb_gasket',ang=35)
 
+def drop(i):
+    """how far piston i (1..5) sits below top dead centre at CRANK"""
+    t=np.radians(CRANK+(FIRING.index(i)*144)%360);r=STROKE/2
+    return r+ROD-(r*np.cos(t)+np.sqrt(ROD**2-(r*np.sin(t))**2))
+
+def bores():
+    """liners in the bores and the five pistons (each its own part: they move)"""
+    put(NAME+'_liners',[ring(BORE/2+LINER+.01,BORE/2,DECK-15,DECK-.02,(x,0,0),Z,48,.03) for x in XC],'eb_liner',ang=40)
+    R=BORE/2-.02;H=7.0                 # piston radius, height (crown to skirt bottom, estimate)
+    for i,x in enumerate(XC,1):
+        top=DECK-.03-drop(i)
+        # crown with the re-entrant (omega) bowl of a direct injection diesel, centre pip
+        prof=[(0,0),(.55,-.25),(1.4,-1.35),(2.1,-1.55),(2.45,-1.2),(2.3,-.35),(2.45,0),(R-.15,0),(R,-.15)]
+        # three ring grooves, then the skirt
+        z=-.15
+        for d,w in [(.75,.2),(.55,.2),(.55,.3)]:
+            z-=d;prof+=[(R,z),(R-.3,z),(R-.3,z-w),(R,z-w)];z-=w
+        prof+=[(R,-H+.2),(R-.15,-H),(R-.6,-H),(R-.6,-H+.8),(0,-H+.8)]
+        put(f'piston_{i}',[rev(prof[::-1],(x,0,top),Z,48)],'eb_piston',ang=40)
+        put(f'piston_{i}_rings',[ring(R+.005,R-.28,top+zz,top+zz+.18,(x,0,0),Z,48,.02) for zz in (-1.08,-1.81,-2.62)],'eb_steel',ang=40)
+
 def build():
-    HOLES.clear();body();plugs();gasket();fittings()
+    HOLES.clear();body();plugs();gasket();fittings();bores()

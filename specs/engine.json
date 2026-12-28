@@ -74,7 +74,18 @@
     "oil_pressure_sensor",
     "oil_pressure_sensor_body",
     "coolant_drain_plug",
-    "crank_position_sensor"
+    "crank_position_sensor",
+    "engine_block_liners",
+    "piston_1",
+    "piston_2",
+    "piston_3",
+    "piston_4",
+    "piston_5",
+    "piston_1_rings",
+    "piston_2_rings",
+    "piston_3_rings",
+    "piston_4_rings",
+    "piston_5_rings"
    ],
    "where": "engine across the car, crankshaft along x, gearbox end at +x (car's left), intake side forward; not yet placed in the car (old placeholder still there)",
    "status": "built",
@@ -111,6 +122,11 @@
      "what": "cylinders, bore, stroke",
      "value": "5, 81 mm, 93.2 mm",
      "src": "manual owners-manual-my06-web.pdf p235"
+    },
+    {
+     "what": "pistons",
+     "value": "bowl, ring grooves, compression height and rod length are estimates; shown with cylinder 1 at top dead centre, firing order 1-2-4-5-3",
+     "src": "estimate (model/lib/engine_block.py)"
     }
    ],
    "look": "tape along the cam cover on the car (sets the cylinder pitch and the scale of the whole engine); engine label on the car"
