@@ -1,9 +1,9 @@
 """Try one or more areas on the saved car, without touching the owner's open Blender.
-blender -b --factory-startup -Y model/xc70_work.blend -P tools/area.py -- AREAS OUTDIR VIEWS [only=PREFIX,PREFIX] [res=1400x900] [clay] [save=FILE.blend]
+blender -b --factory-startup -Y model/xc70_work.blend -P tools/area.py -- AREAS OUTDIR VIEWS [only=PREFIX,PREFIX] [hide=PREFIX,PREFIX] [res=1400x900] [clay] [save=FILE.blend]
 AREAS  names in model/areas joined by commas, or none
 VIEWS  joined by ';' : name:camx,camy,camz>atx,aty,atz,lens      (cm, lens in mm on a 36 mm sensor)
        or ortho       : name:front|rear|left|right|top|under@cx,cy,cz,width   (cm)
-only=  render only objects whose names start with these; clay = plain grey, shows the surface; zebra = stripe reflections, shows lumps"""
+only=  render only objects whose names start with these; hide= leave out objects whose names start with these; clay = plain grey, shows the surface; zebra = stripe reflections, shows lumps"""
 import sys,os,importlib
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path[:0]=[R+'/model',R+'/model/_libs']
 import bpy
@@ -16,7 +16,7 @@ if a[0]!='none':
 bpy.context.view_layer.update()
 vis=[o for o in sc.objects if o.type=='MESH' and not o.hide_get()]
 for o in sc.objects:
-    if o.type=='MESH':o.hide_render=o not in vis or ('only' in opt and not o.name.startswith(tuple(opt['only'].split(','))))
+    if o.type=='MESH':o.hide_render=o not in vis or ('only' in opt and not o.name.startswith(tuple(opt['only'].split(',')))) or ('hide' in opt and o.name.startswith(tuple(opt['hide'].split(','))))
 print('OBJECTS',len(vis),'TRIS',sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in vis))
 if 'save' in opt:bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(opt['save']),copy=True)
 if 'zebra' in opt:

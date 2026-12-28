@@ -94,8 +94,8 @@ Engine, underside and interior: made from scratch by script, one small group of 
 Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that mesh first came from isn't proven, so the garage owner
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
-## State (2026-12-27)
-376 objects, 677,000 triangles. Clean build passes, and redoing one area gives the same car.
+## State (2026-12-28)
+486 objects, 733,000 triangles. Clean build passes, and redoing one area gives the same car.
 
 | Area | State |
 |---|---|
@@ -104,12 +104,15 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `rear_end` | done: lamps, bumper, tow bar, badges, wiper |
 | `body` | done: doors, bonnet, tailgate, glass, mirrors, rails split into named parts |
 | `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
-| battery, engine, interior | not started, need photos |
+| `engine` | first version from 19 phone photos, **no tape in any shot, sizes estimated** from strut towers and known neighbours: strut towers and brace, lock carrier, cover, coolant and steering tanks, ECM box (front right, not the battery), timing belt cover, fuse box, air box, intake ducts |
+| `engine_head` | first version by Gemini: head, cam cover, intake, 5 injectors, fuel rail and pipes, glow plugs, harness; also estimates |
+| battery, interior | not started, need photos |
 
 Issue #16 has no answer yet.
 
 ## To do
 - [ ] Battery area, then its guide
+- [ ] Engine: drive belt and pulleys, turbo and heat shield, VOLVO lettering on the cover (Gemini, `engine_extras.py`); engine label for the code; a shot with a tape for scale
 - [ ] Correct the Haldex area from underside photos; find out if it is generation 2 or 3 (label on the control unit)
 - [ ] Rear: small stray tabs on top of the tail lamps; top edge of the tailgate glass is wavy; tailgate 1.5 to 2 cm too far forward;
       dark slot under it too wide; lamp red a bit bright; exhaust tip and third brake light missing
@@ -132,3 +135,4 @@ Overlap the shots, even light, no flash, a ruler or tape in some of them. One wi
 ## Best photos
 In `exterior/`: DSC03628 front left wheel; 3632, 3635 tread; 3635, 3638, 3641 front, headlamp, fog lamp, bumper; 3390 front left view;
 3572 to 3600 rear, tow bar, wheels; 3698.
+In `engine/`: IMG_20261228_135623 whole bay from front left; 135631 front right; 135652, 135654, 135721 head and injectors; 135727 timing belt cover.
