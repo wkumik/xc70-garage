@@ -1,0 +1,79 @@
+{
+ "note": "Sculpted plastic engine cover (D5244T Euro 3): model/areas/engine_cover.py. Photos engine/IMG_20261228_135623..135637 (no tape, sizes estimated).",
+ "parts": [
+  {
+   "name": "engine_cover",
+   "objs": [
+    "engine_cover"
+   ],
+   "where": "snapped over engine_head on 3 ball studs, spanning right timing_belt_cover to left intake elbow",
+   "pos_cm": [
+    -14.0,
+    -13.3,
+    76.5
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 54.9,
+     "src": "estimate from photo IMG_20261228_135625814_HDR.jpg"
+    },
+    {
+     "what": "depth",
+     "axis": "y",
+     "cm": 33.0,
+     "src": "estimate from photo IMG_20261228_135625814_HDR.jpg"
+    },
+    {
+     "what": "height",
+     "axis": "z",
+     "cm": 10.9,
+     "src": "estimate from photo IMG_20261228_135635784_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "moulded text",
+     "value": "VOLVO / COMMON RAIL DIESEL (no D5 badge on this 2004 Euro 3 cover)",
+     "src": "photo IMG_20261228_135625814_HDR.jpg"
+    },
+    {
+     "what": "mounting",
+     "value": "3 rubber grommets on head ball studs (engine_cover_grommet_1..3)",
+     "src": "photo IMG_20261228_135721721.jpg"
+    }
+   ],
+   "look": "photo of underside of cover for OE part number moulded into plastic; tape across width/depth"
+  },
+  {
+   "name": "engine_cover_grommet",
+   "objs": [
+    "engine_cover_grommet_1",
+    "engine_cover_grommet_2",
+    "engine_cover_grommet_3"
+   ],
+   "where": "underside of engine_cover, snapping onto cover_mount_stud_1..3",
+   "status": "built",
+   "dims": [
+    {
+     "what": "outer diameter",
+     "axis": "x",
+     "cm": 3.3,
+     "src": "estimate from photo IMG_20261228_135721721.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "count",
+     "value": "3",
+     "src": "photo IMG_20261228_135657440.jpg"
+    }
+   ],
+   "look": "Volvo OE grommet part number (30731426 / 8631698 - verify in catalogue)"
+  }
+ ]
+}

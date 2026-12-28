@@ -1,0 +1,520 @@
+{
+ "note": "Engine under the cover (D5244T 2.4 D5 163 hp Euro 3): model/areas/engine_head.py. Positions and sizes from owner's photos engine/IMG_20261228_135652..135727 against engine.py neighbours (no tape in shots, so sizes are estimates).",
+ "parts": [
+  {
+   "name": "cylinder_head",
+   "objs": [
+    "cylinder_head"
+   ],
+   "where": "on top of engine_block, transverse between timing_belt_cover (-x) and gearbox (+x)",
+   "pos_cm": [
+    -15.0,
+    -12.2,
+    68.1
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 43.6,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg (fitted to engine_block and timing_belt_cover)"
+    },
+    {
+     "what": "depth",
+     "axis": "y",
+     "cm": 26.9,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    },
+    {
+     "what": "height",
+     "axis": "z",
+     "cm": 6.2,
+     "src": "estimate from engine.py placeholder (z 65..71.2)"
+    }
+   ],
+   "partno": [
+    {
+     "no": "08692974002",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1121116123",
+     "fits": "2.4 D5 163 hp Euro 3"
+    }
+   ],
+   "facts": [
+    {
+     "what": "cylinders",
+     "value": "5 inline transverse, 2401 cc",
+     "src": "manual owners-manual-my06-web.pdf p235"
+    }
+   ],
+   "look": "tape measurement of head length/depth; casting number photo on head"
+  },
+  {
+   "name": "cam_cover_intake_manifold",
+   "objs": [
+    "cam_cover",
+    "intake_manifold",
+    "intake_manifold_snout"
+   ],
+   "where": "integrated cast aluminium cam cover and intake plenum on top of cylinder_head with VOLVO cast on middle-left deck",
+   "pos_cm": [
+    -14.8,
+    -10.5,
+    72.9
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "cm": 44.0,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    },
+    {
+     "what": "depth",
+     "cm": 23.7,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bolt count",
+     "value": "7 front flange bolts and 6 rear bolts (estimate from photos 135654, 135721)",
+     "src": "photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "look": "casting number next to VOLVO logo on plenum; motostacja / otomoto for D5244T Euro 3 cam cover OE number"
+  },
+  {
+   "name": "oil_filler_neck",
+   "objs": [
+    "oil_filler_neck"
+   ],
+   "where": "cast at right end (-x) of cam_cover next to timing_belt_cover, rising to oil_filler_cap",
+   "pos_cm": [
+    -33.0,
+    -12.0,
+    74.4
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "height",
+     "axis": "z",
+     "cm": 4.7,
+     "src": "estimate from photo IMG_20261228_135721721.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "oil capacity",
+     "value": "about 6.2 L incl. filter (check 2004 D5244T manual; MY06 D5244T4 lists 6.2 L)",
+     "src": "manual owners-manual-my06-web.pdf p238"
+    }
+   ],
+   "look": "oil filler cap OE number and neck diameter with tape"
+  },
+  {
+   "name": "fuel_injector",
+   "objs": [
+    "injector_cyl_1",
+    "injector_cyl_2",
+    "injector_cyl_3",
+    "injector_cyl_4",
+    "injector_cyl_5"
+   ],
+   "where": "5 common-rail injectors along rear trough of cam_cover (y -2.6, tilted 22 deg rearward), with clamps and leak-off hose",
+   "pos_cm": [
+    -14.3,
+    -2.6,
+    74.4
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "exposed height",
+     "axis": "z",
+     "cm": 6.7,
+     "src": "estimate from photo IMG_20261228_135721721.jpg"
+    }
+   ],
+   "partno": [
+    {
+     "no": "0445110078",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "olx 1107192458",
+     "fits": "2.4 D5 163 hp Euro 3 (most common)"
+    },
+    {
+     "no": "0445110251",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "olx 1107245298",
+     "fits": "2.4 D5 Euro 3/4 variant; confirm on injector top cap"
+    }
+   ],
+   "facts": [
+    {
+     "what": "count",
+     "value": "5 (one per cylinder, each with forked clamp and Torx bolt)",
+     "src": "photo IMG_20261228_135654760_HDR.jpg"
+    },
+    {
+     "what": "cylinder pitch",
+     "value": "8.6 cm in model (trimmed ~5% from 9.1 cm published whiteblock pitch to fit engine_block)",
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "look": "close-up photo of Bosch number on injector solenoid top; motostacja for Volvo OE number"
+  },
+  {
+   "name": "fuel_rail",
+   "objs": [
+    "fuel_rail",
+    "fuel_rail_pressure_sensor",
+    "fuel_rail_regulator"
+   ],
+   "where": "forged common rail along front face of cylinder_head (y -22.6, z 71.7), sensor on right end, regulator on left",
+   "pos_cm": [
+    -14.0,
+    -21.9,
+    72.0
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "length",
+     "cm": 38.4,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "motostacja / otomoto for Bosch common rail, pressure sensor and regulator OE numbers"
+  },
+  {
+   "name": "fuel_pipe",
+   "objs": [
+    "fuel_pipe_cyl_1",
+    "fuel_pipe_cyl_2",
+    "fuel_pipe_cyl_3",
+    "fuel_pipe_cyl_4",
+    "fuel_pipe_cyl_5"
+   ],
+   "where": "5 bent 6 mm steel high-pressure pipes arching over intake_manifold from fuel_rail back to injector_cyl_1..5",
+   "status": "built",
+   "dims": [
+    {
+     "what": "pipe OD",
+     "cm": 0.6,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "count",
+     "value": "5",
+     "src": "photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "look": "motostacja / otomoto for Volvo OE injector pipe set numbers"
+  },
+  {
+   "name": "glow_plug",
+   "objs": [
+    "glow_plug_cyl_1",
+    "glow_plug_cyl_2",
+    "glow_plug_cyl_3",
+    "glow_plug_cyl_4",
+    "glow_plug_cyl_5"
+   ],
+   "where": "5 glow plugs tucked along front face of cylinder_head below fuel_rail, linked by glow_plug_harness",
+   "status": "built",
+   "dims": [
+    {
+     "what": "exposed height",
+     "axis": "z",
+     "cm": 3.8,
+     "src": "estimate from photo IMG_20261228_135657440.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "count",
+     "value": "5",
+     "src": "estimate from 5-cylinder D5244T layout"
+    }
+   ],
+   "look": "motostacja swiece zarowe ktypenr 16845 for length, thread and OE number"
+  },
+  {
+   "name": "intake_charge_elbow",
+   "objs": [
+    "intake_charge_elbow",
+    "egr_mixer_pipe"
+   ],
+   "where": "curved rubber charge-air elbow from intake_manifold_snout front-left into cast aluminium EGR/mixer pipe",
+   "pos_cm": [
+    0.0,
+    -27.5,
+    69.6
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "hose OD",
+     "cm": 5.6,
+     "src": "estimate from photo IMG_20261228_135657440.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "part number printed on rubber elbow; motostacja / otomoto for OE number"
+  },
+  {
+   "name": "oil_filter_housing_cap",
+   "objs": [
+    "oil_filter_housing_cap"
+   ],
+   "where": "front-right of engine block ahead of fuel_rail, black cylindrical cap with hex boss",
+   "pos_cm": [
+    -15.5,
+    -29.2,
+    65.7
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "diameter",
+     "axis": "x",
+     "cm": 7.6,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "motostacja filtr oleju ktypenr 16845 for filter & cap OE number and 36 mm hex check"
+  },
+  {
+   "name": "oil_dipstick",
+   "objs": [
+    "oil_dipstick"
+   ],
+   "where": "front of engine ahead of intake_charge_elbow; bright red pull ring peeks under engine_cover front edge",
+   "pos_cm": [
+    -6.2,
+    -28.8,
+    63.2
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "ring width",
+     "axis": "x",
+     "cm": 3.1,
+     "src": "estimate from photo IMG_20261228_135631278_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "Volvo OE dipstick number from otomoto/catalogue"
+  },
+  {
+   "name": "engine_torque_mount_upper",
+   "objs": [
+    "engine_torque_mount_upper",
+    "engine_torque_bushing_upper",
+    "engine_torque_mount_bolt"
+   ],
+   "where": "rear-left corner of cylinder_head/cam_cover behind engine_cover, ribbed cast aluminium arm rising to rubber bushing clamped by dark steel U-saddle under strut_brace",
+   "pos_cm": [
+    9.5,
+    7.5,
+    75.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "bracket span",
+     "cm": 13.4,
+     "src": "estimate from photos IMG_20261228_135654760_HDR.jpg, IMG_20261228_135657440.jpg"
+    },
+    {
+     "what": "bushing eye outer size",
+     "cm": 5.8,
+     "src": "estimate from photo IMG_20261228_135721721.jpg"
+    },
+    {
+     "what": "cross bolt diameter",
+     "cm": 1.2,
+     "src": "estimate from photo IMG_20261228_135721721.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "bracket ribs",
+     "value": "4 vertical cast stiffening ribs between head mounting foot and bushing eye",
+     "src": "photo IMG_20261228_135657440.jpg"
+    },
+    {
+     "what": "bushing style",
+     "value": "updated P2 rounded-square upper torque bushing clamped in U-saddle under strut_brace",
+     "src": "photo IMG_20261228_135721721.jpg"
+    }
+   ],
+   "look": "motostacja / otomoto for Volvo P2 D5 upper engine torque mount bracket & square bushing OE numbers (e.g. 30680774 / 8649597); tape check on bushing OD and cross-bolt head"
+  },
+  {
+   "name": "high_pressure_fuel_pump",
+   "objs": [
+    "high_pressure_fuel_pump",
+    "hp_fuel_feed_pipe"
+   ],
+   "where": "bolted to left (+X) end of cylinder_head between cam_cover and fuse_box, ahead of engine_torque_mount_upper and behind air_intake_hose, with 6 mm steel HP feed pipe to fuel_rail",
+   "pos_cm": [
+    11.8,
+    -6.0,
+    68.0
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "pump length",
+     "cm": 11.1,
+     "src": "estimate from photos olx 1107148247 02.jpg, IMG_20261228_135657440.jpg"
+    },
+    {
+     "what": "pump body height",
+     "cm": 11.2,
+     "src": "estimate from photos olx 1107148247 01.jpg, IMG_20261228_135700.jpg"
+    },
+    {
+     "what": "hp feed pipe OD",
+     "cm": 0.6,
+     "src": "estimate from photo IMG_20261228_135657440.jpg"
+    }
+   ],
+   "partno": [
+    {
+     "no": "0445010111",
+     "type": "aftermarket",
+     "brand": "Bosch",
+     "src": "olx 1107148247",
+     "fits": "2.4 D5 D5244T CP3S3"
+    },
+    {
+     "no": "8692521",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1107148247",
+     "fits": "2.4 D5 D5244T"
+    },
+    {
+     "no": "30756125",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1107148241",
+     "fits": "2.4 D5 D5244T"
+    }
+   ],
+   "facts": [
+    {
+     "what": "pump architecture",
+     "value": "Bosch CP3S3 3-lobe radial-piston high-pressure common-rail pump with triangular 3-bolt alu flange, MPROP metering unit and green 2-pin fuel temp sensor",
+     "src": "photo olx 1107148247 01.jpg"
+    }
+   ],
+   "look": "tape measurement of pump body length and flange bolt circle; confirm Bosch 0445010111 / Volvo 8692521 on car pump housing"
+  },
+  {
+   "name": "vacuum_pump",
+   "objs": [
+    "vacuum_pump"
+   ],
+   "where": "rear-left (+X, +Y) corner of cylinder_head / engine_block behind high_pressure_fuel_pump and directly under engine_torque_mount_upper, driven off the exhaust camshaft",
+   "pos_cm": [
+    9.4,
+    3.8,
+    65.4
+   ],
+   "status": "built",
+   "facts": [
+    {
+     "what": "manufacturer",
+     "value": "Ixetic Germany (cast on 4-rib outer cover plate)",
+     "src": "olx oto6151304173 06.jpg"
+    },
+    {
+     "what": "features",
+     "value": "cast alu vane-pump drum with 4-rib outer cover, 4 perimeter Torx screws, rubber-capped upper port boss, 2 bolted mounting ears + alignment boss, and tangential stepped brake-booster spigot",
+     "src": "olx oto6151304173 01.jpg, 02.jpg, 05.jpg"
+    }
+   ],
+   "dims": [
+    {
+     "what": "overall depth",
+     "axis": "x",
+     "cm": 8.1,
+     "src": "estimate from olx oto6151304173 01.jpg, 03.jpg"
+    },
+    {
+     "what": "overall height",
+     "axis": "z",
+     "cm": 8.0,
+     "src": "estimate from olx oto6151304173 01.jpg, 05.jpg"
+    },
+    {
+     "what": "drum diameter",
+     "cm": 6.8,
+     "src": "estimate from olx oto6151304173 05.jpg and engine_torque_mount_upper clearance"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30731825",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx oto6151304173",
+     "fits": "2.4 D5 D5244T"
+    }
+   ],
+   "look": "tape check of drum diameter and cover depth on the car; confirm vacuum hose OD and check-valve orientation"
+  },
+  {
+   "name": "vacuum_pump_hose",
+   "objs": [
+    "vacuum_pump_hose"
+   ],
+   "where": "moulded black rubber brake-booster vacuum hose from vacuum_pump tangential spigot rearward-left under strut_brace with inline black/white one-way check valve to scuttle_wall inboard of brake_fluid_reservoir",
+   "pos_cm": [
+    13.2,
+    13.8,
+    66.6
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "hose OD",
+     "cm": 1.4,
+     "src": "estimate from photo IMG_20261228_135712754_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "check valve",
+     "value": "inline cylindrical black/white plastic one-way check valve mid-run",
+     "src": "estimate from Volvo P2 brake booster vacuum line layout"
+    }
+   ],
+   "look": "Volvo OE vacuum hose + check valve number from motostacja / otomoto; tape check on hose OD"
+  }
+ ]
+}

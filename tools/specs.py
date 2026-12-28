@@ -34,7 +34,9 @@ def areas():
     for f in sorted(glob.glob(os.path.join(SPECS,'*.json'))):
         yield os.path.basename(f)[:-5],json.load(open(f,encoding='utf-8'))
 
-def kind(src):return (src or '').split()[0].lower() if src else ''
+def kind(src):
+    k=(src or '').split()[0].lower() if src else ''
+    return 'olx' if k=='otomoto' else k   # otomoto ads rank with OLX ads
 
 def check(quiet=False):
     err,warn=[],[]

@@ -1,0 +1,389 @@
+{
+ "note": "Accessory belt, pulleys and heat shields: model/areas/engine_extras.py. Photos engine/IMG_20261228_135631, 135633, 135652, 135654, 135721, 135727 (no tape, sizes estimated).",
+ "parts": [
+  {
+   "name": "power_steering_pump",
+   "objs": [
+    "power_steering_pump"
+   ],
+   "where": "front-right top of engine block, right behind power_steering_pulley",
+   "pos_cm": [
+    -29.4,
+    -31.2,
+    62.4
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "length",
+     "axis": "x",
+     "cm": 9.2,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30741122",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx oto6151302001",
+     "fits": "P2 2.4D / D5"
+    },
+    {
+     "no": "7613955147",
+     "type": "aftermarket",
+     "brand": "ZF",
+     "src": "olx oto6151302001",
+     "fits": "P2 2.4D / D5"
+    }
+   ],
+   "facts": [
+    {
+     "what": "suction hose part number",
+     "value": "VOLVO 30645081 Denmark (printed on hose over PS pump)",
+     "src": "photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "look": "confirm pump label in sharper close-up; tape measurement of pulley diameter"
+  },
+  {
+   "name": "power_steering_pulley",
+   "objs": [
+    "power_steering_pulley"
+   ],
+   "where": "right face of power_steering_pump (x -35.4), largest visible spoked black pulley",
+   "pos_cm": [
+    -35.4,
+    -31.2,
+    61.0
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "diameter",
+     "axis": "z",
+     "cm": 12.4,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "measure pulley diameter with tape"
+  },
+  {
+   "name": "accessory_belt",
+   "objs": [
+    "accessory_belt"
+   ],
+   "where": "right end of engine (x -35.4), wrapping crank, PS pump, idler, alternator and A/C compressor pulleys",
+   "pos_cm": [
+    -35.4,
+    -32.1,
+    53.4
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 2.1,
+     "src": "estimate from photo IMG_20261228_135727662.jpg (6-rib PK belt ~21 mm)"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "ribs",
+     "value": "6-rib serpentine (6PK)",
+     "src": "photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "look": "motostacja pasek wielorowkowy ktypenr 16845 for belt length (e.g. 6PK1840/1842) and OE number"
+  },
+  {
+   "name": "accessory_belt_idler_pulley",
+   "objs": [
+    "accessory_belt_idler_pulley"
+   ],
+   "where": "between power_steering_pulley and A/C compressor pulley, smooth steel face",
+   "pos_cm": [
+    -34.7,
+    -37.5,
+    55.5
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "diameter",
+     "cm": 5.5,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "motostacja rolka napinacza ktypenr 16845 for diameter and OE number"
+  },
+  {
+   "name": "ac_compressor_pulley",
+   "objs": [
+    "ac_compressor_pulley"
+   ],
+   "where": "lower-front right face of engine below alternator",
+   "pos_cm": [
+    -29.4,
+    -42.8,
+    47.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "pulley diameter",
+     "axis": "z",
+     "cm": 10.0,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "motostacja sprezarka klimatyzacji ktypenr 16845 for pulley diameter and OE number"
+  },
+  {
+   "name": "crankshaft_pulley",
+   "objs": [
+    "crankshaft_pulley"
+   ],
+   "where": "lower-rear right end of engine crankshaft",
+   "pos_cm": [
+    -35.5,
+    -22.8,
+    46.2
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "diameter",
+     "axis": "z",
+     "cm": 12.6,
+     "src": "estimate from D5244T belt geometry"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "motostacja kolo pasowe walu ktypenr 16845 for exact OD and OE number"
+  },
+  {
+   "name": "turbo_heat_shield",
+   "objs": [
+    "turbo_heat_shield"
+   ],
+   "where": "curved dimpled aluminium shield behind rear of cylinder_head over exhaust manifold / turbo",
+   "pos_cm": [
+    -15.3,
+    5.7,
+    63.7
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 39.5,
+     "src": "estimate from photo IMG_20261228_135654760_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "underside / rear-of-engine photos for lower shape and OE number"
+  },
+  {
+   "name": "bulkhead_heat_shield",
+   "objs": [
+    "bulkhead_heat_shield"
+   ],
+   "where": "foil-faced thermal mat on scuttle_wall directly behind engine under strut_brace",
+   "pos_cm": [
+    -19.0,
+    16.8,
+    68.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 42.0,
+     "src": "estimate from photo IMG_20261228_135652359_HDR.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "otomoto bulkhead insulation mat OE number"
+  },
+  {
+   "name": "brake_fluid_reservoir",
+   "objs": [
+    "brake_fluid_reservoir",
+    "brake_fluid_cap"
+   ],
+   "where": "left side behind strut_brace and fuse_box, inboard of left strut_tower, mounted on master cylinder at scuttle_wall",
+   "pos_cm": [
+    21.6,
+    16.5,
+    74.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "tank width",
+     "cm": 11.2,
+     "src": "estimate from photo IMG_20261228_135708987_HDR.jpg against strut_brace"
+    },
+    {
+     "what": "tank depth",
+     "cm": 7.2,
+     "src": "estimate from photo IMG_20261228_135708987_HDR.jpg between strut_brace and scuttle_wall"
+    },
+    {
+     "what": "total height with boss",
+     "cm": 14.3,
+     "src": "estimate from photo IMG_20261228_135708987_HDR.jpg"
+    },
+    {
+     "what": "cap diameter",
+     "cm": 5.2,
+     "src": "estimate from photo IMG_20261228_135712754_HDR.jpg"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30714320",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1082902024",
+     "fits": "P2 V70 / XC70 / S60 / S80 (servo + master cylinder + reservoir assembly)"
+    },
+    {
+     "no": "03.7859-6001.4",
+     "type": "aftermarket",
+     "brand": "ATE",
+     "src": "olx 1082902024",
+     "fits": "P2 V70 / XC70 / S60 / S80"
+    }
+   ],
+   "facts": [
+    {
+     "what": "listed in engine bay overview",
+     "value": "item 8a: Clutch/brake fluid reservoir (left-hand drive car)",
+     "src": "manual owners-manual-my06-web.pdf p168"
+    },
+    {
+     "what": "shared reservoir and fluid spec",
+     "value": "common brake/clutch reservoir, 0.6 litres DOT 4+",
+     "src": "manual owners-manual-my06-web.pdf p173, p239"
+    },
+    {
+     "what": "cap label",
+     "value": "black fluted cap with yellow-green/olive DOT 4+ top ring (USE ONLY DOT 4+ FLUID FROM A SEALED CONTAINER)",
+     "src": "photo IMG_20261228_135712754_HDR.jpg"
+    }
+   ],
+   "look": "tape measurement of reservoir body and cap diameter; separate reservoir OE number via motostacja/Skandix"
+  },
+  {
+   "name": "power_steering_suction_hose",
+   "objs": [
+    "power_steering_suction_hose"
+   ],
+   "where": "exits front-bottom of power_steering_reservoir (-X), passes between ecm_box and timing_belt_cover, through U-clip on engine_lifting_eye_front above power_steering_pulley, and J-sweeps into power_steering_pump suction spigot",
+   "pos_cm": [
+    -37.6,
+    -30.6,
+    64.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "hose OD",
+     "cm": 2.2,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30645081",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "photo IMG_20261228_135727662.jpg",
+     "fits": "2.4 D5 D5244T, printed VOLVO 30645081 Denmark"
+    }
+   ],
+   "facts": [
+    {
+     "what": "hose markings",
+     "value": "VOLVO 30645081 Denmark",
+     "src": "photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "look": "tape measurement of hose OD and end-to-end length"
+  },
+  {
+   "name": "engine_lifting_eye_front",
+   "objs": [
+    "engine_lifting_eye_front"
+   ],
+   "where": "front-right corner of engine block / power_steering_pump bracket beside timing_belt_cover, with circular lifting hole and front steel U-clip holding power_steering_suction_hose",
+   "pos_cm": [
+    -32.8,
+    -28.8,
+    68.0
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "lug height",
+     "axis": "z",
+     "cm": 6.5,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "hose clip",
+     "value": "bent sheet-metal U-clip bolted to front shoulder holding power_steering_suction_hose",
+     "src": "photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "look": "tape measurement of lifting eye height, thickness, and hole diameter; OE part number"
+  },
+  {
+   "name": "power_steering_pressure_pipe",
+   "objs": [
+    "power_steering_pressure_pipe"
+   ],
+   "where": "steel high-pressure line from front-inboard union on power_steering_pump, sweeping +X in front of oil_filter_housing_cap with rubber damper bracket and down toward steering rack",
+   "pos_cm": [
+    -18.8,
+    -34.1,
+    55.1
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "pipe OD",
+     "cm": 1.0,
+     "src": "estimate from photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "mountings",
+     "value": "hex union nut at pump, rubber-cushioned support clip in front of oil filter, crimped hose section",
+     "src": "photo IMG_20261228_135727662.jpg"
+    }
+   ],
+   "look": "tape measurement of steel pipe OD (8/10 mm) and Volvo OE part number"
+  }
+ ]
+}

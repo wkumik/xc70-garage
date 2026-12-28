@@ -26,10 +26,11 @@ ROUND 3: boldened VOLVO lettering stroke weight, trimmed bulkhead_heat_shield x1
  mount like 135652/135654), raised turbo_heat_shield shoulder to z 72.4 so it peeks behind injectors, added cast ribs
  on power_steering_pump housing and stepped hub flange on pulleys."""
 import numpy as np,bpy
-from shapely.geometry import Polygon,Point
+from shapely.geometry import Polygon,Point,LineString
+from shapely.ops import unary_union
 import kit
 from areas import haldex as hx
-from areas.haldex import put,prism,rev,cyl,ring,sweep,spline,rr,hexbolt,fix,unit,X,Y,Z
+from areas.haldex import put,prism,rev,cyl,ring,sweep,spline,rr,hexbolt,fix,unit,frame,X,Y,Z
 
 REPLACES=()
 
@@ -43,8 +44,12 @@ M('cover_volvo',((.14,.145,.15),.48,.30,1))
 M('cover_sub',((.11,.115,.12),.28,.40,1))
 M('cover_black',((.028,.028,.03),0,.62,1))
 M('bolt',((.30,.27,.21),.8,.45,1))
+M('brake_tank',((.72,.71,.64),0,.38,1))
+M('dot4_ring',((.52,.56,.14),0,.55,1))
+M('rubber',((.025,.025,.027),0,.68,1))
+M('steel_pipe',((.32,.32,.31),.88,.32,1))
 
-AL,AD,HS,FS,BR,CV,CS,CB,BO='alu_cast','alu_dirty','heat_shield','foil_shield','belt_rubber','cover_volvo','cover_sub','cover_black','bolt'
+AL,AD,HS,FS,BR,CV,CS,CB,BO,BT,DR,RB,SP='alu_cast','alu_dirty','heat_shield','foil_shield','belt_rubber','cover_volvo','cover_sub','cover_black','bolt','brake_tank','dot4_ring','rubber','steel_pipe'
 
 # ---- positions (cm, estimates matched to engine.py & 135727) ----
 BELT_X=-35.4                   # serpentine belt mid-plane (aligns with alternator pulley x -37.5..-34)
@@ -165,5 +170,122 @@ def heat_shields():
         return V
     put('bulkhead_heat_shield',[prism(f_poly,(-40.0,0,0),Y,Z,42.0,.25,2.5)],FS,ang=40,mod=crinkle)
 
+def brake_fluid():
+    # White translucent brake/clutch fluid reservoir + black fluted DOT 4+ cap behind strut_brace (photos 135708, 135712)
+    cx,cy=22.5,16.2
+    bx,by=21.6,16.3
+    parts=[
+        # Lower & mid sculpted translucent tank (z 72.5..78.4, clears under strut_brace z>=78.9)
+        prism(rr(5.2,3.3,1.1,(bx,by)),(0,0,72.5),X,Y,5.9,.35)+(0,),
+        prism(rr(5.35,3.4,1.1,(bx,by)),(0,0,75.9),X,Y,.7,.18)+(0,),
+        # Upper deck tucked cleanly behind strut_brace (y 13.8..19.6, z 78.0..79.5)
+        prism(rr(5.0,2.9,1.0,(bx,16.7)),(0,0,78.0),X,Y,1.5,.3)+(0,),
+        # Raised filler neck (z 79.3..80.8)
+        cyl(2.15,79.3,80.8,(cx,cy,0),Z,28,.12)+(0,),
+        # Two lower translucent feed spigots into master cylinder boss
+        cyl(1.45,69.2,72.8,(19.1,cy,0),Z,20,.15)+(0,),
+        cyl(1.45,69.2,72.8,(24.1,cy,0),Z,20,.15)+(0,),
+        # Level sensor plug housing on inboard (-x) side (total x 15.8..26.8 = 11.0 cm)
+        prism(rr(.7,1.0,.25,(16.5,16.1)),(0,0,73.3),X,Y,1.6,.12)+(1,),
+        # Lower master-cylinder mounting boss & rear bulkhead flange meeting scuttle_wall (y 12.9..20.1, z 66.5..70.0)
+        cyl(1.75,12.9,20.1,(bx,0,68.25),Y,24,.15)+(2,),
+        prism(rr(3.4,1.75,.5,(bx,68.25)),(0,20.1,0),X,Z,.7,.12)+(2,),
+        *[p+(3,) for p in hexbolt((bx-2.3,19.4,68.25),-Y,.55,.85,.35,.1)],
+        *[p+(3,) for p in hexbolt((bx+2.3,19.4,68.25),-Y,.55,.85,.35,.1)],
+    ]
+    for rx in (18.2,20.2,24.8):
+        parts.append(prism(rr(.28,.35,.1,(rx,13.15)),(0,0,73.2),X,Y,5.0,.08)+(0,))
+    put('brake_fluid_reservoir',parts,[BT,CB,AD,BO],ang=36)
+
+    # Black fluted twist cap with pale-yellow/olive DOT 4+ label ring on top (photo 135712)
+    cap_parts=[
+        rev([(2.46,80.8),(2.52,81.0),(2.52,82.65),(2.30,82.95),(0,82.95)],(cx,cy,0),Z,36)+(0,),
+        ring(2.12,1.02,82.88,83.00,(cx,cy,0),Z,36,.03)+(1,),
+        cyl(1.02,82.86,83.00,(cx,cy,0),Z,24,.03)+(0,),
+    ]
+    for a in np.radians(np.arange(18)*20):
+        cap_parts.append(cyl(.14,81.0,82.55,(cx+2.46*np.cos(a),cy+2.46*np.sin(a),0),Z,8,.04)+(0,))
+    put('brake_fluid_cap',cap_parts,[CB,DR],ang=36)
+
+def power_steering_hoses():
+    # 2. Power steering suction hose (Volvo OE 30645081, OD 2.2 cm / r 1.1 cm, photo 135727)
+    # Exits power_steering_reservoir (-Y), passes between ecm_box and timing_belt_cover, through U-clip, J-sweeps into pump
+    suction_pts=[
+        (-45.5,-21.8,69.0),
+        (-45.0,-23.4,69.0),
+        (-43.6,-24.7,69.0),
+        (-40.5,-25.4,69.1),
+        (-37.0,-27.9,69.2),
+        (-34.8,-30.8,68.8),
+        (-33.0,-31.72,68.35),
+        (-32.2,-34.0,66.8),
+        (-32.3,-36.8,64.2),
+        (-32.1,-38.6,61.2),
+        (-30.6,-37.5,60.4),
+        (-29.8,-35.2,60.5),
+    ]
+    suction_sp=spline(suction_pts,8)
+    put('power_steering_suction_hose',[
+        sweep(suction_sp,1.1,20)+(0,),
+        cyl(.95,-22.7,-21.7,(-45.5,0,69.0),Y,18,.06)+(2,),
+        ring(1.26,1.06,-23.2,-22.5,(-45.5,0,69.0),Y,24,.04)+(1,),
+        cyl(.95,-36.1,-34.9,(-29.8,0,60.5),Y,18,.06)+(2,),
+        ring(1.26,1.06,-36.4,-35.7,(-29.8,0,60.5),Y,24,.04)+(1,),
+    ],[RB,SP,AL],ang=36)
+
+    # 1. Cast aluminium front lifting eye + bent steel saddle U-clip (photo 135727)
+    # Sits x -33.8..-31.7 (clears PS pulley x<=-34.1 and radiator_upper_hose x>=-30.7), z<=71.3 (clears engine_cover)
+    ear=Point(-27.8,69.3).buffer(2.0,quad_segs=16)
+    web=Polygon([(-30.3,66.0),(-26.0,66.0),(-26.0,69.5),(-29.8,69.5),(-30.3,67.8)])
+    foot=Polygon([(-30.4,64.8),(-26.0,64.8),(-26.0,66.8),(-30.4,66.8)])
+    lug=unary_union([ear,web,foot]).buffer(.2,join_style=1).buffer(-.2,join_style=1)
+    lug=lug.difference(Point(-27.8,69.3).buffer(.95,quad_segs=16))
+
+    ci=6*8
+    clip_c=suction_sp[ci]
+    clip_t=unit(suction_sp[ci+1]-suction_sp[ci-1])
+    cu,cv,cd=frame(clip_t)
+    # Bent sheet-metal U-clip strap in plane perpendicular to exact hose tangent
+    ang_b=np.arctan2((Y@cv),(Y@cu))
+    th=np.linspace(ang_b+np.radians(82),ang_b+np.radians(278),24)
+    bdir=np.array((np.cos(ang_b),np.sin(ang_b)))
+    c_pts=[(1.36*np.cos(a),1.36*np.sin(a)) for a in th]
+    strap=[tuple(np.array(c_pts[0])+bdir*1.45)]+c_pts+[tuple(np.array(c_pts[-1])+bdir*1.45)]
+    clip_poly=LineString(strap).buffer(.13,cap_style=2,join_style=1)
+
+    eye_parts=[
+        prism(lug,(-33.8,0,0),Y,Z,2.1,.07)+(0,),
+        prism(clip_poly,clip_c-cd*.75,cu,cv,1.5,.035)+(1,),
+        *[p+(2,) for p in hexbolt((-32.75,-30.3,66.3),-Y,.9,1.2,.62,.28)],
+        *[p+(2,) for p in hexbolt((-32.75,-26.0,65.7),-Y,1.05,1.4,.75,.35)],
+    ]
+    put('engine_lifting_eye_front',eye_parts,[AL,SP,BO],ang=36)
+
+    # 3. High-pressure steel power steering pipe (OD 1.0 cm / r 0.50 cm, photos 135727, 135657)
+    press_pts=[
+        (-26.4,-35.2,60.8),
+        (-26.2,-36.8,60.4),
+        (-24.2,-37.7,60.1),
+        (-20.2,-37.1,60.7),
+        (-16.0,-35.8,60.9),
+        (-13.2,-34.4,58.6),
+        (-11.4,-32.2,53.0),
+        (-10.8,-30.5,48.5),
+    ]
+    # Rubber damper sleeve + support bracket back toward engine block / oil filter bracket
+    damper_d=unit((1.,.15,.08))
+    crimp_pts=spline(press_pts[4:6],6)
+    put('power_steering_pressure_pipe',[
+        sweep(spline(press_pts,8),.50,14)+(0,),
+        cyl(.66,-36.3,-35.3,(-26.4,0,60.8),Y,14,.04)+(0,),
+        *[p+(2,) for p in hexbolt((-26.4,-35.3,60.8),-Y,1.65,1.4,.95,.5)],
+        cyl(.82,-1.25,1.25,(-20.2,-37.1,60.7),damper_d,16,.08)+(1,),
+        prism(rr(.45,5.6,.2,(-20.2,-31.5)),(0,0,60.5),X,Y,.4,.05)+(0,),
+        *[p+(2,) for p in hexbolt((-20.2,-26.1,60.9),Z,.9,1.2,.6,.3)],
+        sweep(crimp_pts,.72,14)+(1,),
+        cyl(.82,-.45,.45,crimp_pts[0],unit(crimp_pts[1]-crimp_pts[0]),16,.04)+(0,),
+        cyl(.82,-.45,.45,crimp_pts[-1],unit(crimp_pts[-1]-crimp_pts[-2]),16,.04)+(0,),
+    ],[SP,RB,BO],ang=36)
+
 def build():
-    pulleys_and_belt();heat_shields()
+    pulleys_and_belt();heat_shields();brake_fluid();power_steering_hoses()

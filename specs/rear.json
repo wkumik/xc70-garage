@@ -1,0 +1,292 @@
+{
+ "note": "Rear end and rear extras: model/areas/rear_end.py and model/areas/rear_extras.py. Exterior shapes from owner's photos (exterior/DSC03439..3464, 3572..3600) and photo scan; exhaust and CHMSL interior housing estimated.",
+ "parts": [
+  {
+   "name": "rear_bumper",
+   "objs": [
+    "rear_bumper",
+    "rear_bumper_cover"
+   ],
+   "where": "rear lower body, dark unpainted XC70 cladding with central cover panel and 4 parking sensors",
+   "pos_cm": [
+    0.0,
+    339.9,
+    51.7
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "cm": 178.5,
+     "src": "photo DSC03443.JPG (scan outline in rear_end.py)"
+    },
+    {
+     "what": "cover width",
+     "cm": 88.9,
+     "src": "photo DSC03443.JPG (COV 44.6 half-width)"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30744648",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1026951468",
+     "fits": "rear bumper slide mounting clips"
+    }
+   ],
+   "facts": [
+    {
+     "what": "parking sensors",
+     "value": "4 total: outer x +-69.8 cm, inner x +-22.1 cm, z 49.1 cm",
+     "src": "photo DSC03572.JPG"
+    }
+   ],
+   "look": "otomoto P2 XC70 rear bumper shell OE number"
+  },
+  {
+   "name": "towing_eye_cover",
+   "objs": [
+    "towing_eye_cover"
+   ],
+   "where": "rear bumper right side (x -54.3 to -62.1, top z 46.5)",
+   "pos_cm": [
+    -58.2,
+    374.9,
+    43.5
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 7.9,
+     "src": "photo DSC03443.JPG (measured in rear_end.py)"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "Volvo OE towing eye cap number"
+  },
+  {
+   "name": "tail_lamp_assembly",
+   "objs": [
+    "tail_lamp_case",
+    "tail_lamp_upper_lens",
+    "tail_lamp_lower_lens",
+    "tail_lamp_indicator_lens",
+    "tail_lamp_reversing_lens"
+   ],
+   "where": "left and right rear D-pillars (mirrored _r), split into upper and lower lamp units",
+   "pos_cm": [
+    68.3,
+    355.1,
+    109.5
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "total height",
+     "cm": 69.5,
+     "src": "photo DSC03443.JPG (base mesh + photo check in rear_end.py)"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "lamp layout",
+     "value": "indicator, brake, position/parking, rear fog (left only), reversing lamp",
+     "src": "manual owners-manual-my06-web.pdf p182"
+    }
+   ],
+   "look": "motostacja / otomoto P2 V70/XC70 upper and lower tail lamp OE numbers (left and right)"
+  },
+  {
+   "name": "tow_bar",
+   "objs": [
+    "tow_bar_ball",
+    "tow_bar_neck",
+    "tow_bar_cross_beam",
+    "socket_13_pin"
+   ],
+   "where": "under centre of rear bumper, ball at (1.7, 402.1, 39.3), 13-pin socket to right of neck",
+   "pos_cm": [
+    1.7,
+    402.1,
+    39.3
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "ball diameter",
+     "cm": 5.0,
+     "src": "manual ISO 1103 standard 50 mm tow ball"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "fuse",
+     "value": "15 A in cargo fuse box",
+     "src": "manual owners-manual-my06-web.pdf p190"
+    }
+   ],
+   "look": "photo of data plate on tow bar cheek/socket bracket for maker & part number"
+  },
+  {
+   "name": "rear_wiper",
+   "objs": [
+    "wiper_rear_arm",
+    "wiper_rear_blade",
+    "wiper_rear_pivot"
+   ],
+   "where": "base centre of tailgate glass, resting to right (tip x -44, z 102.5)",
+   "pos_cm": [
+    -24.3,
+    368.5,
+    103.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "blade length",
+     "cm": 39.5,
+     "src": "photo DSC03443.JPG (tip x -44 measured in rear_end.py)"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "motostacja wycieraczka tylna ktypenr 16845 for exact blade length (375/400 mm) and OE arm number"
+  },
+  {
+   "name": "boot_handle",
+   "objs": [
+    "boot_handle"
+   ],
+   "where": "under upper lip of tailgate number-plate recess, flanked by two plate lamps",
+   "pos_cm": [
+    0.0,
+    366.6,
+    91.2
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "width",
+     "axis": "x",
+     "cm": 19.0,
+     "src": "estimate from photo DSC03443.JPG"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30699743",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx oto6152491735",
+     "fits": "tailgate handle strip / microswitch"
+    },
+    {
+     "no": "31253018",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx oto6152491735",
+     "fits": "superseded OE number"
+    }
+   ],
+   "facts": [],
+   "look": "measure handle recess width with tape"
+  },
+  {
+   "name": "third_brake_light",
+   "objs": [
+    "third_brake_light_lens",
+    "third_brake_light_reflector",
+    "third_brake_light_housing"
+   ],
+   "where": "inside top-centre arch of tailgate_glass (z 140.8..142.8), frosted clear LED strip in black interior housing",
+   "pos_cm": [
+    0.0,
+    355.3,
+    141.8
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "lens width",
+     "cm": 33.0,
+     "src": "photo DSC03443.JPG (read off square-on rear shot against tailgate width)"
+    },
+    {
+     "what": "lens height",
+     "cm": 2.0,
+     "src": "photo DSC03443.JPG"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "type",
+     "value": "high-level LED brake light, 20 A fuse in cargo box",
+     "src": "manual owners-manual-my06-web.pdf p177, p190"
+    }
+   ],
+   "look": "otomoto / motostacja P2 V70/XC70 high-level LED brake light OE number (see olx 784659091)"
+  },
+  {
+   "name": "exhaust_muffler_rear",
+   "objs": [
+    "exhaust_muffler_rear",
+    "exhaust_heat_shield",
+    "exhaust_hanger_rear"
+   ],
+   "where": "horizontal oval silencer tucked behind left rear axle/wheel well (x 45..65, y 314..348, z 31..41)",
+   "pos_cm": [
+    55.0,
+    331.0,
+    36.1
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "body height",
+     "cm": 11.1,
+     "src": "estimate from photo DSC03572.JPG"
+    }
+   ],
+   "partno": [],
+   "facts": [],
+   "look": "underside lift photos for exact silencer box size, hanger spots and OE number (also olx 1081551457, 911950323)"
+  },
+  {
+   "name": "exhaust_tip",
+   "objs": [
+    "exhaust_tip",
+    "exhaust_tail_pipe"
+   ],
+   "where": "car's left (+x 58.0), down-turned ~34 deg slash-cut diesel tailpipe tucked under outer-left rear bumper roll",
+   "pos_cm": [
+    58.0,
+    361.8,
+    33.1
+   ],
+   "status": "built",
+   "dims": [
+    {
+     "what": "outer diameter",
+     "cm": 6.4,
+     "src": "estimate from photos DSC03572.JPG and DSC03584.JPG"
+    }
+   ],
+   "partno": [],
+   "facts": [
+    {
+     "what": "diesel style",
+     "value": "single down-turned soot-lined steel tip on car's left",
+     "src": "photo DSC03572.JPG"
+    }
+   ],
+   "look": "tape measurement of tailpipe OD and protrusion under bumper"
+  }
+ ]
+}
