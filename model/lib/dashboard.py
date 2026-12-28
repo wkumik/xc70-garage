@@ -1,376 +1,283 @@
-"""Dashboard, P2 Volvo XC70 2004, left-hand drive, automatic, facelift trim. Built directly in car coordinates.
-Coordinates cm: x left, y rear, z up. LEFT/RIGHT = the car's. All sizes and positions are ESTIMATES.
+"""Dashboard, P2 Volvo XC70 2004, left-hand drive, automatic, facelift trim (wood round the centre stack).
+Built directly in car coordinates. Coordinates cm: x left, y rear, z up. LEFT/RIGHT = the car's (driver = left = +x).
 
-SOURCES (other people's ad photos in olx-parts/interior/, looked at only)
- 1109558630/01-03 (the version followed: facelift, automatic, wood trim), 636968083/01-02 (earlier dash, same shell),
- 666663048/01, 03 (passenger side, centre stack), oto6119347398/01 (climate panel), 1079081141/01, oto6138033871/01-02 (cluster).
- 959170458, 1039050423, 1084057689, 1084057722, 518531651 show the NEXT generation dash: not used. 1071216017, 1116420251:
- also later-model centre panels, not used.
+SOURCES (other people's ad photos in olx-parts/interior/, looked at only, never copied)
+ 1109558630/01 (whole dash from the open driver door; the camera was fitted to it), 02 (cluster, radio, climate, from the
+ driver's seat), 03 (passenger side from the open passenger door; second fitted view). 636968083/01-02 (same shell, earlier
+ trim), 666663048/01 (passenger side, glovebox, airbag area, outlets), oto6119347398/01 (climate panel and switch row),
+ oto6138033871/01 (cluster on its own). 1079081141 looked at. Later-model photos (959170458, 1039050423, 1084057689,
+ 1084057722, 1071216017, 1116420251, 518531651) not used.
+ Car: windscreen, cabin_bulkhead and door_front from model/xc70_work.blend (glass underside and bulkhead sampled by ray,
+ written into the functions zglass, yb, yk below).
 SEEN IN THE PHOTOS
- one-piece pad with a raised hood over the cluster; trapezoid speaker grille with a round sensor on it; two long demister
- slots at the windscreen; side window outlets on top at both ends; rectangular vents (not round): one each end, two in
- the centre with the hazard triangle between them; thumb wheels beside the vents; cluster with speedometer, tachometer,
- two small gauges, four displays; wood U frame round the centre stack; radio with a pocket on its driver side, CD slot,
- display, 4 knobs; climate panel with 3 knobs, AUTO, air distribution pad, 7 rocker switches and blanks, lighter socket; light
- switch panel under the left vent; glovebox lid with the curved wood strip and lock.
- EARLIER DASH differs: no wood round the stack, darker red strip, black cluster rings, other radio face.
+ one soft top pad from the windscreen to a rounded rear edge, dropping a little at both ends; a deep hood over the cluster
+ that rises out of the pad and comes down at both ends; the hood's lip line runs on over the centre vents as a brow and
+ turns down into the stack sides ("waterfall"); passenger face a big smooth convex surface down to a curved wood strip;
+ glovebox lid under it with its handle and lock at the upper inboard corner; trapezoid centre speaker grille on the pad;
+ two long demister slots at the glass with a sensor between; small side-window outlets on top at both ends; four
+ rectangular face vents with horizontal louvres, a centre tab and thumb wheels (two in the middle, hazard switch between
+ them); cluster with temperature, speedometer, tachometer and fuel gauges, silver rings, four displays; wood frame round
+ the radio, climate panel and switch row; radio with a pocket on the driver side, display, buttons and two knobs;
+ climate panel with fan and two temperature knobs, AUTO, three air distribution buttons, four buttons each side;
+ row of 7 rocker switches and the lighter; light switch panel under the driver's end vent; knee panel seam under the cluster.
 ESTIMATES
- EVERY size and position. Scaled from: cabin width 120 cm (ends at x +-60), 1-DIN radio 18 cm, cluster to centre
- distance 37 cm. Windscreen edge y 60 (middle) to 76 (ends), z 96. Depth and heights judged by eye from the photos.
-LEFT OUT  steering wheel, column and stalks, pedals, gear selector, console, wiring, all lettering and icons, the
- mechanism and inside of the glovebox, the underside and back of the dash (not seen), ignition switch, labels, clock/RTI."""
-import numpy as np,bpy,shapely
+ EVERY size and position. Scaled from the 1-DIN radio (18 cm wide; frame 25.8 cm), steering wheel about 38 cm (photo
+ only), stack on x 0, cluster centre x +39.5 (brief said about +37; the photo fit moved it 2.5 cm out and 4 cm deeper).
+ Width: the dash ends at x +-73, not +-60. In the model the door skin is at x 88, the windscreen glass reaches x +-74 at
+ its bottom edge, the front seats span x +-65, and the photo fit puts the end vents at about x +-65; the +-61 figure is the
+ top of the window frame. Depths and heights: cameras fitted to 1109558630/01 and /03 (least squares on 21 and 14 marked
+ points, lens 24 mm equivalent, camera height fixed by hand), then the shape changed until the outlines lined up
+ (overlays in parts-out/dashboard/fit/, rounds r1 to r5).
+ The pad's front edge follows the glass underside 0.2 cm below it; the hidden underside rests 0.6 cm off the bulkhead
+ (cabin_bulkhead in xc70_work.blend, sampled by ray); the pad ends stay above the bulkhead's top shelf (z 95-96).
+LEFT OUT  steering wheel, column and stalks, pedals, gear selector, console, all lettering and icons, the inside and hinges
+ of the glovebox, the hidden underside and front of the dash (kept plain, sitting on the bulkhead), wiring, labels,
+ ignition switch, the clear lens over the cluster."""
+import numpy as np,bpy,bmesh,shapely
+import shapely.validation
 from shapely.geometry import Polygon,Point,box,LineString
 from shapely.ops import unary_union
 from mathutils import Vector
-from mathutils.geometry import delaunay_2d_cdt
 from mathutils.bvhtree import BVHTree
 import kit
 from areas import haldex as hx
-from areas.haldex import put,rev,cyl,sweep,rr,walls,offs,fix,solid,X,Y,Z
+from areas.haldex import put,rev,cyl,ring,prism,rr,fix,solid,X,Y,Z
 
 NAME='dashboard'
 SPEC='interior/dashboard'
 ORIGIN='car origin (ground under the middle of the front axle): built in car coordinates, place at (0,0,0)'
 
 M=kit.MAT.setdefault
-M('dash_pad',((.075,.078,.083),0,.85,1));M('dash_low',((.048,.050,.055),0,.8,1));M('dash_bezel',((.026,.027,.030),0,.6,1))
-M('dash_black',((.008,.008,.009),0,.5,1));M('dash_button',((.052,.054,.060),0,.45,1));M('dash_wood',((.145,.030,.008),0,.12,1))
-M('dash_silver',((.45,.46,.48),.9,.25,1));M('dash_red',((.45,.012,.008),0,.35,1));M('dash_dial',((.12,.125,.13),.3,.5,1))
-M('dash_lcd',((.020,.035,.012),0,.1,1));M('dash_mark',((.55,.56,.55),0,.5,1))
+M('dash_pad',((.052,.054,.058),0,.78,1));M('dash_bezel',((.022,.023,.025),0,.5,1));M('dash_black',((.006,.006,.007),0,.6,1))
+M('dash_button',((.030,.031,.034),0,.4,1));M('dash_wood',((.16,.035,.012),0,.1,1));M('dash_silver',((.55,.56,.58),.9,.25,1))
+M('dash_red',((.55,.02,.012),0,.35,1));M('dash_dial',((.035,.036,.04),.2,.5,1));M('dash_lcd',((.10,.13,.02),0,.15,1))
+M('dash_mark',((.75,.75,.72),0,.5,1));M('dash_grille',((.03,.031,.034),0,.7,1))
 
-# ---------- shell profile ----------
-# x, lip y, lip z, under-lip (y,z), face (y,z), low face (y,z), bottom (y,z)
-KEYS=[(-60,99,88,(100,83),(103,75),(101,65),(96,60)),
-      (-57,101,91.5,(104,85),(107.5,76),(104,63),(99,56.5)),
-      (-50,101.5,93.5,(103.5,88),(105.5,79),(103.5,65),(99,55)),
-      (-34,99,95,(102,89),(105.5,80),(103,65),(99,55)),
-      (-19,99,94.5,(101.5,88.5),(103.5,80),(102,66),(99,55)),
-      (-13,102,92.5,(101,89.5),(100.5,82),(102,66),(100,55)),
-      (13,102,92.5,(101,89.5),(100.5,82),(102,66),(100,55)),
-      (18,103.5,96,(101,92),(100,80),(102,68),(98,56)),
-      (24,104.5,99.8,(102,97.3),(100.5,80),(103.5,68),(99,56)),
-      (37,105.5,101.3,(102.8,98.6),(101,80),(104,68),(99.5,56)),
-      (49,104.5,99.8,(102.3,96.5),(102,80),(104,68),(99.5,56)),
-      (55,103.5,95,(104.5,89),(104.5,80),(103,66),(99,56)),
-      (58,102,93,(104,87),(104.5,78),(102,66),(98,57)),
-      (60,99,89,(100.5,84),(101,76),(99,67),(95,61))]
-def yfront(x):return 60+16*(x/60.)**2
-def profile(x):
-    xs=[k[0] for k in KEYS]
-    def I(f):return float(np.interp(x,xs,[f(k) for k in KEYS]))
-    yl,zl=I(lambda k:k[1]),I(lambda k:k[2]);P=[(I(lambda k:k[j][0]),I(lambda k:k[j][1])) for j in (3,4,5,6)];yf=yfront(x)
-    ctl=[(yf,96.2),(yf+.42*(yl-yf),97.3),(yl-7,zl+1.3),(yl-1.6,zl+.1),(yl,zl-2.2),P[0],P[1],P[2],P[3]]
-    q=np.r_[[2*np.array(ctl[0])-ctl[1]],ctl,[2*np.array(ctl[-1])-ctl[-2]]];o=[]
-    for i,n in zip(range(1,len(q)-2),(6,8,4,4,3,6,5,4)):
-        a,b,c,d=q[i-1:i+3];m1=(c-a)/2;m2=(d-b)/2;L=np.linalg.norm(c-b)
-        m1=m1*min(1,L/(np.linalg.norm(m1)+1e-9));m2=m2*min(1,L/(np.linalg.norm(m2)+1e-9))     # no overshoot
-        for t in np.arange(n)/n:t2,t3=t*t,t*t*t;o.append((2*t3-3*t2+1)*b+(t3-2*t2+t)*m1+(-2*t3+3*t2)*c+(t3-t2)*m2)
-    y7,z7=P[3];o+=[q[-2]]
-    o+=[np.array(p) for p in ((yf+.78*(y7-yf),z7+.2),(yf+.45*(y7-yf),z7+4),(yf+.2*(y7-yf),72),(yf+.04*(y7-yf),85),(yf,92))]
-    return np.array(o)
-def shell():
-    xs=sorted(set([-60,-59.3,-58,58,59.3,60]+[float(v) for v in np.arange(-57,57.1,1.5)]))
-    S=[]
-    for x in xs:
-        p=profile(x);e=max(0,abs(x)-58)/2.          # round the two ends
-        if e:c=p.mean(0);d=c-p;d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9;p=p+d*(1.3*e*e+.2*e)
-        S.append([(x,y,z) for y,z in p])
-    S=np.array(S);n,m,_=S.shape;V=list(S.reshape(-1,3))
+def ss(t):t=np.clip(t,0,1);return t*t*(3-2*t)
+# ---- the car round the dash (sampled from xc70_work.blend) ----
+XE=73.                                                                  # dash ends at x +-XE
+def yb(x):return 24.4+10.9*(np.minimum(abs(x),74)/60.)**2            # windscreen bottom edge
+def zdrop(x):return .0062*np.maximum(abs(x)-55,0)**2                   # glass curves down near the pillars
+def zglass(x,y):return 97.3+.57*(y-yb(x))-zdrop(x)                      # underside of the glass
+def yg(x):return yb(x)+(98.75-97.3+zdrop(x))/.57                        # where the pad's front edge sits, 0.2 under the glass
+_K=np.array([(40,44.9),(48,48.7),(56,52.8),(64,59.4),(72,66.0),(80,68.3),(88,69.4),(92,70.2)])
+def yk(z,x):return float(np.interp(z,_K[:,0],_K[:,1]))+2.4*(min(abs(x),XE)/55.)**2+.6   # bulkhead face, 0.6 behind it
+def ysh(x):return 63.5+8.5*(min(abs(x),62)/61.)**2                      # rear edge of the bulkhead's top shelf (z 95)
+ZSH=96.25                                                               # underside of the dash on the shelf
+# ---- the shell: a cage of hand-written sections, smoothed by subdivision ----
+CL=39.5                                                                  # cluster centre x
+def face(u):return -8.5*np.clip((u-15)/55.,0,1)**1.3                    # face moves forward towards the ends
+def zlip(u):return -3.8*ss((u-45)/27.)                                  # rear edge drops towards the ends
+def zcrest(u):return -4.5*ss((u-30)/42.)                                # top drops towards the ends
+def back(x):
+    """the hidden side, along the bulkhead and its shelf (points 13, 14, 15)"""
+    return [(yk(60,x)+1.5,60.),(yk(89,x)+1.5,89.),(ysh(x)+3,ZSH)]
+def front(x,zc):
+    g=yg(x);return [(g+1.2,ZSH),(g,98.55),(g+12,100.6+.8*zc)]
+def SIDE(x):
+    """passenger face and the driver's outer end: pad, rounded rear edge, one big convex face down to z 61"""
+    u=abs(x);f=face(u);zl=zlip(u);zc=zcrest(u)
+    return front(x,zc)+[(58+.3*f,102.0+zc),(76+.6*f,101.0+.9*zc),(85.5+f,99.6+zl),(88.5+f,96.5+zl),(89.3+f,92+.6*zl),
+        (89.8+f,86),(90.5+f,79),(89.5+f,70),(86.5+f,63),(80+f,61)]+back(x)
+def HOOD(x):
+    """driver: the hood over the cluster, the cluster face set back under it, the knee panel below"""
+    t=(x-CL)/17.5
+    return front(x,0)+[(60,103.0),(79,104.2-t*t),(88.5-t*t,103.2-1.2*t*t),(92-1.5*t*t,100.6-t*t),(89,97.6),
+        (82.8,96.4),(82.8,85.2),(88.6,82.6),(89.4,72),(86.8,60)]+back(x)
+def STACK(x):
+    """centre: brow over the vents, then the stack face leaning back down to the console"""
+    return front(x,0)+[(58,101.8),(76,100.8),(84.5,99.4),(87.8,97.2),(88.6,94.8),(89.2,88.5),(89.8,86.6),(90.8,70),
+        (93.5,52),(88.5,49.5)]+[(yk(52,x)+2,52.),(yk(89,x)+1.5,89.),(ysh(x)+3,ZSH)]
+KIND={'S':SIDE,'H':HOOD,'C':STACK}
+COLS=[(73,'E'),(72.2,'S',0),(68,'S',0),(62.5,'S',0),(59.5,'H',.35),(57,'H',1),(50,'H',1),(43,'H',1),(36,'H',1),(29,'H',1),
+      (22.5,'H',1),(19.8,'H',.35),(16.5,'S',0),(14.4,'S',0),(13.5,'C',.85),(12.7,'C',1),(8,'C',1),(0,'C',1),(-8,'C',1),
+      (-12.7,'C',1),(-13.5,'C',.85),(-14.4,'S',0),(-18,'S',0),(-28,'S',0),(-40,'S',0),(-52,'S',0),(-62,'S',0),(-68,'S',0),
+      (-72.2,'S',0),(-73,'E')]
+
+def section(x,k,w=0):
+    s=np.array(SIDE(x));return s if k=='S' else (1-w)*s+w*np.array(KIND[k](x))
+
+def cage():
+    R=[]
+    for c in COLS:
+        if c[1]=='E':                                                  # end: the last section drawn in, so the end rounds off
+            p=section(np.sign(c[0])*72.2,'S');p=p.mean(0)+.9*(p-p.mean(0))
+        else:p=section(*c)
+        R.append(np.c_[np.full(len(p),c[0]),p])
+    n=len(R);m=len(R[0]);V=np.concatenate(R)
     F=[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n-1) for j in range(m)]
-    for i in (0,n-1):
-        g=Polygon(S[i][:,1:]);assert g.is_valid,'end profile crosses itself'
-        v2,f=cdt(g);idx=[i*m+int(((S[i][:,1:]-p)**2).sum(1).argmin()) for p in v2]
-        F+=[tuple(idx[k] for k in (q if i else q[::-1])) for q in f]
-    return fix(V,F)
+    F+=[tuple(range(m))[::-1],tuple((n-1)*m+j for j in range(m))]
+    return V,F
 
-# ---------- helpers ----------
-class Fr:
-    """Local frame: a to the viewer's right, b up the face, c out of the face."""
-    def __init__(s,o,n,up=(0,0,1)):
-        n=np.array(n,float);n/=np.linalg.norm(n);v=np.array(up,float);v-=n*(v@n);v/=np.linalg.norm(v)
-        s.o=np.array(o,float);s.n=n;s.v=v;s.u=np.cross(v,n)
-    def p(s,a,b,c=0):return s.o+s.u*a+s.v*b+s.n*c
-def cdt(P,step=0):
-    """Triangles inside a polygon with holes; its outline points are the first ones and stay exact."""
-    uv=[];E=[];loops=[]
-    for L in [P.exterior]+list(P.interiors):
-        c=list(L.coords)[:-1];k=len(uv);uv+=c;loops.append(list(range(k,k+len(c))));E+=[(k+i,k+(i+1)%len(c)) for i in range(len(c))]
-    if step:
-        x0,y0,x1,y1=P.bounds;a,b=[q.ravel() for q in np.meshgrid(np.arange(x0+step/2,x1,step),np.arange(y0+step/2,y1,step))];I=P.buffer(-step*.4)
-        if not I.is_empty:k=shapely.contains_xy(I,a,b);uv+=list(zip(a[k],b[k]))
-    v,_,f,ov,_,_=delaunay_2d_cdt([Vector(p) for p in uv],E,loops,2,1e-6,True)
-    v=[tuple(q) for q in v]
-    for i,o in enumerate(ov):
-        if o:v[i]=tuple(uv[o[0]])
-    g=[list(q) for q in f]
-    a=sum((v[q[1]][0]-v[q[0]][0])*(v[q[2]][1]-v[q[0]][1])-(v[q[1]][1]-v[q[0]][1])*(v[q[2]][0]-v[q[0]][0]) for q in g)
-    return np.array(v),(g if a>0 else [q[::-1] for q in g])
-def slab(P,pt,c0,c1,bev=.2,step=0,m=0):
-    """Outline P (in a,b) between depths c0 and c1; pt(a,b,c) -> point. Bevelled edges."""
-    P=shapely.simplify(P,.02)
-    if step:P=shapely.segmentize(P,step)
-    bev=min(bev,(c1-c0)*.45)
-    while bev>.02 and not offs(P,bev).is_valid:bev*=.5          # tight corners: smaller bevel, never a crossed outline
-    bev=bev if bev>.02 else 0;A=offs(P,bev) if bev else P
-    f=lambda p,t:[pt(a,b,t) for a,b in p]
-    V,F=walls([(A,c0),(P,c0+bev),(P,c1-bev),(A,c1)] if bev else [(P,c0),(P,c1)],f);p,g=cdt(A,step)
-    for t,s in ((c0,-1),(c1,1)):k=len(V);V=V+f(p,t);F=F+[tuple(k+i for i in q[::s]) for q in g]
-    V,F=fix(V,F);return (V,F,m)
-def pl(fr,P,c0,c1,bev=.15,m=0):return slab(P,fr.p,c0,c1,bev,0,m)
-def R(w,h,r,c=(0,0)):return rr(w/2,h/2,min(r,w*.49,h*.49),c,5)
-def disc(r,c=(0,0),q=8):return Point(c).buffer(r,quad_segs=q)
-def turned(fr,a,b,prof,n=24,m=0):
-    V,F=rev(prof,fr.p(a,b,0),fr.n,n);return (V,F,m)
-def carve(o,c):
-    """cut (V,F) out of an object, exact solver (the manifold one refuses this shell and does nothing)"""
-    me=bpy.data.meshes.new('cut');me.from_pydata((np.asarray(c[0])/10).tolist(),[],[tuple(map(int,f)) for f in c[1]]);t=bpy.data.objects.new('cut',me);kit.coll().objects.link(t)
-    d=o.modifiers.new('b','BOOLEAN');d.operation='DIFFERENCE';d.object=t;d.solver='EXACT';v0=hx.volume(o.data);bpy.context.view_layer.update()
-    new=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));o.modifiers.clear();old=o.data;n=old.name;o.data=new;bpy.data.meshes.remove(old);new.name=n
-    bpy.data.objects.remove(t);bpy.data.meshes.remove(me)
-    assert v0*.5<hx.volume(o.data)<v0-1e-4,'cut failed'
-    hx.sharp(o.data,40)
-def obj(name,parts,mats,ang=34):
-    o=put(name,parts,mats[0],ang=ang)
-    for k in mats[1:]:o.data.materials.append(kit.mat(k))
-    mi=[]
-    for p in parts:mi+=[p[2] if len(p)>2 else 0]*len(p[1])
-    if len(mi)==len(o.data.polygons):o.data.polygons.foreach_set('material_index',mi)
-    return o
+def subd(V,F,lv=3):
+    """Catmull-Clark through Blender's own modifier; returns the smoothed mesh in cm"""
+    b=bmesh.new();vv=[b.verts.new(v/10) for v in V]
+    for f in F:b.faces.new([vv[i] for i in f])
+    bmesh.ops.recalc_face_normals(b,faces=b.faces);me=bpy.data.meshes.new('dash_cage');b.to_mesh(me);b.free()
+    o=bpy.data.objects.new('dash_cage',me);kit.coll().objects.link(o)
+    s=o.modifiers.new('s','SUBSURF');s.levels=s.render_levels=lv;bpy.context.view_layer.update()
+    ev=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    V2=np.array([v.co for v in ev.vertices])*10;F2=[tuple(p.vertices) for p in ev.polygons]
+    bpy.data.objects.remove(o);bpy.data.meshes.remove(me);bpy.data.meshes.remove(ev);return V2,F2
 
-# ---------- build ----------
+def shell():return subd(*cage())
+
+# ---- placing things on the shell ----
+class Surf:
+    def __init__(s,V,F):s.b=BVHTree.FromPolygons([Vector(v) for v in V],[list(f) for f in F])
+    def fy(s,x,z):
+        h=s.b.ray_cast(Vector((x,140,z)),Vector((0,-1,0)))
+        return h[0].y if h[0] else s.b.find_nearest(Vector((x,110,z)))[0].y
+    def tz(s,x,y):
+        h=s.b.ray_cast(Vector((x,y,140)),Vector((0,0,-1)))
+        return h[0].z if h[0] else s.b.find_nearest(Vector((x,y,105)))[0].z
+    def ny(s,x,z):
+        h=s.b.ray_cast(Vector((x,140,z)),Vector((0,-1,0)));return np.array(h[1]) if h[0] else Y
+    def onface(s,VF,ys=1.):
+        V,F=VF;V=np.array(V,float);V[:,1]=V[:,1]*ys+np.array([s.fy(x,z) for x,_,z in V]);return V,F
+    def ontop(s,VF):
+        V,F=VF;V=np.array(V,float);V[:,2]+=np.array([s.tz(x,y) for x,y,_ in V]);return V,F
+def _pr(P,o,u,v,h,bev,step):
+    V=[];F=[]
+    for g in (P.geoms if hasattr(P,'geoms') else [P]):
+        a,f=prism(g,o,u,v,h,bev,step);k=len(V);V+=list(a);F+=[tuple(i+k for i in q) for q in f]
+    return np.array(V),F
+def fp(P,front,depth,bev=.15,step=0):
+    """outline P in (x,z), from y=front (towards the cabin, relative to the surface) back by depth"""
+    return _pr(P,(0,front,0),X,Z,depth,bev,step)
+def tp(P,low,h,bev=.15,step=0):
+    """outline P in (x,y), from z=low (relative to the surface) up by h"""
+    return _pr(P,(0,0,low),X,Y,h,bev,step)
+def rbox(x0,x1,z0,z1,r,q=6):return rr((x1-x0)/2,(z1-z0)/2,r,((x0+x1)/2,(z0+z1)/2),q)
+def band(L,w):return L.buffer(w/2,cap_style=2,join_style=1)
+def trap(cx,cy,wf,wr,y0,y1,r):
+    """trapezoid on the top: width wf at y0 (front), wr at y1"""
+    return rnd(Polygon([(cx-wf/2,y0),(cx+wf/2,y0),(cx+wr/2,y1),(cx-wr/2,y1)]),r)
+def rnd(P,r):return P.buffer(-r).buffer(r,quad_segs=6)
+
+# ---- vents ----
+def vent(S,name,cx,cz,w,ht,r,wheel=None,n=6):
+    """face vent: bezel lining a pocket, dark back, louvres, tab, thumb wheel at x=wheel"""
+    O=rbox(cx-w/2,cx+w/2,cz-ht/2,cz+ht/2,r);I=rbox(cx-w/2+.9,cx+w/2-.9,cz-ht/2+.9,cz+ht/2-.9,max(r-.8,.3))
+    parts=[(*S.onface(fp(O.difference(I),.55,5.0,.25)),0),(*S.onface(fp(I.buffer(.1),-4.2,.6,.1)),1)]
+    x0,x1=cx-w/2+.9,cx+w/2-.9
+    for k in range(n):
+        z=cz-ht/2+.9+(ht-1.8)*(k+.5)/n
+        parts.append((*S.onface(fp(rbox(x0,x1,z-.08,z+.08,.05,2),-.6,2.4,.03)),0))
+    tab=rbox(cx-1.1,cx+1.1,cz-.45,cz+.45,.3);parts.append((*S.onface(fp(tab,-.1,1.6,.15)),0))
+    if wheel is not None:
+        parts.append((*S.onface(fp(rbox(wheel-.35,wheel+.35,cz-1.6,cz+1.6,.3),.05,3.0,.1)),1))
+    return put(name,parts,['dash_bezel','dash_black'],ang=40)
+def cutvent(cx,cz,w,ht,r):return rbox(cx-w/2,cx+w/2,cz-ht/2,cz+ht/2,r)
+
 def build():
-    out=[]
-    V,F=shell()
-    bvh=BVHTree.FromPolygons([tuple(v) for v in V],[list(f) for f in F])
-    def yf_(x,z):
-        h=bvh.ray_cast(Vector((x,200,z)),Vector((0,-1,0)))[0];return h.y if h else 100.
-    def zt(x,y):
-        h=bvh.ray_cast(Vector((x,y,200)),Vector((0,0,-1)))[0];return h.z if h else 95.
-    front=lambda a,b,c:(a,yf_(a,b)+c,b)
-    top=lambda a,b,c:(a,b,zt(a,b)+c)
-    def seat(x,z,w,h,tilt=1.):
-        """frame lying on the face round (x,z)"""
-        g=[(x+i*w*.45,z+j*h*.45) for i in (-1,0,1) for j in (-1,0,1)];P=np.array([(a,yf_(a,b),b) for a,b in g])
-        A=np.c_[P[:,0]-x,P[:,2]-z,np.ones(9)];sx,sz,y0=np.linalg.lstsq(A,P[:,1],rcond=None)[0]
-        sx,sz=np.clip(sx,-.5,.5)*tilt,np.clip(sz,-.6,.6)*tilt
-        y=float(np.max(P[:,1]-sx*(P[:,0]-x)-sz*(P[:,2]-z)))
-        return Fr((x,y,z),(-sx,1,-sz))
-    body=obj(NAME,[(V,F,0)],['dash_pad','dash_low','dash_black','dash_bezel'],ang=40)
-    cuts=[]
-    def cut(s):V_,F_=s[0],s[1];cuts.append((V_,F_))
+    V,F=shell();S=Surf(V,F)
+    sh=put('dashboard',[(V,F)],'dash_pad',ang=50)
+    objs=[sh];cut=[]
+    def C_face(P,depth=4.5):cut.append(S.onface(fp(P,3.,3.+depth,0)))
+    def C_top(P,depth):cut.append(S.ontop(tp(P,-depth,depth+3.,0)))
+    # face vents: driver end, centre driver, centre passenger, passenger end (x, z, width, height, corner, thumb wheel x)
+    VE=[(65.5,86.5,12.,9.,1.8,60.2),(7.2,90.8,9.8,6.2,1.0,12.2),(-7.2,90.8,9.8,6.2,1.0,-12.2),(-65.5,86.5,12.,9.,1.8,-60.2)]
+    for i,(cx,cz,w,ht,r,wh) in enumerate(VE):objs.append(vent(S,f'dashboard_vent_{i+1}',cx,cz,w,ht,r,wh));C_face(cutvent(cx,cz,w,ht,r))
+    # side window outlets on top, near the ends
+    for i,s in enumerate((1,-1)):
+        y0,y1=67.4,70.9;O=trap(68.5*s,0,9.,7.6,y0,y1,1.0);I=O.buffer(-.7)
+        parts=[(*S.ontop(tp(O.difference(I),-1.2,1.55,.2)),0),(*S.ontop(tp(I.buffer(.1),-1.3,.4,.05)),1)]
+        for k in range(4):
+            y=y0+.7+(y1-y0-1.4)*(k+.5)/4;parts.append((*S.ontop(tp(box(68.5*s-4.2,y-.09,68.5*s+4.2,y+.09).intersection(I.buffer(.05)),-1.0,.95,.02)),0))
+        objs.append(put(f'dashboard_vent_{5+i}',parts,['dash_bezel','dash_black'],ang=40));C_top(O,1.2)
+    # demister slots at the windscreen
+    for i,s in enumerate((1,-1)):
+        xx=np.linspace(4.5,44,34)*s;L=LineString([(x,yg(x)+3.6) for x in xx]);O=band(L,1.6);I=O.buffer(-.3)
+        parts=[(*S.ontop(tp(O.difference(I),-1.8,2.0,.08)),0),(*S.ontop(tp(I.buffer(.05),-1.9,.3,0)),1)]
+        for k in range(1,33):
+            x=xx[0]+(xx[-1]-xx[0])*k/33;y=yg(x)+3.6;parts.append((*S.ontop(tp(box(x-.1,y-.75,x+.1,y+.75),-1.2,1.05,.02)),0))
+        objs.append(put(f'dashboard_vent_{7+i}',parts,['dash_bezel','dash_black'],ang=40));C_top(O,1.8)
+    # sensor between the demister slots
+    p=(0,yg(0)+3.6);objs.append(put('dashboard_sun_sensor',[S.ontop(tp(Point(p).buffer(1.1,quad_segs=8),-.6,.85,.3)),
+        S.ontop(tp(Point(p).buffer(.55,quad_segs=6),.2,.3,.12))],'dash_black',ang=40));C_top(Point(p).buffer(1.1,quad_segs=8),.6)
+    # speaker grille
+    G=trap(7.0,0,21.5,26.5,57.5,82.0,2.4);gh=[box(x-.22,y-.22,x+.22,y+.22) for x in np.arange(-6.5,20.5,.95) for y in np.arange(58.4,81.5,.95)]
+    gh=[q for q in gh if G.buffer(-.7).contains(q)];GP=G.difference(unary_union(gh))
+    objs.append(put('dashboard_speaker_grille',[(*S.ontop(tp(GP,-.25,.33,0)),0),(*S.ontop(tp(G.buffer(-.2),-.75,.3,.05)),1)],
+        ['dash_grille','dash_black'],ang=40));C_top(G.buffer(.12),.5)
+    # instrument cluster in the hood
+    objs.append(cluster(S))
+    # centre stack: wood frame, radio and climate in a pocket
+    FR=rbox(-12.9,12.9,61.2,86.6,1.4);IN=rbox(-10.25,10.25,62.4,85.2,.5)
+    objs.append(put('dashboard_trim_1',[S.onface(fp(FR.difference(IN),.55,1.4,.3))],'dash_wood',ang=40));C_face(FR.buffer(.05),.85)
+    C_face(IN,3.4);objs+=stack(S)
+    # hazard switch between the centre vents
+    HZ=rbox(-1.7,1.7,92.0,94.8,.6);tri3=Polygon([(-1.1,92.7),(1.1,92.7),(0,94.3)]).buffer(.15)
+    objs.append(put('hazard_switch',[(*S.onface(fp(HZ,.35,3.,.25)),0),(*S.onface(fp(tri3,.6,.4,.1)),1)],['dash_button','dash_red'],ang=40))
+    C_face(HZ.buffer(.12),2.5)
+    # light switch panel under the driver's end vent: rotary switch outboard, thumb wheel and two buttons inboard
+    LP=rbox(59.2,71.6,72.4,80.2,1.2);C_face(LP.buffer(.12),1.2)
+    lp=[(*S.onface(fp(LP,.35,1.5,.3)),0)]
+    for bx in (61.9,64.7):lp.append((*S.onface(fp(rbox(bx-1.2,bx+1.2,73.3,75.1,.4),.75,.6,.15)),1))
+    lp.append((*S.onface(fp(rbox(60.4,61.4,76.4,79.4,.45),.85,.8,.2)),1))
+    objs.append(put('light_switch_panel',lp,['dash_bezel','dash_button'],ang=40))
+    c=np.array([67.8,0,76.3]);c[1]=S.fy(c[0],c[2])+.35;d=S.ny(c[0],c[2])
+    kn=[rev([(2.0,0),(2.0,.5),(1.9,1.3),(1.65,1.55),(0,1.6)],c,d,40)]
+    kn.append(prism(rr(.25,1.45,.2),c+d*1.4,np.cross(d,Z)/np.linalg.norm(np.cross(d,Z)),Z,.5,.08))
+    objs.append(put('light_switch_panel_knob',kn,'dash_button',ang=35))
+    # wood strip over the glovebox and the lid
+    sx=np.linspace(-16.6,-68.,48);sz=82.6+.9*np.sin(np.clip((sx+16.6)/46.,0,1)*np.pi)**.8-4.8*ss((-sx-46)/22)
+    top_=[(x,z+1.05-.35*ss((-x-56)/12)) for x,z in zip(sx,sz)];bot=[(x,z-1.05+.35*ss((-x-56)/12)) for x,z in zip(sx,sz)]
+    W=rnd(Polygon(top_+bot[::-1]),.5)
+    objs.append(put('dashboard_trim_2',[S.onface(fp(W,.6,1.5,.4,.8))],'dash_wood',ang=40));C_face(W.buffer(.05),.9)
+    lt=[(x,z-.5) for x,z in bot];GL=rnd(Polygon(lt+[(-61.,68.5),(-58.,63.5),(-19.2,63.0),(-17.4,64.4)]),1.2)
+    GL=GL.intersection(box(-60,0,-17.4,100));GL=rnd(GL,1.0)
+    C_face(GL.buffer(.3),2.2)
+    hd=rbox(-28.4,-22.4,75.4,78.4,.7);lk=Point(-30.9,76.9).buffer(.75,quad_segs=8)
+    gl=[(*S.onface(fp(GL.difference(hd),-.05,2.0,.3,.9)),0),(*S.onface(fp(hd,-1.0,1.0,.1)),1),(*S.onface(fp(rbox(-27.8,-23.0,76.4,77.8,.35),-.5,.6,.1)),1),
+        (*S.onface(fp(lk,.2,.6,.15)),2),(*S.onface(fp(rr(.12,.5,.05,(-30.9,76.9)),.35,.2,.02)),1)]
+    objs.append(put('glovebox_lid',gl,['dash_pad','dash_bezel','dash_silver'],ang=40))
+    solid(sh,'DIFFERENCE',cut,ang=50)
+    return objs
 
-    # ----- vents -----
-    def vent(name,fr,w,h,wheel,r=1.3,slats=5,vanes=True,thick=1.0,taper=0.,tab=True):
-        def shape(dw,dh,rr_):
-            g=R(w-dw,h-dh,rr_)
-            if taper:g=Polygon([(a+taper*b*np.sign(a),b) for a,b in shapely.segmentize(g,1).exterior.coords])
-            return g
-        wz=1.5 if wheel else 0;iw=w-2*thick-wz;ic=-wheel*wz/2
-        inner=R(iw,h-2*thick,.45,(ic,0))
-        ring_=shape(0,0,r).difference(inner)
-        P=[pl(fr,ring_,-2.6,.55,.28,0),pl(fr,shape(.6,.6,r),-3.6,-2.4,.1,1)]
-        for i in range(slats):
-            b=(h-2*thick)*((i+.5)/slats-.5)
-            P.append(slab(R(iw+.2,.34,.12),lambda a,y,c,b=b:fr.p(a+ic,b+y*.35-c*.22,c+y*.9),-.45,.05,.08,0,2))
-        if vanes:
-            for i in (-2,-1,1,2):P.append(pl(fr,box(ic+i*iw/6-.09,-(h/2-thick),ic+i*iw/6+.09,h/2-thick),-2.7,-2.0,.04,2))
-        if tab:
-            bt=(h-2*thick)*(.5/slats if slats%2==0 else 0)
-            P.append(pl(fr,R(min(2.6,iw*.34),.95,.45,(ic,bt)),-.6,.75,.25,3))
-            P.append(pl(fr,box(ic-.3,bt-.3,ic+.3,bt+.3),-2.6,-.3,0,2))
-        if wheel:
-            a=wheel*(w/2-thick*.75-.45)
-            P.append(pl(fr,R(1.0,h*.46,.4,(a,.2)),.4,.6,.05,1))
-            P.append((*rev([(1.25,-.34),(1.5,-.2),(1.5,.2),(1.25,.34)],fr.p(a,.2,-.62),fr.u,20),2))
-            for j in range(-3,4):P.append(pl(fr,box(a-.3,.2+j*.36-.07,a+.3,.2+j*.36+.07),.55,.74+.14*(1-(j/3.5)**2),.03,3))
-            P.append(pl(fr,disc(.22,(a,-h*.34),4),.5,.65,.04,4))
-        o=obj(name,P,['dash_bezel','dash_black','dash_button','dash_silver','dash_mark'])
-        cut(pl(fr,shape(.3,.3,r),-3.9,9,0));return o
-    # left end, centre pair, right end
-    out.append(vent('dashboard_vent_1',seat(54.7,83.5,7.8,9.5,.7),7.8,9.8,1,1.4,6,taper=.04))   # wheel on the inner side
-    # centre surround and the two centre vents
-    cf=Fr((0,101.6,85.6),(0,1,.1))
-    cen=Polygon([(-13.2,-5),(13.2,-5),(12.4,3.6),(10.8,4.8),(-10.8,4.8),(-12.4,3.6)]).buffer(-.8).buffer(.8)
-    w2,w3=Fr(cf.p(6.45,-.9,.45),cf.n),Fr(cf.p(-6.45,-.9,.45),cf.n)
-    out.append(vent('dashboard_vent_2',Fr(cf.p(-6.45,-.9,.45),cf.n),11.6,7.0,-1,1.0,5,thick=.75))
-    out.append(vent('dashboard_vent_3',Fr(cf.p(6.45,-.9,.45),cf.n),11.6,7.0,1,1.0,5,thick=.75))
-    out.append(vent('dashboard_vent_4',seat(-50.0,84.3,13,8.5,.8),13.0,8.6,-1,1.6,6,taper=-.05))
-    # side window outlets on top of the pad
-    for i,x in ((5,52.0),(6,-51.0)):
-        y=89.5;n=np.array([0,-(zt(x,y+2)-zt(x,y-2))/4,1.]);fr=Fr((x,y,zt(x,y)+.15),n,(0,-1,0))
-        out.append(vent(f'dashboard_vent_{i}',fr,11.0 if x<0 else 8.5,4.4,0,1.2,2,vanes=True,thick=.8,tab=False))
-    # hole in the pad for the centre panel
-    cut(pl(cf,cen,-4,9,0))
+def cluster(S):
+    """instrument cluster: dark face in the hood's back wall, four dials with silver rings, marks, needles, displays"""
+    O=rnd(Polygon([(CL+16.4,85.0),(CL-16.4,85.0),(CL-16.4,93.0),(CL-11.5,95.3),(CL-4,96.2),(CL+4,96.2),(CL+11.5,95.3),(CL+16.4,93.0)]),1.2)
+    yw=lambda VF:S.onface(VF)
+    DI=((5.5,4.75,91.0),(-5.5,4.75,91.0),(12.9,2.35,91.3),(-12.9,2.35,91.3))
+    parts=[(*yw(fp(O.difference(unary_union([Point(CL+dx,dz).buffer(r,quad_segs=16) for dx,r,dz in DI])),.15,1.0,.1)),0)]
+    for dx,r,dz in DI:
+        c=(CL+dx,dz)
+        parts.append((*yw(fp(Point(c).buffer(r+.45,quad_segs=16).difference(Point(c).buffer(r,quad_segs=16)),.6,.6,.12)),1))
+        parts.append((*yw(fp(Point(c).buffer(r,quad_segs=16),.0,.4,.0)),2))
+        nt=27 if r>3 else 9;a0,a1=np.radians(225),np.radians(-45)
+        for k in range(nt):
+            a=a0+(a1-a0)*k/(nt-1);L=.9 if k%2==0 else .5
+            p0=np.array(c)+(r-.25)*np.array([-np.cos(a),np.sin(a)]);p1=np.array(c)+(r-.25-L)*np.array([-np.cos(a),np.sin(a)])
+            parts.append((*yw(fp(LineString([p0,p1]).buffer(.07,cap_style=2),.08,.12,0)),3))
+        a=np.radians(212);tip=np.array(c)+(r-.6)*np.array([-np.cos(a),np.sin(a)])
+        parts.append((*yw(fp(LineString([c,tip]).buffer(.13,cap_style=1),.4,.15,0)),4))
+        parts.append((*yw(fp(Point(c).buffer(.75 if r>3 else .45,quad_segs=10),.6,.5,.15)),0))
+        parts.append((*yw(fp(rbox(c[0]-1.6,c[0]+1.6,c[1]-3.3,c[1]-2.3,.15) if r>3 else rbox(c[0]-2.6,c[0]+2.6,85.7,87.0,.2),.22,.15,0)),5))
+    return put('instrument_cluster',parts,['dash_bezel','dash_silver','dash_dial','dash_mark','dash_red','dash_lcd'],ang=40)
 
-    # ----- cluster -----
-    pocket=Polygon([(-14.2,-6.6),(14.2,-6.6),(14.6,-1),(13.4,3.2),(9,6.4),(3,7.6),(-3,7.6),(-9,6.4),(-13.4,3.2),(-14.6,-1)]).buffer(-1).buffer(1)
-    K=Fr((36.5,95.4,87.2),(0,1,.06));K.u*=.95;K.v*=.95
-    cut(pl(K,pocket,-.3,30,0))
-    C=[pl(K,pocket.buffer(.35),-2.4,-.1,.1,1)]                                              # back of the pocket
-    face=pocket.buffer(-1.3).intersection(box(-20,-5.7,20,20))
-    C.append(pl(K,face,-.3,.35,.12,2))
-    C.append(pl(K,pocket.buffer(.2).difference(pocket.buffer(-.75)),-.3,1.6,.35,0))         # surround
-    C.append(pl(K,box(-14,-6.5,14,-4.9),-.3,3.6,.5,0))                                      # ledge under the dials
-    def dial(a,b,r,n,a0,a1):
-        C.append(turned(K,a,b,[(r+.35,.2),(r+.3,.8),(r+.08,.9),(r,.55),(r-.12,.42),(0,.42)],40 if r>3 else 28,3))
-        C.append(pl(K,disc(r-.12,(a,b),12),.3,.46,.03,4))
-        for i in range(n):
-            t=np.radians(a0+(a1-a0)*i/(n-1));d=np.array([np.cos(t),np.sin(t)]);e=np.array([-d[1],d[0]])*.07
-            p0=np.array([a,b])+d*(r*.73);p1=np.array([a,b])+d*(r*.9)
-            C.append(pl(K,Polygon([p0+e,p1+e,p1-e,p0-e]),.4,.52,0,5))
-        t=np.radians(a0);d=np.array([np.cos(t),np.sin(t)]);e=np.array([-d[1],d[0]]);c=np.array([a,b])
-        C.append(pl(K,Polygon([c+e*.2-d*.4,c+d*r*.82+e*.05,c+d*r*.82-e*.05,c-e*.2-d*.4]),.55,.72,0,6))
-        C.append(turned(K,a,b,[(r*.13,.4),(r*.13,.8),(r*.09,.95),(0,.95)],18,1))
-    dial(-4.5,.1,4.2,17,212,-32)       # speedometer (driver's left)
-    dial(4.5,.1,4.2,17,212,-32)        # tachometer
-    dial(-10.9,-.4,2.0,5,160,20);dial(10.9,-.4,2.0,5,160,20)
-    for a,w in ((-10.6,5.0),(10.6,5.0)):C.append(pl(K,R(w,1.6,.25,(a,-3.7)),.3,.45,.04,7))
-    for a in (-4.5,4.5):C.append(pl(K,R(3.4,1.5,.3,(a,-2.1)),.4,.56,.04,7))
-    C.append(pl(K,Polygon([(-.55,-3.1),(.55,-3.1),(0,-2.15)]),.3,.5,0,6))
-    for s in (-1,1):C.append(pl(K,Polygon([(s*1.2,4.2),(s*.3,4.75),(s*.3,3.65)]),.3,.45,0,7))
-    out.append(obj('instrument_cluster',C,['dash_low','dash_black','dash_bezel','dash_silver','dash_dial','dash_mark','dash_red','dash_lcd']))
-
-    # ----- centre stack -----
-    top_,bot=np.array([0,103.2,81.0]),np.array([0,111.0,55.5]);mid=(top_+bot)/2;d=top_-bot;L=np.linalg.norm(d);d/=L
-    S=Fr(mid,np.cross((1,0,0),d) if np.cross((1,0,0),d)[1]>0 else -np.cross((1,0,0),d),d)
-    h=L/2
-    def side(z):return float(np.interp(z,[-h,-h+4,-5,1,6,h],[10.6,10.1,9.6,10.5,11.3,11.4]))     # half width of the panel
-    bs=np.linspace(-h,h,30);outline=Polygon([(side(b),b) for b in bs]+[(-side(b),b) for b in bs[::-1]]).buffer(-.5).buffer(.5)
-    ST=[pl(S,outline,-8.5,0,.25,0)]
-    obj_st=obj('centre_stack',ST,['dash_bezel','dash_black','dash_button','dash_silver','dash_lcd','dash_mark','dash_red'])
-    solid(obj_st,'DIFFERENCE',[pl(S,R(3.4,8.6,.5,(-7.7,7.3)),-2.6,2,0)[:2]],34)           # pocket on the driver's side
-    E=[]
-    def btn(a,b,w,hh,r=.25,m=2,c=.32):E.append(pl(S,R(w,hh,r,(a,b)),-.2,c,.12,m))
-    def mark(a,b,w,hh,m=5,c=.36):E.append(pl(S,box(a-w/2,b-hh/2,a+w/2,b+hh/2),.1,c,0,m))
-    # radio
-    E.append(pl(S,R(20.6,.22,.1,(0,2.55)),-.1,.12,0,1))
-    btn(2.5,10.9,13.6,1.15,.5,3,.12);E.append(pl(S,R(12.4,.42,.2,(2.5,10.9)),-.1,.18,0,1))
-    btn(2.0,8.5,8.6,2.5,.3,1,.22);E.append(pl(S,R(7.6,1.7,.15,(2.0,8.5)),0,.3,.04,4))
-    for b in (10.0,8.7,7.4):btn(-4.3,b,2.3,.95);btn(8.3,b,2.3,.95)
-    for i in range(6):
-        a=-3.0+i*1.75;E.append(turned(S,a,4.6,[(.62,-.2),(.6,.35),(.45,.45),(0,.45)],16,2))
-    btn(-7.9,4.6,2.6,1.0);btn(8.6,6.0,2.2,.9)
-    # climate
-    E.append(pl(S,R(20.4,.22,.1,(0,1.4)),-.1,.12,0,1))
-    for b in (.1,-1.55):
-        btn(-7.6,b,4.0,1.2,.35);mark(-7.6,b,1.6,.14)
-        for a in (6.4,8.9):btn(a,b,2.2,1.2,.35);mark(a,b,.8,.14)
-    btn(0,-.3,3.6,1.5,.7);mark(0,-.3,1.4,.3)
-    btn(0,-3.9,5.6,5.0,1.4,2,.3)
-    for pts in ([(-1.7,-4.6),(-.6,-4.0),(.5,-4.8),(1.7,-4.3)],[(-.9,-2.4),(.1,-3.0),(1.2,-2.6)],[(-1.9,-5.4),(-.4,-5.0),(.6,-5.7),(1.6,-5.3)]):
-        E.append(pl(S,LineString(pts).buffer(.13),.1,.44,0,5))
-    E.append(pl(S,disc(.55,(1.4,-2.9),5),.1,.46,.05,5))
-    for b in (-2.6,-3.8,-5.0):btn(-2.15,b,.7,.45,.15,6,.4)
-    for s in (-1,1):
-        for i in range(5):
-            t=np.radians(150-i*30);mark(s*5.6+1.95*np.cos(t),-3.9+1.95*np.sin(t),.28,.28,5 if 0<i<4 else 6,.08)
-    # rocker row and lighter socket
-    E.append(pl(S,R(19.6,.2,.1,(0,-6.9)),-.1,.12,0,1))
-    for i in range(7):
-        a=-8.6+i*1.95;btn(a,-9.2,1.75,3.1,.4,2,.4)
-        if i<4:mark(a,-8.5,.7,.5)                                    # four with a symbol, three blanks
-    for b in (.35,0,-.35):E.append(pl(S,R(2.1,.18,.08,(5.4,b)),-.1,.14,0,1))      # cabin temperature sensor slits
-    E.append(turned(S,7.4,-9.2,[(1.55,-.2),(1.55,.4),(1.3,.55),(1.05,.4),(1.0,.05),(0,.05)],28,3))
-    E.append(turned(S,7.4,-9.2,[(.95,-.1),(.95,.2),(.7,.3),(0,.3)],24,1))
-    out.append(obj('centre_stack_buttons',E,['dash_bezel','dash_black','dash_button','dash_silver','dash_lcd','dash_mark','dash_red']))
-    out.append(obj_st)
-    def knob(i,a,b,r,c):
-        P=[turned(S,a,b,[(r*1.12,-.2),(r*1.12,.25),(r,.35),(r*.93,c-.2),(r*.8,c),(0,c)],28,0)]
-        P.append(pl(S,box(a-.09,b+r*.2,a+.09,b+r*.75),c-.1,c+.07,0,1))
-        for t in np.linspace(0,2*np.pi,19)[:-1]:
-            P.append((*sweep([S.p(a+np.cos(t)*r*.99,b+np.sin(t)*r*.99,.45),S.p(a+np.cos(t)*r*.9,b+np.sin(t)*r*.9,c-.25)],.075,6),0))
-        out.append(obj(f'centre_stack_knob_{i}',P,['dash_button','dash_mark']))
-    knob(1,-5.3,4.55,1.05,1.5)                                                # volume
-    knob(2,8.2,3.9,1.05,1.5)                                                   # tuning
-    knob(3,5.5,6.55,.55,.9);knob(4,-3.0,6.45,.55,.9)                           # bass, treble
-    knob(5,-7.6,-4.6,1.15,1.6)                                                 # fan
-    knob(6,-4.9,-3.9,1.0,1.6)                                                  # temperature, driver
-    knob(7,5.6,-3.9,1.1,1.6)                                                   # temperature, passenger
-
-    # ----- wood -----
-    ring_=outline.buffer(1.45).difference(outline.buffer(.05)).difference(box(-20,-h-5,20,-h+.6))
-    out.append(obj('dashboard_trim_2',[pl(S,ring_,-4,.55,.4,0)],['dash_wood']))
-
-    # ----- hazard switch -----
-    Hz=Fr(cf.p(0,3.35,.45),cf.n)
-    tr=lambda s:Polygon([(-1.75*s,-.95*s),(1.75*s,-.95*s),(0,1.45*s)]).buffer(.18*s)
-    out.append(obj('hazard_switch',[pl(Hz,tr(1.05),-2.6,.55,.2,0),pl(Hz,tr(.82),.3,.95,.15,1),pl(Hz,tr(.55).difference(tr(.34)),.8,1.05,0,2)],['dash_black','dash_red','dash_mark']))
-
-    # ----- light switch panel -----
-    Ls=seat(51.2,70.5,12,9,.8)
-    lp=Polygon([(-6.3,-4.6),(5.2,-4.6),(6.1,4.5),(-6.3,4.5)]).buffer(-1.2).buffer(1.2)
-    cut(pl(Ls,lp.buffer(-.15),-1.6,8,0))
-    P=[pl(Ls,lp,-2.2,.45,.3,0),pl(Ls,disc(2.3,(-2.3,1.1),12),.2,.62,.12,1)]
-    for i in range(3):P.append(pl(Ls,R(2.9,1.35,.35,(-3.2+i*3.1,-2.9)),.2,.85,.18,2))
-    P.append(pl(Ls,R(1.3,3.6,.5,(3.4,1.3)),.2,.55,.08,1))
-    P.append((*rev([(1.35,-.36),(1.55,-.2),(1.55,.2),(1.35,.36)],Ls.p(3.4,1.3,-.55),Ls.u,20),2))
-    for j in range(-3,4):P.append(pl(Ls,box(3.05,1.3+j*.4-.08,3.75,1.3+j*.4+.08),.5,1.0+.16*(1-(j/3.5)**2),.03,2))
-    for a,b in ((-5.1,1.1),(-4.3,3.0),(-2.3,3.85),(-.3,3.0)):P.append(pl(Ls,disc(.2,(a,b),3),.3,.53,0,3))
-    out.append(obj('light_switch_panel',P,['dash_bezel','dash_black','dash_button','dash_mark']))
-    P=[turned(Ls,-2.3,1.1,[(1.75,.5),(1.7,1.1),(1.45,1.3),(1.35,1.9),(1.2,2.05),(0,2.05)],32,0),pl(Ls,R(.7,2.9,.3,(-2.3,1.1)),1.8,2.6,.18,0),pl(Ls,box(-2.4,1.9,-2.2,2.4),2.4,2.66,0,1)]
-    out.append(obj('light_switch_panel_knob',P,['dash_button','dash_mark']))
-
-    # ----- glovebox -----
-    def bez(p):return np.array(kit.curve(p,8,0.01))
-    up=bez([(-14.6,78.0),(-24,79.9),(-36,80.3),(-46,79.6),(-52.5,78.2),(-54.6,76.4)])
-    lo=bez([(-54.6,76.4),(-54.2,71),(-51,62),(-44,58.8),(-28,58),(-17,58.8),(-14.6,61),(-14.6,78.0)])
-    lid=Polygon(np.r_[up,lo[1:-1]]).buffer(0).buffer(-.7).buffer(.7)
-    cut(slab(lid,front,-1.7,9,0,1.5))
-    out.append(obj('glovebox_lid',[slab(lid.buffer(-.22),front,-1.7,.35,.3,2.0,0),
-        slab(R(6.2,2.6,.5,(-23,74.6)),front,.1,.75,.2,1.5,1),(*turned(seat(-24.6,74.6,1,1),0,0,[(.95,.3),(.95,1.15),(.7,1.3),(.25,1.3),(.2,1.0),(0,1.0)],24)[:2],2)],
-        ['dash_low','dash_bezel','dash_button'],ang=35))
-    upl=LineString(bez([(-15.2,76.6),(-24,78.3),(-36,78.7),(-46,78.1),(-52.3,76.6)]))
-    strip=upl.buffer(1.45,quad_segs=8).intersection(lid.buffer(-.35))
-    out.append(obj('dashboard_trim_1',[slab(strip,front,0,.95,.4,1.2,0)],['dash_wood']))
-
-    for c in cuts:carve(body,c)
-
-    # ----- details on the shell (after the cuts) -----
-    D=[]
-    # centre surround panel, with the openings for the vents and the hazard switch
-    hole=cen.buffer(.02)
-    for fr_,ww,hh in ((Fr(cf.p(-6.45,-.9),cf.n),11.3,6.7),(Fr(cf.p(6.45,-.9),cf.n),11.3,6.7)):
-        a=float((fr_.o-cf.o)@cf.u);hole=hole.difference(R(ww,hh,1.0,(a,-.9)))
-    hole=hole.difference(tr(1.0).buffer(.05) and Polygon([(a,b+3.35) for a,b in tr(1.0).exterior.coords]))
-    D.append(pl(cf,hole,-1.0,.25,.2,3))
-    D.append(pl(cf,cen.buffer(-.3),-4.4,-3.5,0,2))
-    # speaker grille: dark plate with fine ribs, sensor dome
-    gr=Polygon([(17.5,70.5),(-17.5,70.5),(-19,74),(-13.5,88),(-11,89.5),(11,89.5),(13.5,88),(19,74)]).buffer(-1).buffer(1)
-    D.append(slab(gr,top,-.3,.22,.1,2.0,3))
-    for y in np.arange(72,88.6,1.1):
-        g=gr.buffer(-.8).intersection(box(-30,y,30,y+.38))
-        if g.geom_type=='Polygon' and g.area>1:D.append(slab(g,top,0,.34,0,2.5,1))
-    D.append((*rev([(3.2,0),(3.0,.7),(1.9,1.25),(0,1.4)],(0,77,zt(0,77)),Z,28),3))
-    # demister slots along the windscreen
-    for s in (-1,1):
-        ln=LineString([(s*x,yfront(x)+4.2) for x in np.linspace(19,50,14)])
-        D.append(slab(ln.buffer(1.0,quad_segs=4),top,-.4,.12,.08,2.0,3))
-        D.append(slab(ln.buffer(.42,quad_segs=3),top,-.1,.18,0,2.0,2))
-    D.append((*rev([(1.0,0),(.9,.6),(0,.8)],(0,64.8,zt(0,64.8)-.1),Z,18),2))
-    # fuse box cover seam on the driver's end face
-    def side(a,b,c):
-        h=bvh.ray_cast(Vector((200,a,b)),Vector((-1,0,0)))[0];return ((h.x if h else 60.)+c,a,b)
-    cov=R(8.5,19,4,(92.5,75))
-    D.append(slab(cov.difference(cov.buffer(-.3)),side,-.2,.05,0,1.2,2))
-    # passenger airbag seam
-    bag=R(34,15,3,(-35,86.5))
-    D.append(slab(bag.difference(bag.buffer(-.18)),top,-.1,.045,0,1.5,1))
-    # panel seams of the lower dash (driver knee panel, outer corner)
-    for pts in ([(14.5,77.5),(24,76.8),(44,76.8),(45,66),(46,57.5)],[(14.5,77.5),(15,66),(17,58)],[(-12.8,79),(-13.2,66),(-13.5,57)]):
-        D.append(slab(LineString(pts).buffer(.16,quad_segs=2),front,-.3,.06,0,1.2,2))
-    n0=len(body.data.polygons)
-    add=put('dash_tmp',D,'dash_pad',ang=35)
-    Vb=[np.array(v.co)*10 for v in body.data.vertices];Fb=[tuple(p.vertices) for p in body.data.polygons]
-    mi=[]
-    for p in body.data.polygons:
-        c=np.array(p.center)*10;mi.append(1 if c[2]<76 and abs(c[0])<59.9 else 0)
-    k=len(Vb);Vd=[np.array(v.co)*10 for v in add.data.vertices];Fd=[tuple(k+i for i in p.vertices) for p in add.data.polygons]
-    for p in D:mi+=[p[2]]*len(p[1])
-    mats=list(body.data.materials);bpy.data.objects.remove(add);bpy.data.objects.remove(body)
-    body=put(NAME,[(Vb+Vd,Fb+Fd)],'dash_pad',ang=38)
-    for m in ('dash_low','dash_black','dash_bezel'):body.data.materials.append(kit.mat(m))
-    assert len(mi)==len(body.data.polygons)
-    body.data.polygons.foreach_set('material_index',mi)
-    out.insert(0,body)
-    return out
+def stack(S):
+    """radio, climate panel and switch row in the wood frame, and their knobs"""
+    on=lambda P,f,d,b=.1:S.onface(fp(P,f,d,b))
+    P=[(*on(rbox(-10.1,10.1,74.8,85.05,.3),-.55,2.9,.15),0),(*on(rbox(-10.1,10.1,66.7,74.65,.3),-.55,2.9,.15),0),
+       (*on(rbox(-10.1,10.1,62.55,66.55,.3),-.55,2.9,.15),0)]
+    pk=rbox(3.6,9.4,77.6,84.4,.4)
+    P.append((*on(pk,-2.3,.4,.05),1))                                                # radio pocket floor
+    P.append((*on(pk.buffer(.35).difference(pk),-.55,2.0,0),0))
+    P.append((*on(rbox(-8.6,2.4,81.6,83.8,.2),-.45,.2,0),2))                          # display
+    P.append((*on(rbox(-8.6,2.4,84.2,84.45,.05),-.45,.2,0),1))                        # CD slot
+    for k in range(6):x=-8.0+k*1.9;P.append((*on(rbox(x-.75,x+.75,79.6,80.8,.25),-.2,.4),3))
+    for k in range(4):x=-4.6+k*1.9;P.append((*on(rbox(x-.75,x+.75,77.4,78.4,.25),-.2,.4),3))
+    for y,(x0,x1) in ((73.3,(5.6,9.6)),(71.5,(5.6,9.6)),(73.3,(-9.6,-7.8)),(73.3,(-7.6,-5.8)),(71.5,(-9.6,-7.8)),(71.5,(-7.6,-5.8))):
+        P.append((*on(rbox(x0,x1,y-.75,y+.75,.35),-.2,.45),3))
+    P.append((*on(rbox(-1.7,1.7,73.2,74.3,.45),-.2,.45),3))                         # AUTO
+    for z in (71.9,70.6,69.3):P.append((*on(rbox(-1.9,1.9,z-.55,z+.55,.3),-.2,.4),3))   # air distribution
+    for k in range(7):x=8.6-k*2.45;P.append((*on(rbox(x-1.05,x+1.05,63.2,65.6,.35),-.2,.55),3))
+    P.append((*on(Point(-7.8,64.4).buffer(1.25,quad_segs=12).difference(Point(-7.8,64.4).buffer(.95,quad_segs=12)),-.25,.5,.05),4))
+    P.append((*on(Point(-7.8,64.4).buffer(1.0,quad_segs=12),-1.2,.6,.05),1))
+    objs=[put('centre_stack',P,['dash_bezel','dash_black','dash_lcd','dash_button','dash_silver'],ang=40)]
+    for i,(x,z,r,h) in enumerate(((6.5,76.3,1.15,1.5),(-8.7,76.3,.95,1.3),(7.6,68.6,1.1,1.3),(3.6,70.4,1.1,1.3),(-3.6,70.4,1.1,1.3))):
+        c=np.array([x,S.fy(x,z)-.4,z]);d=S.ny(x,z)
+        objs.append(put(f'centre_stack_knob_{i+1}',[rev([(r*.95,0),(r,.15),(r,h*.75),(r*.92,h),(0,h)],c,d,32)],'dash_button',ang=35))
+    return objs
