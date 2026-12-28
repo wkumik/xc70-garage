@@ -95,7 +95,7 @@ Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
 ## State (2026-12-28)
-486 objects, 733,000 triangles. Clean build passes, and redoing one area gives the same car.
+529 objects, 789,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
 
 | Area | State |
 |---|---|
@@ -106,13 +106,15 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
 | `engine` | first version from 19 phone photos, **no tape in any shot, sizes estimated** from strut towers and known neighbours: strut towers and brace, lock carrier, cover, coolant and steering tanks, ECM box (front right, not the battery), timing belt cover, fuse box, air box, intake ducts |
 | `engine_head` | first version by Gemini: head, cam cover, intake, 5 injectors, fuel rail and pipes, glow plugs, harness; also estimates |
+| `engine_cover`, `engine_extras` | by Gemini: cover with VOLVO lettering; belt, pulleys, heat shields; estimates |
+| `bonnet` | open at 55 degrees (`OPEN_DEG`, 0 closes it): frame, pad, clips, striker, hinges, gas struts; estimates, frame under the pad invented. Runs after `body`; `areas.live` rebuilds `body`, so re-run `bonnet` after it |
 | battery, interior | not started, need photos |
 
 Issue #16 has no answer yet.
 
 ## To do
 - [ ] Battery area, then its guide
-- [ ] Engine: drive belt and pulleys, turbo and heat shield, VOLVO lettering on the cover (Gemini, `engine_extras.py`); engine label for the code; a shot with a tape for scale
+- [ ] Engine: engine label for the code; a shot with a tape for scale; cowl seal shows as a bare rod with the bonnet open; closed bonnet frame touches the headlamps at the front corners
 - [ ] Correct the Haldex area from underside photos; find out if it is generation 2 or 3 (label on the control unit)
 - [ ] Rear: small stray tabs on top of the tail lamps; top edge of the tailgate glass is wavy; tailgate 1.5 to 2 cm too far forward;
       dark slot under it too wide; lamp red a bit bright; exhaust tip and third brake light missing

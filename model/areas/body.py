@@ -381,7 +381,7 @@ def finish():
         for n in('tail_lamp_back','tail_lamp_back_r'):
             if n in bpy.data.objects:bpy.data.objects.remove(bpy.data.objects[n])
     if 'bumper' in kit.MAT:         # the photos (3446, 3638) show the same warm grey on both bumpers and the arches
-        for o in kit.coll().objects:
+        for o in kit.coll().all_objects:
             if o.type=='MESH' and o.name.startswith(CLAD):
                 for i,m in enumerate(o.data.materials):
                     if m and m.name=='xc70_plastic':o.data.materials[i]=kit.mat('bumper')
@@ -402,6 +402,6 @@ def build():
         o=bpy.data.objects.get('b_'+n)
         if o:bpy.data.objects.remove(o)
     k={}
-    for o in kit.coll().objects:k[o.name]=sum(len(p.vertices)-2 for p in o.data.polygons)
+    for o in kit.coll().all_objects:k[o.name]=sum(len(p.vertices)-2 for p in o.data.polygons)
     mine=('body_','fender','door_','bonnet','tailgate','windscreen','side_glass','panel_gap','sill','mirror','front_wiper','rear_wiper_arm','cowl','washer_nozzle','wheel_well','underbody','roof_rail','cabin','fuel_flap','tail_lamp_back')
     m={n:t for n,t in k.items() if n.startswith(mine) and 'cladding' not in n};print('BODY TRIS',sum(m.values()),sorted(m.items(),key=lambda t:-t[1]))

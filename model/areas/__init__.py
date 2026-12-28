@@ -1,12 +1,28 @@
 """One file per area of the car. Each has REPLACES (names of objects it takes over) and build()."""
 import importlib,bpy
-AREAS=('front_bumper','wheels','rear_end','haldex','engine','engine_head','body')   # finished areas, in build order; body goes last (it removes base objects others read)
+AREAS=('front_bumper','wheels','rear_end','haldex','engine','engine_head','engine_cover','engine_extras','body','bonnet')   # finished areas, in build order; body goes last (it removes base objects others read)
 def run(n):
     m=importlib.reload(importlib.import_module('areas.'+n))
     for k in getattr(m,'REPLACES',()):
         o=bpy.data.objects.get(k)
         if o:bpy.data.objects.remove(o)
-    m.build()
+    before=set(bpy.data.objects.keys());m.build()
+    file([k for k in bpy.data.objects.keys() if k not in before],n)
+def file(names,n):
+    """tidy outliner: objects an area made go into a child collection of 'XC70 car' named after the area; the rest of the car into 'base'"""
+    top=bpy.data.collections.get('XC70 car')
+    if top is None:return
+    c=bpy.data.collections.get(n)
+    if c is None:c=bpy.data.collections.new(n);top.children.link(c)
+    for k in names:
+        o=bpy.data.objects.get(k)
+        if o is None:continue
+        for u in list(o.users_collection):
+            if u is not c:u.objects.unlink(o)
+        if o.name not in c.objects:c.objects.link(o)
+def tidy():
+    top=bpy.data.collections.get('XC70 car')
+    if top:file([o.name for o in top.objects],'base')
 def restore():
     """live re-run after 'body': bring back the base objects (b_*) it removed, from xc70_base.blend (written by tools/build_check.py)"""
     import os

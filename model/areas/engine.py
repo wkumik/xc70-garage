@@ -16,7 +16,8 @@ ESTIMATES
  No tape in the photos; sizes read off by eye against the strut tops and the headlamps.
 LEFT OUT (next rounds): what is under the cover (head, injectors, rail), belts and pulleys, turbo, heat shield, wiring, labels' text,
  lettering on the cover, bonnet hinges and stay.
-ROUND 2 (with Gemini's review, 2026-12-28): air box against the inner wing, one low cover sloping forward, slim fuse box,
+ROUND 3 (Gemini's list, board #30): ECM box outboard, timing cover shorter, upper hose to radiator, brace lower.
+ ROUND 2 (with Gemini's review, 2026-12-28): air box against the inner wing, one low cover sloping forward, slim fuse box,
  intake duct high behind the lock carrier, narrow sloping inner-wing rail, bigger strut towers."""
 import numpy as np,bpy,shapely
 from shapely.geometry import Polygon,Point,box,LineString
@@ -62,10 +63,10 @@ def structure():
     # wall under the cowl, from strut to strut, and a rubber seal along the cowl's front edge
     put('scuttle_wall',[prism(box(-57.5,58,57.5,93.6),(0,SCUTTLE_Y+1,0),X,Z,1.,.2)],CB)
     # strut-to-strut bar with the engine's upper torque mount under it (Gemini, photos 135631, 135633, 135708, 135721)
-    A=np.array((-45.,9.,83.));C=np.array((45.,12.,84.));d=hx.unit(C-A);L=np.linalg.norm(C-A);up=hx.unit(np.cross(np.cross(d,Z),d))
+    A=np.array((-45.,9.,80.5));C=np.array((45.,12.,81.));d=hx.unit(C-A);L=np.linalg.norm(C-A);up=hx.unit(np.cross(np.cross(d,Z),d))
     put('strut_brace',[prism(rr(2,2,.6),A,hx.unit(np.cross(up,d)),up,L,.3)],CB)
     for s_,P0 in((1,A),(-1,C)):
-        put('strut_brace_bracket_r' if s_>0 else 'strut_brace_bracket',[prism(rr(3,3.5,.8,(P0[0]-s_*1.5,P0[1])),(0,0,79.5),X,Y,5.5,.4)],AL)
+        put('strut_brace_bracket_r' if s_>0 else 'strut_brace_bracket',[prism(rr(3,3.5,.8,(P0[0]-s_*1.5,P0[1])),(0,0,77.5),X,Y,4,.4)],AL)
     put('scuttle_seal',[sweep(np.array([(s,11.9,93.2) for s in np.linspace(-72,72,25)]),.7,10)],RB)
 
 def lock_carrier():
@@ -100,12 +101,12 @@ def right_side():
     put('power_steering_reservoir',[prism(rr(10,3.4,2.4,(-50,-18.5)),(0,0,67),X,Y,8.5,.8)],CB)
     put('power_steering_cap',[cyl(2.9,0,2.4,(-42.5,-18.5,75.5),Z,28,.3)],CB)
     # engine control unit box at the front right corner; Volvo's belt exchange sticker and the belt warning are on its lid
-    put('ecm_box',[prism(rr(9.5,13,2.2,(-47,-36)),(0,0,50),X,Y,26,.8)],CB)
-    put('ecm_box_sticker',[prism(rr(3,4.5,.3,(-46,-31)),(0,0,76),X,Y,.06,0)],'sticker_white')
-    put('ecm_box_warning',[prism(rr(3.8,2.4,.3,(-46,-43)),(0,0,76),X,Y,.06,0)],'sticker_yellow')
+    put('ecm_box',[prism(rr(8,11,2.2,(-52,-38)),(0,0,50),X,Y,23.5,.8)],CB)
+    put('ecm_box_sticker',[prism(rr(3,4.5,.3,(-51,-33)),(0,0,73.5),X,Y,.06,0)],'sticker_white')
+    put('ecm_box_warning',[prism(rr(3.8,2.4,.3,(-51,-44)),(0,0,73.5),X,Y,.06,0)],'sticker_yellow')
     # upper timing belt cover, standing at the right end of the engine between the box and the head (photo 135727)
-    P=Polygon([(0,0),(28,0),(28,22),(24,28),(4,28),(0,24)]).buffer(-2).buffer(2)
-    put('timing_belt_cover',[prism(P,(-41.5,-30,46),Y,Z,4.5,.6)],CB)
+    P=Polygon([(0,0),(21,0),(21,23.5),(17,29.5),(4,29.5),(0,25.5)]).buffer(-2).buffer(2)
+    put('timing_belt_cover',[prism(P,(-41.5,-22,46),Y,Z,4.5,.6)],CB)
     # washer fluid filler at the front corner
     d=hx.unit((.15,-.35,1.));c=np.array((-58.,-52.,60.))
     put('washer_filler_neck',[cyl(2.,0,9,c,d,24,.2)],'tank')
@@ -127,7 +128,7 @@ def left_side():
     P=spline([(-15,-60,64),(0,-58,64),(14,-55,63),(24,-53,63),(ax-8,ay-14,63)],8);put('air_intake_duct',[sweep(P,4.,20)],RB)
     T=np.gradient(P,axis=0);k=[i for i in range(len(P)) if 6<P[i,0]<17][::2]
     put('air_intake_duct_bellows',[ring(4.6,3.9,-.5,.5,P[i],T[i],28,.2) for i in k],RB)
-    P=spline([(-28,-30,60),(-20,-40,64),(-5,-41,66),(4,-37,66)],6);put('charge_air_hose',[sweep(P,3.8,20)],RB)
+    P=spline([(-27,-25,67),(-24,-36,65),(-12,-44,63),(-4,-52,61),(-2,-58,60)],6);put('charge_air_hose',[sweep(P,3.8,20)],RB)
 
 def build():
     structure();lock_carrier();engine();right_side();left_side()

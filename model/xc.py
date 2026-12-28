@@ -297,6 +297,7 @@ def build(live=True,base_file=None):
         if live and not bpy.app.background:bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP',iterations=1)
     if base_file:bpy.ops.wm.save_as_mainfile(filepath=base_file,copy=True)   # the car before the areas; areas.restore() reads it
     import areas
+    areas.file([o.name for o in bpy.data.collections['XC70 car'].objects],'base')
     for n in areas.AREAS:
         areas.run(n)
         if live and not bpy.app.background:bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP',iterations=1)
