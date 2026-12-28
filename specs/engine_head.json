@@ -129,16 +129,16 @@
    "where": "5 common-rail injectors along rear trough of cam_cover (y -2.6, tilted 22 deg rearward), with clamps and leak-off hose",
    "pos_cm": [
     -14.3,
-    -2.6,
-    74.4
+    -3.8,
+    69.2
    ],
    "status": "built",
    "dims": [
     {
-     "what": "exposed height",
+     "what": "overall height",
      "axis": "z",
-     "cm": 6.7,
-     "src": "estimate from photo IMG_20261228_135721721.jpg"
+     "cm": 18.5,
+     "src": "estimate from olx 1107192458 (lib/injector.py)"
     }
    ],
    "partno": [
@@ -374,26 +374,26 @@
   {
    "name": "high_pressure_fuel_pump",
    "objs": [
-    "high_pressure_fuel_pump",
+    "fuel_pump_hp",
     "hp_fuel_feed_pipe"
    ],
    "where": "bolted to left (+X) end of cylinder_head between cam_cover and fuse_box, ahead of engine_torque_mount_upper and behind air_intake_hose, with 6 mm steel HP feed pipe to fuel_rail",
    "pos_cm": [
-    11.8,
-    -6.0,
-    68.0
+    10.0,
+    -5.0,
+    65.7
    ],
    "status": "built",
    "dims": [
     {
      "what": "pump length",
-     "cm": 11.1,
-     "src": "estimate from photos olx 1107148247 02.jpg, IMG_20261228_135657440.jpg"
+     "cm": 11.4,
+     "src": "estimate from olx 1107148247 (lib/fuel_pump_hp.py)"
     },
     {
      "what": "pump body height",
-     "cm": 11.2,
-     "src": "estimate from photos olx 1107148247 01.jpg, IMG_20261228_135700.jpg"
+     "cm": 16.2,
+     "src": "estimate from olx 1107148247 (lib/fuel_pump_hp.py)"
     },
     {
      "what": "hp feed pipe OD",
@@ -438,11 +438,11 @@
    "objs": [
     "vacuum_pump"
    ],
-   "where": "rear-left (+X, +Y) corner of cylinder_head / engine_block behind high_pressure_fuel_pump and directly under engine_torque_mount_upper, driven off the exhaust camshaft",
+   "where": "rear-left (+X, +Y) corner of cylinder_head / engine_block behind fuel_pump_hp and directly under engine_torque_mount_upper, driven off the exhaust camshaft",
    "pos_cm": [
-    9.4,
-    3.8,
-    65.4
+    10.4,
+    7.9,
+    63.2
    ],
    "status": "built",
    "facts": [
@@ -461,19 +461,20 @@
     {
      "what": "overall depth",
      "axis": "x",
-     "cm": 8.1,
-     "src": "estimate from olx oto6151304173 01.jpg, 03.jpg"
+     "cm": 7.5,
+     "src": "estimate from olx oto6151304173 (lib/vacuum_pump.py)"
     },
     {
      "what": "overall height",
      "axis": "z",
-     "cm": 8.0,
-     "src": "estimate from olx oto6151304173 01.jpg, 05.jpg"
+     "cm": 14.4,
+     "src": "estimate from olx oto6151304173 (lib/vacuum_pump.py)"
     },
     {
-     "what": "drum diameter",
-     "cm": 6.8,
-     "src": "estimate from olx oto6151304173 05.jpg and engine_torque_mount_upper clearance"
+     "what": "housing width",
+     "axis": "y",
+     "cm": 12.5,
+     "src": "estimate from olx oto6151304173 (lib/vacuum_pump.py)"
     }
    ],
    "partno": [
@@ -494,9 +495,9 @@
    ],
    "where": "moulded black rubber brake-booster vacuum hose from vacuum_pump tangential spigot rearward-left under strut_brace with inline black/white one-way check valve to scuttle_wall inboard of brake_fluid_reservoir",
    "pos_cm": [
-    13.2,
-    13.8,
-    66.6
+    11.9,
+    17.7,
+    70.4
    ],
    "status": "built",
    "dims": [

@@ -85,7 +85,7 @@ def worker():
         txt='\n\n'.join(fmt(t,p) for t,p in new_)
         prompt=f"{BRIEF}\n\nTopics:\n"+'\n'.join(tl)+f"\n\nNew posts since your last turn:\n{txt}\n\nAnswer them on the board with the commands above, doing any work they ask for. Your final output is only a log line for yourself."
         open(os.path.join(B,'prompt.md'),'w',encoding='utf-8').write(prompt)
-        cmd=['agy','--dangerously-skip-permissions','--output-format','json','--print-timeout','2700s']+(['--conversation',g['conv']] if g['conv'] else [])+['-p','Read board/prompt.md and do what it says.']
+        cmd=['agy','--model',os.environ.get('GEMINI_MODEL','gemini-4-neon-high'),'--dangerously-skip-permissions','--output-format','json','--print-timeout','2700s']+(['--conversation',g['conv']] if g['conv'] else [])+['-p','Read board/prompt.md and do what it says.']
         typing('gemini');doing('gemini','reading '+', '.join(f"#{p['n']}" for t,p in new_));print(time.strftime('%H:%M'),'turn on',len(new_),'posts',flush=True)
         try:
             r=subprocess.run(cmd,cwd=R,capture_output=True,text=True,encoding='utf-8',timeout=2760,shell=True)

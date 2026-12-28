@@ -40,13 +40,32 @@ PART #2: added upper_torque_mount() (engine_torque_mount_upper, engine_torque_bu
 PART #3: added high_pressure_fuel_pump() (high_pressure_fuel_pump, hp_fuel_feed_pipe) — Bosch CP3S3 pump bolted
  to the left (+X) end of cylinder_head plus 6 mm steel HP feed pipe sweeping to fuel_rail."""
 import numpy as np,bpy,shapely
+from mathutils import Vector,Matrix,Euler
 from shapely.geometry import Polygon,Point,box,LineString
 from shapely.ops import unary_union
-import kit
+import kit,lib
 from areas import haldex as hx
 from areas.haldex import put,prism,rev,cyl,ring,sweep,spline,loft,rr,hexbolt,allen,fix,many,unit,X,Y,Z
 
-REPLACES=('engine_head',)
+def _place_lib(name,mat,rename=None):
+    """Build a library part at origin, bake transform mat (translation in BU = cm/10) into mesh data, and optionally rename."""
+    objs=lib.build(name)
+    C=kit.coll()
+    for o in objs:
+        o.data.transform(mat)
+        o.data.update()
+        o.matrix_world=Matrix.Identity(4)
+        if C not in o.users_collection:
+            C.objects.link(o)
+        if rename:
+            nn=rename(o.name)
+            if nn!=o.name:
+                old=bpy.data.objects.get(nn)
+                if old:bpy.data.objects.remove(old,do_unlink=True)
+                o.name=nn
+    return objs
+
+REPLACES=('engine_head','high_pressure_fuel_pump')
 
 M=kit.MAT.setdefault
 M('alu_head',((.46,.45,.43),.35,.48,1))
@@ -111,6 +130,12 @@ def head_and_cam_cover():
     for x in CYL_X:
         parts.append(prism(rr(2.3,1.2,.4,(x,y0-.3)),(0,0,z0+2.0),X,Y,3.6,.18))
     put('cylinder_head',parts,AL,ang=38)
+    # Cast alu rear-left cam-drive housing bridging cylinder_head rear face (y 0..1.2) to vacuum_pump coupling (y 7.2, z 63.5)
+    vp_ad=unary_union([
+        Point(7.2,63.5).buffer(3.2,quad_segs=18),
+        Polygon([(0.0,63.0),(3.8,61.0),(6.0,66.2),(1.5,68.8),(0.0,68.6)]),
+    ]).buffer(.35).buffer(-.35)
+    put('vacuum_pump_adapter',[prism(vp_ad,(4.7,0,0),Y,Z,2.1,.16)],AL,ang=36)
 
     # 2. Integrated cam cover base plate with scalloped bolt ears along front & rear flanges
     f_bx=np.linspace(-34.6,4.8,7);r_bx=np.linspace(-35.2,5.2,6)
@@ -122,12 +147,13 @@ def head_and_cam_cover():
         prism(base_p,(0,0,z1-.1),X,Y,1.45,.26),
         prism(rear_lip,(0,0,z1+1.1),X,Y,1.15,.22),
     ]
-    # injector boss pedestals & cast pocket dividers along rear trough (photo 135721)
+    # injector boss pedestals, front clamp ear bosses & cast pocket dividers along rear trough (photo 135721)
     for x in CYL_X:
-        cc_parts.append(cyl(1.85,0,1.25,(x,INJ_Y,z1+1.1),Z,24,.15))
+        cc_parts.append(cyl(1.85,0,.38,(x,INJ_Y,z1+1.1),Z,24,.10))
+        cc_parts.append(cyl(.72,0,2.0,(x-.43,-4.58,z1+.8),Z,16,.08))
     # cast divider webs between injector pockets
     for x in(-27.2,-18.6,-10.0,-1.4):
-        cc_parts.append(prism(rr(.55,2.4,.2,(x,-2.8)),(0,0,z1+1.1),X,Y,1.2,.15))
+        cc_parts.append(prism(rr(.55,2.4,.2,(x,-2.8)),(0,0,z1+1.1),X,Y,.90,.15))
     # left-end cam housing bulge (around x 4..7, y -16..-4)
     cc_parts.append(prism(rr(2.2,6.2,1.2,(5.0,-10.0)),(0,0,z1+1.0),X,Y,2.4,.35))
     put('cam_cover',cc_parts,AH,ang=38)
@@ -210,40 +236,48 @@ def intake_snout_and_elbow():
     ]
     put('egr_mixer_pipe',eg_parts,AL,ang=38)
 
+_INJ_PORTS=[]
+
 def injectors():
-    # 5 Bosch common-rail solenoid injectors along rear trough, tilted 22 deg rearward (+y)
-    d=unit((0.,np.sin(INJ_TILT),np.cos(INJ_TILT)))
-    u_fwd=unit((0.,-np.cos(INJ_TILT),np.sin(INJ_TILT)))
+    # 5 detailed Bosch 0445110078 injectors from lib/injector.py along rear trough, tilted 22 deg rearward (+y)
+    _INJ_PORTS.clear()
+    R=Euler((-INJ_TILT,0.,0.),'XYZ').to_matrix().to_4x4()
+    d_inj=np.array(R.to_3x3()@Vector((0.,0.,1.)))
+    u_hp_loc=np.array((0.,-np.cos(np.radians(35.)),np.sin(np.radians(35.))))
+    p_hp_loc=np.array((0.,0.,12.65))+4.56*u_hp_loc
+    r_cap_loc=np.array((np.cos(np.radians(20.)),np.sin(np.radians(20.)),0.))
+    p_cap_loc=r_cap_loc*2.75+np.array((0.,0.,16.58))
+    e_ear=np.array((np.cos(np.radians(80.)),np.sin(np.radians(80.)),0.))
     leak_pts=[]
+    t_fittings=[]
     for i,x in enumerate(CYL_X):
-        base=np.array((x,INJ_Y,HEAD_Z[1]+1.1))
-        lower=rev([(.95,-1.0),(.95,.8),(1.25,.95),(1.25,2.4),(1.05,2.6),(1.05,3.2)],base,d,24)+(0,)
-        collar=rev([(1.32,2.4),(1.32,3.5),(1.18,3.65)],base,d,16)+(1,)
-        sol=rev([(1.15,3.5),(1.22,3.7),(1.22,5.2),(1.05,5.45),(.55,5.5)],base,d,24)+(2,)
-        # Long rearward-pointing 2-pin Bosch electrical connector plug + green lock clip (photo 135721)
-        plug_dir=unit((-.25,np.cos(INJ_TILT),-np.sin(INJ_TILT)))
-        plug_u=unit(np.cross(d,plug_dir))
-        plug_c=base+d*4.5+plug_dir*.85
-        plug=prism(rr(.70,.82,.20),plug_c,plug_u,d,2.55,.10)+(3,)
-        clip=prism(rr(.48,.22,.06),plug_c+d*.86+plug_dir*1.4,plug_u,plug_dir,.32,.04)+(4,)
-        # Front-facing HP fuel inlet boss & hex union nut
-        hp_c=base+d*3.15+u_fwd*.95
-        hp_nip=rev([(.52,0),(.52,1.05),(.68,1.1),(.68,1.7),(.42,1.75)],hp_c,u_fwd,6)+(1,)
-        # Top leak-off T-fitting
-        top_p=base+d*5.55
-        t_fit=cyl(.32,-.95,.95,top_p,X,12,.04)+(1,)
-        put(f'injector_cyl_{i+1}',[lower,collar,sol,plug,clip,hp_nip,t_fit],[IR,SP,IC,CB,CG])
-        leak_pts.append(top_p+d*.15)
+        p0=Vector((x,INJ_Y,72.3))/10-(R@Vector((0.,0.,11.5/10)))
+        mat=Matrix.Translation(p0)@R
+        def ren(n,idx=i+1):
+            if n=='injector':return f'injector_cyl_{idx}'
+            if n=='injector_clamp':return f'injector_clamp_cyl_{idx}'
+            if n=='injector_connector_cap':return f'injector_connector_cap_cyl_{idx}'
+            return f'{n}_cyl_{idx}'
+        _place_lib('injector',mat,ren)
+        hp_w=np.array((mat@Vector(p_hp_loc/10))*10)
+        hp_d=np.array(mat.to_3x3()@Vector(u_hp_loc))
+        top_w=np.array((mat@Vector((0.,0.,17.88/10)))*10)
+        cap_w=np.array((mat@Vector(p_cap_loc/10))*10)
+        cap_d=np.array(mat.to_3x3()@Vector(r_cap_loc))
+        _INJ_PORTS.append({'hp':hp_w,'hp_d':hp_d,'top':top_w,'cap':cap_w,'cap_d':cap_d})
+        # Two M6 clamp bolts seated cleanly into both clamp ear holes
+        b_parts=[]
+        for s in(-1.,1.):
+            bp_w=np.array((mat@Vector((e_ear*s*2.45+np.array((0.,0.,12.20)))/10))*10)
+            b_parts+=allen(bp_w,d_inj,.30,1.45,.50,.22,.28)
+        put(f'injector_clamp_bolt_cyl_{i+1}',b_parts,BO)
+        # Leak-off T-cap sitting on the real top leak-off port
+        t_fittings.append(cyl(.34,-.75,.75,top_w,X,12,.04)+(1,))
+        leak_pts.append(top_w+d_inj*.10)
 
-        # Forged steel hold-down fork clamp + Torx bolt beside each injector (photo 135721)
-        fc=base+d*1.35+X*1.35
-        fork=prism(rr(1.55,.85,.35),fc,X,Y,.65,.12)
-        put(f'injector_clamp_cyl_{i+1}',[fork],AD)
-        put(f'injector_clamp_bolt_cyl_{i+1}',allen(base+d*1.85+X*2.45,d,.46,1.6,.55,.26,.35),BO)
-
-    # Continuous braided black leak-off (return) hose across all 5 injector tops
-    lp=[np.array((-34.5,INJ_Y+2.2,73.5)),np.array((-33.2,INJ_Y+2.0,75.7))]+leak_pts+[np.array((5.2,INJ_Y+2.4,75.7)),np.array((6.8,INJ_Y+1.5,73.2))]
-    put('injector_leak_off_hose',[sweep(spline(lp,6),.25,10)],RB)
+    # Continuous braided black leak-off (return) hose across all 5 real top leak-off ports
+    lp=[np.array((-34.5,INJ_Y+2.4,73.5)),np.array((-33.2,INJ_Y+2.2,76.4))]+leak_pts+[np.array((6.8,0.2,76.8)),np.array((8.2,0.5,73.6))]
+    put('injector_leak_off_hose',[sweep(spline(lp,6),.25,10)+(0,),*t_fittings],[RB,CB])
 
 def fuel_rail_and_pipes():
     # Forged steel common rail tucked along front face of cylinder head (x -33.2..5.2, y -22.6, z 71.7)
@@ -266,27 +300,21 @@ def fuel_rail_and_pipes():
         rev([(1.35,1.3),(1.35,3.8),(1.2,4.0)],(rx1,ry,rz),X,20)+(1,),
     ],[SP,CB])
 
-    # 5 bent bright-steel 6 mm high-pressure fuel pipes with authentic S-curves (photos 135654, 135657, 135721)
-    d=unit((0.,np.sin(INJ_TILT),np.cos(INJ_TILT)))
-    u_fwd=unit((0.,-np.cos(INJ_TILT),np.sin(INJ_TILT)))
-    # Custom waypoints over the plenum so pipes hug the casting and wrap around oil neck & snout
+    # 5 bent bright-steel 6 mm high-pressure fuel pipes connected directly to each injector's REAL HP union tip
     routes=[
-        # Cyl 1: sweeps neatly inboard of oil filler neck then back behind it to injector 1 (photo 135721)
-        [(-31.5,ry+.5,rz+2.3),(-29.2,-18.0,74.0),(-28.4,-11.2,74.8),(-29.6,-6.2,75.1)],
-        # Cyl 2: dogleg S-curve across right-middle plenum
-        [(-22.9,ry+.5,rz+2.3),(-21.2,-17.8,74.1),(-20.4,-12.0,74.9),(-22.4,-6.4,75.2)],
-        # Cyl 3: curves smoothly right of intake snout
-        [(-14.3,ry+.5,rz+2.3),(-13.2,-17.8,74.1),(-15.2,-12.2,74.9),(-14.5,-6.4,75.2)],
-        # Cyl 4: arches neatly around left side of intake snout (zero collision with snout!)
-        [(-5.7,ry+.4,rz+2.5),(-2.2,-19.8,74.2),(-3.2,-13.0,74.8),(-5.5,-6.4,75.2)],
-        # Cyl 5: sweeps across left end of plenum
-        [(2.9,ry+.5,rz+2.3),(4.4,-17.8,74.0),(4.2,-11.2,74.9),(3.1,-6.4,75.2)],
+        [(-31.5,ry+.5,rz+2.3),(-26.5,-18.0,73.8),(-25.8,-11.2,74.5),(-27.8,-6.2,75.2)],
+        [(-22.9,ry+.5,rz+2.3),(-21.2,-17.8,74.1),(-20.4,-12.0,74.9),(-22.4,-6.8,75.8)],
+        [(-14.3,ry+.5,rz+2.3),(-13.2,-17.8,74.1),(-15.2,-12.2,74.9),(-14.5,-6.8,75.8)],
+        [(-5.7,ry+.4,rz+2.5),(-2.2,-22.2,74.6),(-0.8,-19.0,75.0),(-2.2,-13.0,74.9),(-5.5,-6.8,75.8)],
+        [(2.9,ry+.5,rz+2.3),(4.4,-17.8,74.0),(4.2,-11.2,74.9),(3.1,-6.8,75.8)],
     ]
     for i,(x,mid) in enumerate(zip(CYL_X,routes)):
         p_rail=np.array((x,ry,rz+1.75))
-        p_inj=np.array((x,INJ_Y,HEAD_Z[1]+1.1))+d*3.15+u_fwd*2.35
-        pts=[p_rail]+[np.array(p) for p in mid]+[p_inj]
-        put(f'fuel_pipe_cyl_{i+1}',[sweep(spline(pts,7),.30,10)],SP)
+        p_inj=_INJ_PORTS[i]['hp']
+        hp_d=_INJ_PORTS[i]['hp_d']
+        pts=[p_rail]+[np.array(p) for p in mid]+[p_inj+hp_d*.45,p_inj]
+        nut=rev([(.68,-0.85),(.68,-0.15),(.52,-0.10),(.52,0.10)],p_inj,hp_d,6)+(1,)
+        put(f'fuel_pipe_cyl_{i+1}',[sweep(spline(pts,7),.30,10)+(0,),nut],[SP,BO])
 
 def glow_plugs_and_wiring():
     # 5 glow plugs tucked along front face of cylinder head under fuel rail, angled forward-up
@@ -308,30 +336,29 @@ def glow_plugs_and_wiring():
 
 def harness_and_top_details():
     # 1. Curved black injector wiring harness sweeping diagonally across plenum (photos 135654, 135657, 135721)
-    d=unit((0.,np.sin(INJ_TILT),np.cos(INJ_TILT)))
-    u_fwd=unit((0.,-np.cos(INJ_TILT),np.sin(INJ_TILT)))
-    # Enters from front-left loom near (6,-16) -> arcs over plenum -> runs along rear-middle to cyl 1
     main_p=spline([
-        (7.5,-16.8,72.8),(5.5,-12.5,74.8),(0.5,-8.6,75.2),(-10.5,-7.6,75.3),(-21.5,-7.2,75.3),(-31.6,-6.2,75.1)
+        (7.5,-14.6,74.0),(5.5,-12.2,74.8),(0.5,-8.6,75.0),(-10.5,-7.6,75.0),(-21.5,-7.2,74.9),(-31.6,-6.2,74.9)
     ],7)
-    h_parts=[sweep(main_p,.80,12)]
-    # Molded harness trough clip over the central bundle (seen clearly in 135654 & 135657)
-    h_parts.append(prism(rr(7.5,1.15,.38,(-13.0,-7.5)),(0,0,74.5),X,Y,1.25,.22))
-    # Corrugated branches sweeping neatly around the right side of each injector into the rear tail of its Bosch plug
-    branch_starts=((-31.5,-6.2,75.1),(-22.5,-7.2,75.3),(-14.2,-7.5,75.3),(-5.5,-8.1,75.3),(2.8,-9.8,75.1))
-    for x,bs in zip(CYL_X,branch_starts):
-        plug_dir=unit((-.25,np.cos(INJ_TILT),-np.sin(INJ_TILT)))
-        plug_tail=np.array((x,INJ_Y,HEAD_Z[1]+1.1))+d*4.5+plug_dir*3.3
-        br=spline([bs,(x-1.8,-4.6,75.5),(x-2.0,-1.0,75.8),(plug_tail[0]-.4,plug_tail[1]+.6,plug_tail[2]),plug_tail],6)
-        h_parts.append(sweep(br,.34,10))
-    put('injector_harness',h_parts,CB)
+    h_parts=[sweep(main_p,.80,12)+(0,)]
+    h_parts.append(prism(rr(7.5,1.15,.38,(-13.0,-7.5)),(0,0,74.2),X,Y,1.25,.22)+(0,))
+    # Corrugated branches + 2-pin Bosch plug boots connecting directly to each injector's REAL connector cap
+    branch_starts=((-31.5,-6.2,74.9),(-22.5,-7.2,74.9),(-14.2,-7.5,75.0),(-5.5,-8.1,75.0),(2.8,-9.8,75.0))
+    for i,(x,bs) in enumerate(zip(CYL_X,branch_starts)):
+        cap_w=_INJ_PORTS[i]['cap']
+        cap_d=_INJ_PORTS[i]['cap_d']
+        plug_tail=cap_w+cap_d*1.15
+        cu=unit(np.cross(Z,cap_d))
+        cv=unit(np.cross(cap_d,cu))
+        h_parts.append(prism(rr(.78,.62,.16),cap_w-cap_d*.15,cu,cv,1.35,.08)+(0,))
+        h_parts.append(prism(rr(.48,.18,.04),cap_w+cap_d*.45+cv*.62,cu,cap_d,.30,.03)+(1,))
+        br=spline([bs,(x+.5,-5.2,75.2),(cap_w[0]+1.0,-2.0,76.4),plug_tail+cap_d*.9,plug_tail],6)
+        h_parts.append(sweep(br,.30,10)+(0,))
+    put('injector_harness',h_parts,[CB,CG])
 
     # 2. Shiny curved black PCV / crankcase breather pipe (photos 135654, 135721)
-    # Connects cleanly to the cast front fitting at (-24.2,-20.2,72.6), runs fore-to-aft between cyl 1 & 2,
-    # and arches neatly behind injector 2 down toward the rear of the engine
     bp=spline([
-        (-24.2,-20.2,72.6),(-24.2,-18.0,74.3),(-25.2,-13.0,75.2),(-26.4,-6.8,75.5),
-        (-26.8,-1.8,76.0),(-27.2,1.2,74.2),(-27.8,2.6,70.5)
+        (-24.2,-20.2,72.6),(-24.2,-18.0,74.5),(-25.0,-13.0,75.6),(-25.8,-7.2,76.8),
+        (-26.0,-1.8,76.4),(-26.2,1.2,74.2),(-26.8,2.6,70.5)
     ],8)
     put('crankcase_breather_hose',[sweep(bp,.82,16)],HG)
 
@@ -362,13 +389,13 @@ def harness_and_top_details():
 def upper_torque_mount():
     """Upper engine torque mount: ribbed cast alu bracket from rear-left head to bushing eye + steel U-saddle under strut_brace."""
     by,bz=7.5,75.8
-    # Cast aluminium bracket foot bolted to rear-left cylinder_head / cam_cover (below engine_cover skirt)
-    foot=prism(rr(3.3,1.5,.45,(7.9,1.3)),(0,0,69.2),X,Y,4.2,.20)
-    pad1=cyl(1.0,0,.5,(5.5,1.5,73.1),Z,18,.08)
-    pad2=cyl(1.0,0,.5,(8.4,2.0,73.1),Z,18,.08)
+    # Cast aluminium bracket foot bolted to rear-left cylinder_head / cam_cover (clearing fuel_pump_hp, vacuum_pump & turbo_heat_shield)
+    foot=prism(rr(2.6,1.3,.45,(7.2,3.1)),(0,0,71.2),X,Y,2.2,.20)
+    pad1=cyl(1.0,0,.5,(5.8,2.8,73.1),Z,18,.08)
+    pad2=cyl(1.0,0,.5,(8.4,3.1,73.1),Z,18,.08)
     # Sloped lower arm web + 4 vertical stiffening ribs rising behind engine_cover to the bushing eye
-    arm=prism(Polygon([(0.4,69.5),(3.2,69.5),(8.6,73.0),(8.2,74.6),(3.0,73.4),(0.4,73.2)]),(7.65,0,0),Y,Z,3.70,.18)
-    rib_p=Polygon([(2.0,71.0),(6.9,73.2),(6.9,78.3),(5.0,76.5),(2.0,73.2)])
+    arm=prism(Polygon([(1.8,71.2),(4.2,71.2),(8.6,73.0),(8.2,74.6),(3.6,73.4),(1.8,73.2)]),(7.65,0,0),Y,Z,3.70,.18)
+    rib_p=Polygon([(2.2,71.4),(6.9,73.2),(6.9,78.3),(5.0,76.5),(2.2,73.2)])
     ribs=[prism(rib_p,(rx,0,0),Y,Z,.55,.08) for rx in(7.65,8.68,9.72,10.75)]
     # Rounded-square cast bushing eye (axis X) clearing strut_brace (z >= 78.8) & engine_cover (y <= 2.4)
     eye_p=rr(2.9,2.9,1.4,(by,bz)).difference(Point(by,bz).buffer(2.22,quad_segs=18))
@@ -380,7 +407,7 @@ def upper_torque_mount():
     cheek_p=unary_union([Point(by,bz).buffer(2.05,quad_segs=16),Polygon([(5.8,76.2),(9.2,75.8),(11.6,78.7),(6.6,78.7)])]).buffer(.25).buffer(-.25)
     cheeks=[prism(cheek_p,(cx,0,0),Y,Z,.85,.10) for cx in(6.6,11.55)]
     # 2 mounting bolts into the cylinder head / bracket foot
-    foot_bolts=[p+(2,) for b in(hexbolt((5.5,1.5,73.58),Z,1.2,2.6,.95,.42),hexbolt((8.4,2.0,73.58),Z,1.2,2.6,.95,.42)) for p in b]
+    foot_bolts=[p+(2,) for b in(hexbolt((5.8,2.8,73.58),Z,1.2,2.6,.95,.42),hexbolt((8.4,3.1,73.58),Z,1.2,2.6,.95,.42)) for p in b]
     alu_parts=[p+(0,) for p in[foot,pad1,pad2,arm,*ribs,eye]]
     sad_parts=[p+(1,) for p in[collar,bridge,*cheeks]]
     put('engine_torque_mount_upper',alu_parts+sad_parts+foot_bolts,[AL,CB,BO],ang=36)
@@ -400,180 +427,66 @@ def upper_torque_mount():
     put('engine_torque_mount_bolt',bolt+nut,BO,ang=32)
 
 def high_pressure_fuel_pump():
-    """Bosch CP3S3 high-pressure diesel fuel pump on left (+X) end of cylinder_head + 6 mm HP steel feed pipe to fuel_rail."""
-    py,pz=-6.0,68.0
-    # 1. Cam-drive spigot + drive tang entering cylinder_head at x 5.8..6.8
-    spigot=[
-        rev([(1.9,5.9),(2.35,6.0),(2.35,6.9)],(0,py,pz),X,24)+(1,),
-        prism(rr(.55,1.25,.15,(py,pz)),(5.6,0,0),Y,Z,.45,.05)+(1,),
-    ]
-    # 2. Triangular cast aluminium mounting flange (x 6.7..8.5) bolted flush to cylinder_head
-    ears=((-9.8,70.4),(-1.6,70.6),(-6.0,63.5))
-    flange_2d=unary_union([
-        Point(py,pz).buffer(3.2,quad_segs=18),
-        *[Point(ey,ez).buffer(1.15,quad_segs=10) for ey,ez in ears],
-        Point(-9.6,69.6).buffer(.75,quad_segs=8),
-        Polygon([(-9.8,70.4),(-2.0,71.4),(-1.6,70.6),(-6.0,63.5)]),
-    ]).buffer(.45).buffer(-.45)
-    flange=prism(flange_2d,(6.7,0,0),Y,Z,1.75,.14)+(0,)
-    fl_hub=cyl(2.6,8.3,8.9,(0,py,pz),X,24,.10)+(0,)
-    fl_bolts=[p+(4,) for ey,ez in ears for p in hexbolt((8.45,ey,ez),X,.95,1.4,.75,.32)]
-    # 3. Dark cast-iron Bosch CP3S3 3-lobe main body (x 8.45..16.2)
-    barrel=rev([(2.95,8.45),(2.95,15.4),(2.55,15.9),(2.55,16.3),(1.8,16.35)],(0,py,pz),X,28)+(2,)
-    lobes=[]
-    for deg in(-28.,92.,-148.):
-        a=np.radians(deg)
-        u_r=unit((0.,np.sin(a),np.cos(a)))      # radial outward direction
-        u_t=unit((0.,np.cos(a),-np.sin(a)))     # tangential in YZ plane
-        hc=np.array((12.1,py,pz))+u_r*2.2
-        lobes.append(prism(rr(2.75,2.25,.42),hc,X,u_t,2.55,.16)+(2,))
-        # Central Torx plug disc + 4 corner cap bolts on each pumping head
-        lobes.append(cyl(.95,2.45,2.68,hc,u_r,18,.08)+(1,))
-        for sx in(-1.75,1.75):
-            for st in(-1.35,1.35):
-                lobes+=[p+(4,) for p in hexbolt(hc+u_r*2.55+X*sx+u_t*st,u_r,.42,.5,.38,.18)]
-    # 4. MPROP fuel metering solenoid + 2-pin connector on top-front outboard (+X) side
-    mc=(0,-4.6,70.7)
-    mprop=[
-        cyl(1.35,10.2,13.6,mc,X,22,.12)+(0,),
-        rev([(1.52,13.5),(1.52,16.4),(1.25,16.7)],mc,X,24)+(3,),
-        prism(rr(.75,.85,.18),(15.85,mc[1],mc[2]+1.0),X,Y,1.85,.10)+(3,),
-    ]
-    # 5. Green 2-pin fuel temperature sensor on top-rear of aluminium flange (below engine_cover skirt)
-    sd=unit((0.,.22,.975))
-    sc=np.array((7.7,-2.2,71.2))
-    temp_sens=[
-        rev([(.68,0),(.68,.55),(.48,.6)],sc,sd,6)+(4,),
-        prism(rr(.62,.75,.16),sc+sd*.55,X,unit((0.,1.,-.22)),1.55,.08)+(5,),
-    ]
-    # 6. Two low-pressure fuel hose barbs (steel) + top-front HP outlet union (inside cover bay)
-    b1_dir=unit((-.25,-.95,-.18))
-    b2_dir=unit((1.,.05,.05))
-    hp_dir=unit((0.,-.34,.94))
-    hp_base=np.array((12.4,-8.2,71.8))
-    fittings=[
-        rev([(.46,0),(.46,.45),(.34,.5),(.34,1.65),(.44,1.8),(.28,2.1)],(7.7,-9.8,69.6),b1_dir,14)+(1,),
-        rev([(.48,0),(.48,.5),(.36,.55),(.36,1.9),(.46,2.05),(.30,2.35)],(8.5,-3.1,71.0),b2_dir,14)+(1,),
-        rev([(.76,0),(.76,.55),(.58,.6)],hp_base,hp_dir,6)+(4,),
-        rev([(.48,.55),(.48,1.15),(.34,1.2)],hp_base,hp_dir,16)+(1,),
-    ]
-    put('high_pressure_fuel_pump',[flange,fl_hub,*spigot,*fl_bolts,barrel,*lobes,*mprop,*temp_sens,*fittings],
-        [AL,SP,CI,CB,BO,CG],ang=34)
+    """Detailed Bosch CP3S3 HP diesel pump (lib/fuel_pump_hp.py) mounted on left (+X) end of cylinder_head + 6 mm HP steel feed pipe."""
+    mat=Matrix.Translation((6.8/10,-5.0/10,64.0/10))
+    _place_lib('fuel_pump_hp',mat)
 
-    # 7. Bent 6 mm steel HP feed pipe from CP3 HP outlet union to left end of fuel_rail (x=3.8, y=-22.1, z=72.75)
-    p_start=hp_base+hp_dir*1.12
+    # Real transformed world position & direction of fuel_pump_hp_outlet_union threaded tip
+    d_loc=np.array((0.,np.cos(np.radians(165.)),np.sin(np.radians(165.))))
+    p_loc=np.array((5.2,0.,0.))+9.55*d_loc
+    p_start=np.array((mat@Vector(p_loc/10))*10)
+    d_out=np.array(mat.to_3x3()@Vector(d_loc))
+
+    # 6 mm steel HP feed pipe sweeping behind/over air_intake_hose into left end of fuel_rail
     p_end=np.array((3.8,RAIL_Y+.5,RAIL_Z+1.05))
     pts=[
         p_start,
-        (11.4,-9.8,73.9),
-        (9.8,-13.0,74.6),
-        (8.4,-16.6,74.7),
-        (6.4,-19.6,74.4),
-        (4.6,-21.4,73.8),
+        p_start+d_out*1.2,
+        (11.4,-14.6,72.2),
+        (9.2,-15.2,75.2),
+        (6.6,-18.8,75.4),
+        (4.6,-21.4,74.2),
         p_end,
     ]
-    nut_pump=rev([(.58,-.15),(.58,.50),(.36,.55)],p_start,-hp_dir,6)+(1,)
+    nut_pump=rev([(.72,-.85),(.72,-.10),(.55,-.05),(.55,.15)],p_start,d_out,6)+(1,)
     nut_rail=rev([(.48,0),(.48,.45),(.32,.50)],p_end,Z,6)+(1,)
     stub_rail=rev([(.38,-.65),(.38,.05)],p_end,Z,14)+(0,)
     put('hp_fuel_feed_pipe',[sweep(spline(pts,8),.30,12)+(0,),stub_rail,nut_pump,nut_rail],[SP,BO],ang=32)
 
 def vacuum_pump():
-    """Camshaft-driven brake vacuum pump (Ixetic Germany / Volvo OE 30731825) + brake-booster vacuum hose."""
-    vy,vz=3.8,65.4
-    r_drum=3.40
+    """Detailed Ixetic brake vacuum pump (lib/vacuum_pump.py, Volvo 30731825) + brake-booster vacuum hose."""
+    rot=Euler((np.radians(-75.),0.,np.radians(180.)),'XYZ').to_matrix().to_4x4()
+    mat=Matrix.Translation((6.8/10,7.2/10,63.5/10))@rot
+    _place_lib('vacuum_pump',mat)
 
-    # 1. Cast adapter housing bridging rear-left corner of cylinder_head/engine_block (x 5.8..7.3) to pump flange
-    ad_2d=unary_union([
-        Point(vy,vz).buffer(3.20,quad_segs=20),
-        Polygon([(0.0,63.0),(3.8,62.2),(5.4,65.2),(2.0,68.5),(0.0,68.4)]),
-    ]).buffer(.32).buffer(-.32)
-    adapter=prism(ad_2d,(5.8,0,0),Y,Z,1.50,.12)+(0,)
-    # Steel cam-drive coupling boss entering head/block (-X)
-    drive_boss=[
-        rev([(1.75,5.6),(2.20,5.8),(2.20,7.3)],(0,vy,vz),X,22)+(1,),
-        prism(rr(.50,1.20,.14,(vy,vz)),(5.35,0,0),Y,Z,.45,.05)+(1,),
-    ]
+    # Real transformed world tip & direction of vacuum_pump_outlet
+    od=np.array((.57,-.82))
+    o1=np.array((4.9,-2.0))+od*3.4
+    o2=o1+od*2.7
+    p_loc=np.array((-3.1,-o2[0],o2[1]))
+    d_loc=np.array((0.,-od[0],od[1]))
+    p_tip=np.array((mat@Vector(p_loc/10))*10)
+    d_tip=np.array(mat.to_3x3()@Vector(d_loc))
 
-    # 2. Mounting flange (-X face, x 7.3..8.2) with 2 cast bolt ears + 3rd alignment boss
-    ear_angles=(np.radians(28.),np.radians(-142.))
-    ears_pos=[(vy+4.40*np.cos(a),vz+4.40*np.sin(a)) for a in ear_angles]
-    align_pos=(vy+3.80*np.cos(np.radians(-85.)),vz+3.80*np.sin(np.radians(-85.)))
-    flange_2d=unary_union([
-        Point(vy,vz).buffer(3.48,quad_segs=24),
-        *[Point(ey,ez).buffer(1.02,quad_segs=12) for ey,ez in ears_pos],
-        Point(align_pos).buffer(.70,quad_segs=10),
-    ]).buffer(.30).buffer(-.30)
-    flange=prism(flange_2d,(7.3,0,0),Y,Z,.95,.10)+(0,)
-    mount_bolts=[p+(3,) for ey,ez in ears_pos for p in hexbolt((8.25,ey,ez),X,.82,1.25,.65,.28)]
-
-    # 3. Cast aluminium vane-pump drum (x 7.6..10.75) + stepped parting collar + 4 perimeter lugs
-    lug_angs=np.radians((42.,136.,-138.,-48.))
-    lugs_pos=[(vy+3.54*np.cos(a),vz+3.54*np.sin(a)) for a in lug_angs]
-    drum=rev([(r_drum,7.6),(r_drum,10.55),(3.52,10.60),(3.52,10.82),(3.30,10.86)],(0,vy,vz),X,32)+(0,)
-    cover_rim_2d=unary_union([
-        Point(vy,vz).buffer(3.46,quad_segs=28),
-        *[Point(ly,lz).buffer(.58,quad_segs=10) for ly,lz in lugs_pos],
-    ]).buffer(.14).buffer(-.14)
-    cover_plate=prism(cover_rim_2d,(10.55,0,0),Y,Z,.65,.08)+(0,)
-    cover_step=cyl(3.22,11.15,11.42,(0,vy,vz),X,32,.08)+(0,)
-
-    # 4 parallel cast stiffening ribs across the circular outer cover face (x 11.40..11.65)
-    disc=Point(vy,vz).buffer(3.00,quad_segs=28)
-    ribs=[]
-    for rz in(-1.90,-.63,.63,1.90):
-        rib_2d=box(vy-3.1,vz+rz-.16,vy+3.1,vz+rz+.16).intersection(disc)
-        if not rib_2d.is_empty:
-            ribs.append(prism(rib_2d,(11.38,0,0),Y,Z,.26,.05)+(0,))
-
-    # 4 perimeter Torx/Allen cover screws
-    cover_bolts=[p+(3,) for ly,lz in lugs_pos for p in allen((11.20,ly,lz),X,.50,.65,.42,.22)]
-
-    # 4. Stepped upper-rear port/bleed boss + black domed rubber cap (matching 01.jpg / 05.jpg)
-    py_b,pz_b=vy+1.35,vz+1.95
-    bleed_boss=[
-        rev([(.72,11.35),(.68,11.80),(.52,11.88),(.52,12.25)],(0,py_b,pz_b),X,18)+(0,),
-        rev([(.50,12.15),(.54,12.25),(.54,13.05),(.42,13.32),(.18,13.42),(0.,13.44)],(0,py_b,pz_b),X,18)+(2,),
-    ]
-
-    # 5. Chunky stepped tangential brake-booster vacuum outlet spigot (rearward-outboard +Y/+X)
-    spig_base=np.array((9.15,vy+2.05,vz-1.80))
-    spig_dir=unit((.26,.93,.25))
-    spigot=[
-        rev([(1.12,-.6),(1.12,1.45),(.80,1.65),(.80,2.55),(.90,2.68),(.78,2.95),(.56,2.98)],spig_base,spig_dir,20)+(0,),
-        cyl(.54,2.85,3.02,spig_base,spig_dir,16)+(4,),
-    ]
-
-    put('vacuum_pump',[
-        adapter,*drive_boss,flange,*mount_bolts,drum,cover_plate,cover_step,*ribs,*cover_bolts,*bleed_boss,*spigot
-    ],[AL,SP,RB,BO,CB],ang=34)
-
-    # 6. Moulded brake-booster vacuum hose (rubber, OD 1.4 cm / r 0.70 cm) + hose clamp + inline check valve
-    h_start=spig_base+spig_dir*2.05
+    # Moulded brake-booster vacuum hose (r 0.70 cm) + stainless clamp + inline check valve to scuttle_wall
+    h_start=p_tip-d_tip*.75
     h_pts=[
         h_start,
-        spig_base+spig_dir*3.6,
-        (11.5,10.2,65.1),
-        (13.2,13.2,66.6),
-        (14.7,16.0,67.8),
-        (15.9,18.2,68.3),
-        (16.5,19.85,68.4),
+        p_tip+d_tip*1.4,
+        (11.6,17.8,70.2),
+        (13.0,19.0,70.5),
+        (13.5,19.85,70.6),
     ]
     h_sp=spline(h_pts,8)
-    # Clamp near pump spigot
-    clamp_c=spig_base+spig_dir*2.45
-    clamp=ring(.86,.72,-.32,.32,clamp_c,spig_dir,20,.04)+(1,)
-    # Inline cylindrical black/white one-way check valve on the mid-run
-    vi=3*8
+    clamp=ring(.86,.72,-.32,.32,p_tip-d_tip*.35,d_tip,20,.04)+(1,)
+    vi=2*8+4
     v_c=h_sp[vi]
     v_d=unit(h_sp[vi+1]-h_sp[vi-1])
     valve=[
-        rev([(.72,-1.6),(.95,-1.45),(.95,-.1),(1.15,-.05),(1.15,.2)],v_c,v_d,22)+(2,),
-        rev([(1.15,.2),(1.15,1.25),(.95,1.35),(.72,1.65)],v_c,v_d,22)+(3,),
+        rev([(.72,-1.4),(.95,-1.25),(.95,-.1),(1.15,-.05),(1.15,.2)],v_c,v_d,22)+(2,),
+        rev([(1.15,.2),(1.15,1.15),(.95,1.25),(.72,1.45)],v_c,v_d,22)+(3,),
     ]
-    # Bulkhead rubber grommet & flange seated flush onto scuttle_wall (y 20.0) inboard of master cylinder
-    grommet=[
-        rev([(.72,-.85),(1.15,-.70),(1.15,-.15),(1.35,-.05),(1.35,.15)],(16.5,19.84,68.4),Y,22)+(0,),
-    ]
+    grommet=[rev([(.72,-.85),(1.15,-.70),(1.15,-.15),(1.35,-.05),(1.35,.15)],(13.5,19.84,70.6),Y,22)+(0,)]
     put('vacuum_pump_hose',[sweep(h_sp,.70,16)+(0,),clamp,*valve,*grommet],[RB,SP,CB,VW],ang=34)
 
 def build():

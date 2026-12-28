@@ -8,17 +8,17 @@
    ],
    "where": "front-right top of engine block, right behind power_steering_pulley",
    "pos_cm": [
-    -29.4,
-    -31.2,
-    62.4
+    -29.5,
+    -34.3,
+    64.0
    ],
    "status": "built",
    "dims": [
     {
      "what": "length",
      "axis": "x",
-     "cm": 9.2,
-     "src": "estimate from photo IMG_20261228_135727662.jpg"
+     "cm": 10.0,
+     "src": "estimate from olx oto6151302001 (model/lib/power_steering_pump.py)"
     }
    ],
    "partno": [
@@ -49,24 +49,32 @@
   {
    "name": "power_steering_pulley",
    "objs": [
-    "power_steering_pulley"
+    "power_steering_pump_pulley"
    ],
-   "where": "right face of power_steering_pump (x -35.4), largest visible spoked black pulley",
+   "where": "right face of power_steering_pump (x -36.7..-34.2, groove centre x -35.4), largest visible spoked black 6PK pulley",
    "pos_cm": [
     -35.4,
-    -31.2,
-    61.0
+    -32.9,
+    61.85
    ],
    "status": "built",
    "dims": [
     {
      "what": "diameter",
      "axis": "z",
-     "cm": 12.4,
-     "src": "estimate from photo IMG_20261228_135727662.jpg"
+     "cm": 13.6,
+     "src": "estimate from olx oto6151302001 (model/lib/power_steering_pump.py)"
     }
    ],
-   "partno": [],
+   "partno": [
+    {
+     "no": "9485757",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx oto6151302001",
+     "fits": "P2 2.4D / D5"
+    }
+   ],
    "facts": [],
    "look": "measure pulley diameter with tape"
   },
@@ -107,9 +115,9 @@
    ],
    "where": "between power_steering_pulley and A/C compressor pulley, smooth steel face",
    "pos_cm": [
-    -34.7,
-    -37.5,
-    55.5
+    -35.4,
+    -40.8,
+    55.6
    ],
    "status": "built",
    "dims": [
@@ -294,11 +302,11 @@
    "objs": [
     "power_steering_suction_hose"
    ],
-   "where": "exits front-bottom of power_steering_reservoir (-X), passes between ecm_box and timing_belt_cover, through U-clip on engine_lifting_eye_front above power_steering_pulley, and J-sweeps into power_steering_pump suction spigot",
+   "where": "exits front face of power_steering_reservoir (-Y), passes between ecm_box and timing_belt_cover, through C-clip on power_steering_pump_bracket above power_steering_pump_pulley, and J-sweeps onto power_steering_pump suction stub",
    "pos_cm": [
-    -37.6,
-    -30.6,
-    64.8
+    -36.6,
+    -33.0,
+    66.2
    ],
    "status": "built",
    "dims": [
@@ -331,29 +339,23 @@
    "objs": [
     "engine_lifting_eye_front"
    ],
-   "where": "front-right corner of engine block / power_steering_pump bracket beside timing_belt_cover, with circular lifting hole and front steel U-clip holding power_steering_suction_hose",
+   "where": "front-right corner of engine block behind power_steering_pump_bracket beside timing_belt_cover, cast aluminium lug with circular lifting hole",
    "pos_cm": [
-    -32.8,
-    -28.8,
-    68.0
+    -33.1,
+    -27.3,
+    67.8
    ],
    "status": "built",
    "dims": [
     {
      "what": "lug height",
      "axis": "z",
-     "cm": 6.5,
+     "cm": 6.0,
      "src": "estimate from photo IMG_20261228_135727662.jpg"
     }
    ],
    "partno": [],
-   "facts": [
-    {
-     "what": "hose clip",
-     "value": "bent sheet-metal U-clip bolted to front shoulder holding power_steering_suction_hose",
-     "src": "photo IMG_20261228_135727662.jpg"
-    }
-   ],
+   "facts": [],
    "look": "tape measurement of lifting eye height, thickness, and hole diameter; OE part number"
   },
   {
@@ -363,9 +365,9 @@
    ],
    "where": "steel high-pressure line from front-inboard union on power_steering_pump, sweeping +X in front of oil_filter_housing_cap with rubber damper bracket and down toward steering rack",
    "pos_cm": [
-    -18.8,
-    -34.1,
-    55.1
+    -20.7,
+    -33.4,
+    56.5
    ],
    "status": "built",
    "dims": [
