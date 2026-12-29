@@ -1,6 +1,6 @@
 """One file per area of the car. Each has REPLACES (names of objects it takes over) and build()."""
 import importlib,bpy
-AREAS=('front_bumper','wheels','front_suspension','rear_end','haldex','engine','engine_head','cooling','engine_cover','engine_extras','body','bonnet','rear_extras')   # finished areas, in build order; body goes last (it removes base objects others read)
+AREAS=('front_bumper','wheels','front_suspension','headlamps','rear_end','haldex','engine','engine_head','cooling','engine_cover','engine_extras','body','bonnet','rear_extras')   # finished areas, in build order; body goes last (it removes base objects others read)
 def run(n):
     m=importlib.reload(importlib.import_module('areas.'+n))
     for k in getattr(m,'REPLACES',()):

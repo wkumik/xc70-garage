@@ -57,11 +57,11 @@ def structure():
     for i,a in enumerate(np.radians((30,150,270))):put(f'strut_tower_nut_{i+1}',hexbolt((x+5.6*np.cos(a),y+5.6*np.sin(a),z),Z,1.3,1.8,1.05,.45),hx.BO,True)
     # ledge on top of the inner wing, from the lock carrier back to the scuttle, with a short wall down on the bay side
     # narrow rail, sloping down from beside the strut tower to the lock carrier's arm
-    led=Polygon([(57.5,-57),(64,-57),(66.5,-20),(66.5,SCUTTLE_Y+1),(57.5,SCUTTLE_Y+1)]).difference(Point(x,y).buffer(11.6))
+    led=Polygon([(57.5,-50.5),(64,-50.5),(66.5,-20),(66.5,SCUTTLE_Y+1),(57.5,SCUTTLE_Y+1)]).difference(Point(x,y).buffer(11.6))
     led=max(getattr(led,'geoms',[led]),key=lambda g:g.area)     # the bit behind the tower is hidden under the cowl
-    top=lambda q:np.interp(q,(-57,-2),(LC_Z,77.5))
+    top=lambda q:np.interp(q,(-50.5,-2),(LC_Z,77.5))
     def bend(V):V=V.copy();k=V[:,2]>60;V[k,2]+=top(V[k,1])-APRON_Z;return V
-    put('inner_wing',[prism(shapely.segmentize(led,4),(0,0,APRON_Z-.8),X,Y,.8,.2,4),prism(shapely.segmentize(box(-57,52,-1.5,APRON_Z),4),(57.5,0,0),Y,Z,.8,.2,4)],PA,True,mod=bend)
+    put('inner_wing',[prism(shapely.segmentize(led,4),(0,0,APRON_Z-.8),X,Y,.8,.2,4),prism(shapely.segmentize(box(-50.5,52,-1.5,APRON_Z),4),(57.5,0,0),Y,Z,.8,.2,4)],PA,True,mod=bend)
     # wall under the cowl, from strut to strut, and a rubber seal along the cowl's front edge
     put('scuttle_wall',[prism(box(-57.5,58,57.5,93.6),(0,SCUTTLE_Y+1,0),X,Z,1.,.2)],CB)
     # strut-to-strut bar with the engine's upper torque mount under it (Gemini, photos 135631, 135633, 135708, 135721)
@@ -72,17 +72,17 @@ def structure():
     put('scuttle_seal',[sweep(np.array([(s,11.9,93.2) for s in np.linspace(-72,72,25)]),.7,10)],RB)
 
 def lock_carrier():
-    """black plastic across the front, arms back over the headlamps to the inner wings"""
-    P=Polygon([(-42,-81),(42,-81),(52,-73),(64,-55),(64,-47),(57,-47),(47,-62),(40,-70),(-40,-70),(-47,-62),(-57,-47),(-64,-47),(-64,-55),(-52,-73)]).buffer(1.5).buffer(-1.5)
-    for n in ('headlamp','headlamp_frame','headlamp_r','headlamp_frame_r'):     # the arms pass behind the lamps, not through them
+    """black plastic across the front, between the headlamps (the arms to the inner wings are not modelled: no photo shows how they pass the lamps)"""
+    P=Polygon([(-35.5,-81),(35.5,-81),(37,-73),(40,-70),(-40,-70),(-37,-73)]).buffer(1.5).buffer(-1.5)
+    for n in [k+s for k in('headlamp','headlamp_frame','headlamp_cover','headlamp_housing','headlamp_housing_ribs') for s in('','_r')]:     # ends beside the lamps, not in them
         o=bpy.data.objects.get(n)
         if o:
             V=np.array([o.matrix_world@v.co for v in o.data.vertices])*10;V=V[V[:,2]<LC_Z+1.5]
             if len(V)>2:P=P.difference(shapely.MultiPoint(V[:,:2].tolist()).convex_hull.buffer(.8))
     P=max(getattr(P,'geoms',[P]),key=lambda g:g.area)
-    lc=put('lock_carrier',[prism(P,(0,0,LC_Z-2.),X,Y,2.,.4,4),prism(box(-40,LC_Z-12,40,LC_Z-1),(0,-70,0),X,Z,1.6,.3)],CB)
+    lc=put('lock_carrier',[prism(P,(0,0,LC_Z-2.),X,Y,2.,.4,4),prism(box(-36.5,LC_Z-12,36.5,LC_Z-1),(0,-70,0),X,Z,1.6,.3)],CB)
     put('bonnet_latch',[prism(rr(3.5,2.5,.6),(0,-76,LC_Z),X,Y,3.2,.3),cyl(.6,0,4.5,(0,-76,LC_Z+3),Z,12,.1)],'steel')
-    for i,(cx,cy,w,h) in enumerate(((-24,-76,10,3.2),(24,-76,8,3.2),(-50,-60,7,2.6))):
+    for i,(cx,cy,w,h) in enumerate(((-24,-76,10,3.2),(24,-76,8,3.2))):
         put(f'lock_carrier_sticker_{i+1}',[prism(rr(w/2,h/2,.3,(cx,cy)),(0,0,LC_Z),X,Y,.06,0)],'sticker_yellow')
 
 def engine():

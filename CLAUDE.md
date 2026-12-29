@@ -119,14 +119,15 @@ Engine, underside and interior: made from scratch by script, one small group of 
 Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that mesh first came from isn't proven, so the garage owner
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
-## State (2026-12-28)
-849 objects, 1,228,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
+## State (2026-12-29)
+879 objects, 1,332,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
 
 | Area | State |
 |---|---|
 | `front_bumper` | done: struts, intake, fog lamp recesses |
 | `wheels` | done: rims, tyres with tread, brake discs |
 | `front_suspension` | in the car, **first version, not finished**: 14 parts in `model/lib/front_*.py`, shared positions in `front_points.py`, mirrored to `_r`; mostly estimates. Known faults: ball joint and arm end go through the rim; knuckle touches the brake carrier; hub crosses the disc; strut and spring cut the wheel well liner; bar ends and arm too far off (see To do); no subframe, so arms and bar are bolted to nothing; the plate `underbody` hides most of it |
+| `headlamps` | in the car: 5 parts in `model/lib/headlamp_*.py` (glass and clips, bezel with reflectors and bulbs, housing with its mounts, caps, motor and plugs), shared positions in `headlamp_points.py`, mirrored to `_r`. Glass and reflectors from the owner's photos, housing from four ads' photos (0.5 to 1 cm). Reflector xenon, no projector. **Estimates**: the ads show halogen lamps, so the xenon housing is taken to be the same and its control unit is missing; hook and lug at the outer end shortened to clear the wing. To fit it, the inner wing starts 6.5 cm further back and the lock carrier ends beside the lamps (its arms are gone) |
 | `rear_end` | done: lamps, bumper, tow bar, badges, wiper |
 | `body` | done: doors, bonnet, tailgate, glass, mirrors, rails split into named parts |
 | `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
@@ -140,7 +141,7 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `interior` | **out of the build** (not in `AREAS`): two scripted dashboards from ad photos were rejected as bad. Wait for the owner's interior photos, then one smooth surface fitted to them. `model/lib/steering_wheel.py` half done (stopped) |
 | battery | not started, need photos |
 
-Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car, no jobs). Garage folder: ../garage (fork wkumik/garage).
+Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 merged 2026-12-28 (the car, no jobs). Garage folder: ../garage (fork wkumik/garage).
 
 ## To do
 - [ ] Battery area, then its guide
@@ -150,6 +151,7 @@ Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car
       arm front bolts (horizontal, tubes on the rail's outside) 49.8, -25.4 and 48.8, -16.6; arm rear bolt 49.8, 0; bar clamp bolts 39, 14.3 and 22.3;
       rear mount 48.1, 29.2. So in `front_points.py` the arm's bushes belong about 6 to 15 cm further out and the bar about 12 cm further back.
       Heights are not known. Open the liner and `underbody` round the strut, arms and engine when it goes in
+- [ ] Headlamps: photo of the back of the owner's lamp and its label (xenon number, control unit); `model/areas/lights.py` (draft, not in `AREAS`) still puts a projector in the dipped beam: change to the reflector
 - [ ] Engine: engine label for the code; a shot with a tape for scale; cowl seal shows as a bare rod with the bonnet open; closed bonnet frame touches the headlamps at the front corners
 - [ ] Correct the Haldex area from underside photos; find out if it is generation 2 or 3 (label on the control unit)
 - [x] Rear lamp tabs, tailgate glass edge and position, slot, lamp red, exhaust tip, third brake light (Gemini, 2026-12-28)
