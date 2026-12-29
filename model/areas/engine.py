@@ -72,7 +72,7 @@ def structure():
     put('scuttle_seal',[sweep(np.array([(s,11.9,93.2) for s in np.linspace(-72,72,25)]),.7,10)],RB)
 
 def lock_carrier():
-    """black plastic across the front, between the headlamps (the arms to the inner wings are not modelled: no photo shows how they pass the lamps)"""
+    """black plastic across the front, between the headlamps (NOT RIGHT YET: photo 135631 shows it carrying on over the lamps to the inner wings; that part is missing here)"""
     P=Polygon([(-35.5,-81),(35.5,-81),(37,-73),(40,-70),(-40,-70),(-37,-73)]).buffer(1.5).buffer(-1.5)
     for n in [k+s for k in('headlamp','headlamp_frame','headlamp_cover','headlamp_housing','headlamp_housing_ribs') for s in('','_r')]:     # ends beside the lamps, not in them
         o=bpy.data.objects.get(n)
@@ -107,16 +107,18 @@ def right_side():
     put('power_steering_reservoir',[prism(rr(5,3.4,2.4,(-53,-18.5)),(0,0,67),X,Y,8.5,.8)],CB)
     put('power_steering_cap',[cyl(2.9,0,2.4,(-51,-18.5,75.5),Z,28,.3)],CB)
     # engine control unit box at the front right corner; Volvo's belt exchange sticker and the belt warning are on its lid
-    put('ecm_box',[prism(rr(4.15,11,2.2,(-53.35,-38)),(0,0,50),X,Y,23.5,.8)],CB)     # -57.5..-49.2: between the inner wing and the belt drive, as in photo 135631; narrower than it looks there (estimate)
+    P=rr(4.15,11,2.2,(-53.35,-38)).difference(box(-60,-60,-51.8,-43.3)).buffer(-.7).buffer(1.2).buffer(-.5)     # notch at the outer front corner for the washer filler (photos 135631, 135633; its size is an estimate)
+    put('ecm_box',[prism(P,(0,0,50),X,Y,23.5,.8)],CB)     # -57.5..-49.2: between the inner wing and the belt drive, as in photo 135631; narrower than it looks there (estimate)
     put('ecm_box_sticker',[prism(rr(3,4.5,.3,(-53.35,-33)),(0,0,73.5),X,Y,.06,0)],'sticker_white')
-    put('ecm_box_warning',[prism(rr(3.6,2.4,.3,(-53.35,-44)),(0,0,73.5),X,Y,.06,0)],'sticker_yellow')
+    put('ecm_box_warning',[prism(rr(3.2,1.8,.3,(-53.35,-40.2)),(0,0,73.5),X,Y,.06,0)],'sticker_yellow')
     # upper timing belt cover, standing at the right end of the engine between the box and the head (photo 135727)
     P=Polygon([(0,0),(21,0),(21,23.5),(17,29.5),(4,29.5),(0,25.5)]).buffer(-2).buffer(2)
     put('timing_belt_cover',[prism(P,(ENGINE_AT[0]-26.5-5.6,-22,46),Y,Z,4.5,.6)],CB)   # 1.1 cm off the block's timing face for the sprockets
-    # washer fluid filler at the front corner
-    d=hx.unit((.15,-.35,1.));c=np.array((-58.,-52.,60.))
-    put('washer_filler_neck',[cyl(2.,0,9,c,d,24,.2)],'tank')
-    put('washer_filler_cap',[rev([(3.,9),(3.,12.5),(2.6,13.6),(1,14)],c,d,28)],'cap_blue')
+    # washer fluid filler: in the ECM box's notch, against the inner wing, behind the headlamp (photos 135631, 135633; position within about 2 cm, estimate)
+    d=hx.unit((-.6,-.5,21.5));c=np.array((-55.2,-47.,50.))
+    put('washer_filler_neck',[cyl(1.7,0,21.6,c,d,24,.2)],'tank')
+    q=(-55.8,-47.5);lid=Point(q).buffer(2.8,32).union(shapely.MultiPoint([(q[0]+2.,q[1]-1.),(q[0]+.6,q[1]-.6)]).buffer(1.4).convex_hull).buffer(.5).buffer(-.5)   # pull tab towards the middle of the car
+    put('washer_filler_cap',[prism(lid,(0,0,71.2),X,Y,1.5,.3,3),rev([(2.5,0),(2.4,.25),(1.8,.45),(.05,.5)],(*q,72.65),Z,32)],'cap_blue')
 
 def left_side():
     fx,fy=FUSE
