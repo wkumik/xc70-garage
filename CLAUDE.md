@@ -34,6 +34,9 @@ part numbers, and a source for every number. `tools/specs.py` holds the format.
    with the manufacturer's part number and often the donor's year, engine and paint), both resumable.
    `python tools/specs.py olx AREA|WORDS|NUMBER` finds ads and photo folders. Breakers' ads with a part number are the
    best: the number goes into `partno` (source `otomoto <ad id>`), the photos are shape reference only and never leave this PC.
+   **Drawings**: `python tools/partsouq.py WORDS` searches the genuine catalogue's axonometric drawings (local only, never in git).
+   Confirm every model against its drawing: which parts there are, their order, bolt counts, overall shape. No sizes in them.
+   The site blocks after about 40 requests: wait a day, then slowly; never work round the block.
 4. **Owner's photos and tape**: the position (`where`, `pos_cm`) and anything measured beat every other source.
 5. Build the part on its own in `model/lib/<part>.py` (rules in `model/lib/__init__.py`), check and render it with
    `blender -b --factory-startup -P tools/part.py -- NAME` (PNGs in parts-out/NAME/), show it live with `lib.bench('NAME')`.
@@ -116,13 +119,15 @@ Engine, underside and interior: made from scratch by script, one small group of 
 Credit goes in the car README, `THIRD-PARTY.md` and the pull request. Where that mesh first came from isn't proven, so the garage owner
 may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 
-## State (2026-12-28)
-730 objects, 1,140,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
+## State (2026-12-29)
+879 objects, 1,333,000 triangles. The outliner has one collection per area; the build files objects there. Clean build passes, and redoing one area gives the same car.
 
 | Area | State |
 |---|---|
 | `front_bumper` | done: struts, intake, fog lamp recesses |
 | `wheels` | done: rims, tyres with tread, brake discs |
+| `front_suspension` | in the car, **first version, not finished**: 14 parts in `model/lib/front_*.py`, shared positions in `front_points.py`, mirrored to `_r`; mostly estimates. Known faults: ball joint and arm end go through the rim; knuckle touches the brake carrier; hub crosses the disc; strut and spring cut the wheel well liner; bar ends and arm too far off (see To do); no subframe, so arms and bar are bolted to nothing; the plate `underbody` hides most of it |
+| `headlamps` | in the car: 5 parts in `model/lib/headlamp_*.py` (glass and clips, bezel with reflectors and bulbs, housing with its mounts, caps, motor and plugs), shared positions in `headlamp_points.py`, mirrored to `_r`. Glass and reflectors from the owner's photos, housing from four ads' photos (0.5 to 1 cm). Reflector xenon, no projector. **Estimates**: the ads show halogen lamps, so the xenon housing is taken to be the same and its control unit is missing; hook and lug at the outer end shortened to clear the wing. To fit it, the inner wing starts 6.5 cm further back and the lock carrier ends beside the lamps: **wrong**, photo 135631 shows it running over them to the inner wings |
 | `rear_end` | done: lamps, bumper, tow bar, badges, wiper |
 | `body` | done: doors, bonnet, tailgate, glass, mirrors, rails split into named parts |
 | `haldex` | first version, **all sizes are estimates**: subframe, final drive, Haldex, pump, filter, propshaft, drive shafts |
@@ -136,10 +141,18 @@ may refuse it. Don't use the Merc_TV model (from a BeamNG mod).
 | `interior` | **out of the build** (not in `AREAS`): two scripted dashboards from ad photos were rejected as bad. Wait for the owner's interior photos, then one smooth surface fitted to them. `model/lib/steering_wheel.py` half done (stopped) |
 | battery | not started, need photos |
 
-Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 open (the car, no jobs). Garage folder: ../garage (fork wkumik/garage).
+Issue #16 accepted; PR https://github.com/iprotsiuk/garage/pull/28 merged 2026-12-28 (the car, no jobs). Garage folder: ../garage (fork wkumik/garage).
 
 ## To do
 - [ ] Battery area, then its guide
+- [ ] Front suspension: fix the faults listed under State, then compare every part with its partsouq drawing (none saved yet)
+- [ ] Front subframe (`model/lib/front_subframe.py`, not started). Plan solved from ad photos 549773813/04, /10 and 1088011948/01 (camera fit, about 3 px,
+      scale from the 23 mm bar; 1041289045 is another type). Half width x, and y from the arm's rear bush bolt, cm: front mount 58.6, -56.4;
+      arm front bolts (horizontal, tubes on the rail's outside) 49.8, -25.4 and 48.8, -16.6; arm rear bolt 49.8, 0; bar clamp bolts 39, 14.3 and 22.3;
+      rear mount 48.1, 29.2. So in `front_points.py` the arm's bushes belong about 6 to 15 cm further out and the bar about 12 cm further back.
+      Heights are not known. Open the liner and `underbody` round the strut, arms and engine when it goes in
+- [ ] Headlamps: photo of the back of the owner's lamp and its label (xenon number, control unit); `model/areas/lights.py` (draft, not in `AREAS`) still puts a projector in the dipped beam: change to the reflector
+- [ ] Lock carrier: bring back its ends over the lamps to the inner wings (photos 135623, 135631); the lamp housing's top (z 75) is above the carrier (z 69.5), so settle the heights first
 - [ ] Engine: engine label for the code; a shot with a tape for scale; cowl seal shows as a bare rod with the bonnet open; closed bonnet frame touches the headlamps at the front corners
 - [ ] Correct the Haldex area from underside photos; find out if it is generation 2 or 3 (label on the control unit)
 - [x] Rear lamp tabs, tailgate glass edge and position, slot, lamp red, exhaust tip, third brake light (Gemini, 2026-12-28)

@@ -13,6 +13,11 @@
      "what": "bulb",
      "value": "35 W D2R (MY06 table); owner: HID projector",
      "src": "manual owners-manual-my06-web.pdf p245"
+    },
+    {
+     "what": "optics",
+     "value": "reflector, no projector lens visible; agrees with D2R",
+     "src": "photo DSC03641"
     }
    ]
   },
@@ -165,6 +170,184 @@
      "src": "manual owners-manual-my06-web.pdf p245"
     }
    ]
+  },
+  {
+   "name": "headlamp_lens",
+   "objs": [
+    "headlamp_cover",
+    "headlamp_window",
+    "headlamp_clip_top",
+    "headlamp_clip_bottom",
+    "headlamp_clip_outer"
+   ],
+   "where": "glass of the headlamp, ribbed in front of the indicator, held by three spring clips",
+   "status": "built",
+   "dims": [
+    {
+     "what": "length across the car",
+     "cm": 45.9,
+     "src": "estimate outline from photo DSC03635, DSC03641, DSC03694, DSC03385 (positions solved from them together)"
+    }
+   ],
+   "facts": [
+    {
+     "what": "clips",
+     "value": "3: top, bottom, outer end",
+     "src": "olx 921201439/04"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "headlamp_inner",
+   "objs": [
+    "headlamp",
+    "headlamp_high_reflector",
+    "headlamp_low_reflector",
+    "headlamp_low_ring",
+    "headlamp_low_bulb",
+    "headlamp_high_bulb",
+    "turn_signal_reflector",
+    "turn_signal_bulb"
+   ],
+   "where": "bezel, reflectors and bulbs behind the glass",
+   "status": "built",
+   "look": "the owner's bulb: D2R or D2S, read it on the burner's base",
+   "dims": [
+    {
+     "what": "main beam opening diameter",
+     "cm": 7.3,
+     "src": "photo DSC03635, DSC03641, DSC03694, DSC03385 (positions solved from them together)"
+    },
+    {
+     "what": "dipped beam opening width",
+     "cm": 16.0,
+     "src": "photo DSC03635, DSC03641, DSC03694, DSC03385 (positions solved from them together)"
+    }
+   ],
+   "facts": [
+    {
+     "what": "dipped beam",
+     "value": "faceted reflector with a xenon burner in a metal shield, no projector lens",
+     "src": "photo DSC03641, DSC03635"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "headlamp_housing",
+   "objs": [
+    "headlamp_housing",
+    "headlamp_housing_ribs",
+    "headlamp_frame",
+    "headlamp_nut_in",
+    "headlamp_nut_out",
+    "headlamp_nut_low",
+    "headlamp_label"
+   ],
+   "where": "black plastic shell behind the glass, with the mounting points",
+   "status": "built",
+   "look": "the back of the owner's lamp and its label, bonnet open",
+   "dims": [
+    {
+     "what": "wall thickness",
+     "cm": 0.25,
+     "src": "estimate"
+    }
+   ],
+   "facts": [
+    {
+     "what": "mounting",
+     "value": "2 clip nuts on top, 1 underneath, 2 hanging ears, 1 ear at the inner end",
+     "src": "olx 1109606716/04, 921201439/03, 921201439/04, otomoto 6147380389/05 (positions solved from the four together, 0.5 to 1 cm)"
+    },
+    {
+     "what": "variant",
+     "value": "ads show halogen lamps; the owner's xenon shell is taken to be the same",
+     "src": "estimate"
+    },
+    {
+     "what": "hook and lug at the outer end",
+     "value": "shortened about 1.5 cm to clear the wing",
+     "src": "estimate"
+    }
+   ],
+   "partno": [
+    {
+     "no": "8693547",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6147380389",
+     "fits": "left; which bulb type not proven"
+    },
+    {
+     "no": "8693568",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 921201439",
+     "fits": "right; which bulb type not proven"
+    },
+    {
+     "no": "8620686",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6152177634",
+     "fits": "left, older, halogen"
+    },
+    {
+     "no": "8620687",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "otomoto 6152177634",
+     "fits": "right, older, halogen"
+    }
+   ]
+  },
+  {
+   "name": "headlamp_covers",
+   "objs": [
+    "headlamp_cap_low",
+    "headlamp_cap_high"
+   ],
+   "where": "round caps on the back, over the dipped (outer) and main beam (inner) bulbs",
+   "status": "built",
+   "dims": [
+    {
+     "what": "diameter",
+     "cm": 10.0,
+     "src": "olx 1109606716/04, 921201439/03, 921201439/04, otomoto 6147380389/05 (positions solved from the four together, 0.5 to 1 cm)"
+    }
+   ],
+   "facts": [],
+   "partno": []
+  },
+  {
+   "name": "headlamp_extras",
+   "objs": [
+    "headlamp_level_motor",
+    "turn_signal_holder",
+    "headlamp_plug",
+    "headlamp_lead",
+    "headlamp_adjuster",
+    "headlamp_adjuster_inner"
+   ],
+   "where": "on the back: levelling motor between the caps, indicator bulb holder with lead and plug, two adjusters",
+   "status": "built",
+   "dims": [
+    {
+     "what": "levelling motor height",
+     "cm": 6.1,
+     "src": "estimate olx 1109606716/04, 921201439/03, 921201439/04, otomoto 6147380389/05 (positions solved from the four together, 0.5 to 1 cm)"
+    }
+   ],
+   "facts": [
+    {
+     "what": "xenon control unit",
+     "value": "not modelled: no photo of one",
+     "src": "estimate"
+    }
+   ],
+   "partno": []
   }
  ]
 }

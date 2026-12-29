@@ -1,0 +1,893 @@
+{
+ "note": "Front suspension, McPherson, left side (right side mirrored). Positions are estimates fitted to the measured wheel centre, the wheels area and the engine area strut tower; shapes from breakers' ad photos.",
+ "parts": [
+  {
+   "name": "knuckle",
+   "objs": [
+    "front_knuckle",
+    "front_knuckle_pinch_bolt",
+    "front_knuckle_pinch_nut",
+    "front_caliper_bolt_1",
+    "front_caliper_bolt_2"
+   ],
+   "where": "steering knuckle (hub carrier), cast aluminium, inboard of the brake disc; strut tube clamped in its top, ball joint in its bottom boss, steering arm to the rear",
+   "pos_cm": [
+    76.5,
+    0,
+    33
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1030696624/ (02, 03, 05, 10), 1086374465, 930742268, 1011762904; owner: photo of the knuckle from behind the wheel with the wheel turned",
+   "dims": [
+    {
+     "what": "outer face x",
+     "cm": 78.55,
+     "src": "estimate 0.05 inside the wheels area dust shield (x 78.6)"
+    },
+    {
+     "what": "hub bore diameter",
+     "cm": 8.6,
+     "src": "estimate from the hub bearing unit, scaled from the 5x108 bolt circle in olx 1030696624/02"
+    },
+    {
+     "what": "height",
+     "cm": 28.5,
+     "src": "estimate olx 1030696624/02 scaled from the hub bolt square",
+     "axis": "z"
+    },
+    {
+     "what": "strut clamp length",
+     "cm": 7.0,
+     "src": "estimate olx 900700502/06"
+    },
+    {
+     "what": "caliper bolt radius from the wheel centre",
+     "cm": 12.0,
+     "src": "estimate wheels area caliper carrier"
+    }
+   ],
+   "facts": [
+    {
+     "what": "material",
+     "value": "cast aluminium",
+     "src": "olx 1030696624"
+    },
+    {
+     "what": "bolts",
+     "value": "4 hub unit bolts, 2 caliper carrier bolts, 1 strut pinch bolt with nut",
+     "src": "olx 1030696624/02, 900700502/06"
+    },
+    {
+     "what": "steering arm",
+     "value": "to the rear, tapered eye for the track rod end, stud from below",
+     "src": "olx 1030696624/05"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "hub",
+   "objs": [
+    "front_hub",
+    "front_hub_bearing",
+    "front_hub_bearing_bolt_1",
+    "front_hub_bearing_bolt_2",
+    "front_hub_bearing_bolt_3",
+    "front_hub_bearing_bolt_4"
+   ],
+   "where": "hub bearing unit bolted to the knuckle's outer face with 4 bolts from the inside, hub under the brake disc hat",
+   "pos_cm": [
+    81,
+    0,
+    33
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1086374465/, 930742268/; catalogue for the bearing unit not checked (search stopped)",
+   "dims": [
+    {
+     "what": "wheel bolt circle",
+     "cm": 10.8,
+     "src": "estimate wheels area 5 x 108 (published P2 bolt pattern)"
+    },
+    {
+     "what": "hub flange diameter",
+     "cm": 13.2,
+     "src": "estimate olx 1086374465/03 scaled from the 108 bolt circle"
+    },
+    {
+     "what": "bearing flange square",
+     "cm": 13.6,
+     "src": "estimate olx 1030696624/02, bolt square"
+    },
+    {
+     "what": "spigot diameter",
+     "cm": 6.24,
+     "src": "estimate centre hole of the wheels area disc (r 3.1)"
+    }
+   ],
+   "facts": [
+    {
+     "what": "wheel bolts",
+     "value": "5 threaded holes in the hub (bolts, not studs)",
+     "src": "olx 1086374465/02"
+    },
+    {
+     "what": "hub unit bolts",
+     "value": "4, heads on the knuckle inner face",
+     "src": "olx 1030696624/02"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "abs_sensor",
+   "objs": [
+    "front_abs_sensor",
+    "front_abs_sensor_bolt"
+   ],
+   "where": "in a hole on the knuckle's inner face above and behind the hub bore, one bolt",
+   "pos_cm": [
+    74.2,
+    3.2,
+    37.6
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1030696624/ 02, 05; owner: photo behind the disc",
+   "dims": [
+    {
+     "what": "body diameter",
+     "cm": 1.8,
+     "src": "estimate olx 1030696624/05"
+    }
+   ],
+   "facts": [
+    {
+     "what": "bolts",
+     "value": "1",
+     "src": "olx 1030696624/05"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "strut",
+   "objs": [
+    "front_strut_tube",
+    "front_strut_spring_seat",
+    "front_strut_label",
+    "front_strut_link_bracket",
+    "front_strut_rod"
+   ],
+   "where": "McPherson damper, tube clamped in the knuckle, rod up to the top mount under the strut tower; leans inboard about 16 deg and back about 8 deg",
+   "pos_cm": [
+    63.9,
+    6.1,
+    53
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/983769232/ 01, 03, 04; owner: tower top height (tape, ground to the tower nuts)",
+   "dims": [
+    {
+     "what": "tube diameter",
+     "cm": 5.2,
+     "src": "catalogue motostacja ktypenr 16845 TRW JGM877T"
+    },
+    {
+     "what": "rod diameter",
+     "cm": 2.2,
+     "src": "catalogue motostacja ktypenr 16845 TRW JGM877T"
+    },
+    {
+     "what": "length extended",
+     "cm": 52.9,
+     "src": "catalogue motostacja ktypenr 16845 TRW JGM877T"
+    },
+    {
+     "what": "length extended",
+     "cm": 55.9,
+     "src": "catalogue motostacja ktypenr 16845 Magneti Marelli 357520070000"
+    },
+    {
+     "what": "length compressed",
+     "cm": 35.5,
+     "src": "catalogue motostacja ktypenr 16845 TRW JGM877T"
+    },
+    {
+     "what": "length compressed",
+     "cm": 38.3,
+     "src": "catalogue motostacja ktypenr 16845 Magneti Marelli 357520070000"
+    },
+    {
+     "what": "tube length",
+     "cm": 31.0,
+     "src": "estimate from the hard points (top mount z 79, ball joint)"
+    }
+   ],
+   "facts": [
+    {
+     "what": "type",
+     "value": "twin tube gas, top stem, lower end held in the knuckle clamp",
+     "src": "catalogue motostacja ktypenr 16845 TRW JGM877T, Magneti Marelli 357520070000"
+    },
+    {
+     "what": "label",
+     "value": "VOLVO 30645640A, SACHS, blue band",
+     "src": "olx 983769232/03"
+    },
+    {
+     "what": "link bracket",
+     "value": "on the tube under the lower spring seat",
+     "src": "olx 983769232/04"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30645640",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 983769232",
+     "fits": "label on an XC70 I strut"
+    },
+    {
+     "no": "JGM877T",
+     "type": "aftermarket",
+     "brand": "TRW",
+     "src": "catalogue motostacja ktypenr 16845 TRW JGM877T"
+    },
+    {
+     "no": "357520070000",
+     "type": "aftermarket",
+     "brand": "Magneti Marelli",
+     "src": "catalogue motostacja ktypenr 16845 Magneti Marelli 357520070000"
+    },
+    {
+     "no": "C2503S",
+     "type": "aftermarket",
+     "brand": "Monroe",
+     "src": "catalogue motostacja ktypenr 16845 Monroe C2503S"
+    },
+    {
+     "no": "526 623 0003",
+     "type": "aftermarket",
+     "brand": "Meyle",
+     "src": "catalogue motostacja ktypenr 16845 Meyle 526 623 0003"
+    },
+    {
+     "no": "2000275",
+     "type": "aftermarket",
+     "brand": "Kamoka",
+     "src": "catalogue motostacja ktypenr 16845 Kamoka 2000275"
+    },
+    {
+     "no": "807 238",
+     "type": "aftermarket",
+     "brand": "Hart",
+     "src": "catalogue motostacja ktypenr 16845 Hart 807 238"
+    }
+   ]
+  },
+  {
+   "name": "spring",
+   "objs": [
+    "front_spring"
+   ],
+   "where": "coil spring on the strut between the lower seat and the top mount, off-centre inboard",
+   "pos_cm": [
+    59.5,
+    8.3,
+    66
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/983769232/ 01, 04; owner: paint marks on the spring, coil count",
+   "dims": [
+    {
+     "what": "wire diameter",
+     "cm": 1.32,
+     "src": "catalogue motostacja ktypenr 16845 Eibach R10902"
+    },
+    {
+     "what": "wire diameter",
+     "cm": 1.35,
+     "src": "catalogue motostacja ktypenr 16845 KYB RC3463"
+    },
+    {
+     "what": "outside diameter",
+     "cm": 16.5,
+     "src": "catalogue motostacja ktypenr 16845 KYB RC3463"
+    },
+    {
+     "what": "free length",
+     "cm": 50.2,
+     "src": "catalogue motostacja ktypenr 16845 Eibach R10902"
+    },
+    {
+     "what": "free length",
+     "cm": 47.5,
+     "src": "catalogue motostacja ktypenr 16845 KYB RC3463"
+    },
+    {
+     "what": "installed length",
+     "cm": 21.5,
+     "src": "estimate from the hard points; too short, the tower top is probably a few cm too low"
+    }
+   ],
+   "facts": [
+    {
+     "what": "coils",
+     "value": "6",
+     "src": "catalogue motostacja ktypenr 16845 Eibach R10902"
+    },
+    {
+     "what": "mounting",
+     "value": "off-centre on the strut",
+     "src": "manual xc70-brochure-my06.pdf p38"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30639173",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 Eibach R10902"
+    },
+    {
+     "no": "R10902",
+     "type": "aftermarket",
+     "brand": "Eibach",
+     "src": "catalogue motostacja ktypenr 16845 Eibach R10902"
+    },
+    {
+     "no": "RC3463",
+     "type": "aftermarket",
+     "brand": "KYB",
+     "src": "catalogue motostacja ktypenr 16845 KYB RC3463"
+    },
+    {
+     "no": "450 085",
+     "type": "aftermarket",
+     "brand": "Hart",
+     "src": "catalogue motostacja ktypenr 16845 Hart 450 085"
+    }
+   ]
+  },
+  {
+   "name": "strut_mount",
+   "objs": [
+    "front_strut_top_mount",
+    "front_strut_top_mount_rubber",
+    "front_strut_bearing",
+    "front_strut_upper_seat",
+    "front_strut_rod_nut"
+   ],
+   "where": "under the strut tower top, three studs up through the tower into the engine area's nuts",
+   "pos_cm": [
+    56,
+    10,
+    79
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/983769232/04; owner: photo of the tower top with the cover off",
+   "dims": [
+    {
+     "what": "flange diameter",
+     "cm": 14.6,
+     "src": "estimate engine area tower nuts at r 5.6"
+    },
+    {
+     "what": "stud circle radius",
+     "cm": 5.6,
+     "src": "estimate engine area strut tower"
+    }
+   ],
+   "facts": [
+    {
+     "what": "bearing",
+     "value": "ball bearing in the mount",
+     "src": "catalogue motostacja ktypenr 16845 FAG 814 0001 10"
+    },
+    {
+     "what": "studs",
+     "value": "3",
+     "src": "estimate engine area: three tower nuts"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30714968",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 FAG 814 0001 10"
+    },
+    {
+     "no": "8634457",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 FAG 814 0001 10"
+    },
+    {
+     "no": "814 0001 10",
+     "type": "aftermarket",
+     "brand": "FAG",
+     "src": "catalogue motostacja ktypenr 16845 FAG 814 0001 10"
+    },
+    {
+     "no": "80001613",
+     "type": "aftermarket",
+     "brand": "Corteco",
+     "src": "catalogue motostacja ktypenr 16845 Corteco 80001613"
+    },
+    {
+     "no": "55 91 8481",
+     "type": "aftermarket",
+     "brand": "SWAG",
+     "src": "catalogue motostacja ktypenr 16845 SWAG 55 91 8481"
+    }
+   ]
+  },
+  {
+   "name": "strut_boot",
+   "objs": [
+    "front_strut_boot",
+    "front_strut_bump_stop"
+   ],
+   "where": "bellows over the piston rod inside the spring, bump stop on the rod",
+   "pos_cm": [
+    58.5,
+    8.6,
+    70.5
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/983769232/04",
+   "dims": [
+    {
+     "what": "boot diameter",
+     "cm": 7.2,
+     "src": "estimate olx 983769232/04 against the 16.5 spring"
+    },
+    {
+     "what": "bump stop length",
+     "cm": 4.9,
+     "src": "estimate none seen"
+    }
+   ],
+   "facts": [],
+   "partno": [
+    {
+     "no": "30647076",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 Febi 181759"
+    },
+    {
+     "no": "181759",
+     "type": "aftermarket",
+     "brand": "Febi",
+     "src": "catalogue motostacja ktypenr 16845 Febi 181759"
+    },
+    {
+     "no": "8672087",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 Febi 22641",
+     "fits": "bump stop"
+    },
+    {
+     "no": "22641",
+     "type": "aftermarket",
+     "brand": "Febi",
+     "src": "catalogue motostacja ktypenr 16845 Febi 22641",
+     "fits": "bump stop"
+    }
+   ]
+  },
+  {
+   "name": "lower_arm",
+   "objs": [
+    "front_lower_arm",
+    "front_lower_arm_rear_housing",
+    "front_lower_arm_front_housing",
+    "front_arm_clip",
+    "front_arm_clip_strap",
+    "front_arm_clip_bolt_1",
+    "front_arm_clip_bolt_2"
+   ],
+   "where": "cast aluminium L-arm: ball joint at the knuckle, front bush in line with it on the subframe, rear bush behind",
+   "pos_cm": [
+    55,
+    8,
+    18
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1002189252/, 1114491816/, 1119482205/, 799992225/, 1079081371/; owner: tape from the ball joint to both bush bolts",
+   "dims": [
+    {
+     "what": "ball joint to front bush",
+     "cm": 37.0,
+     "src": "estimate hard points; olx 1002189252/01 805 px"
+    },
+    {
+     "what": "rear bush behind the front bush",
+     "cm": 26.5,
+     "src": "estimate olx 1002189252/01, 635 px at 21.8 px/cm"
+    }
+   ],
+   "facts": [
+    {
+     "what": "material",
+     "value": "aluminium",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2251"
+    },
+    {
+     "what": "bushes",
+     "value": "2",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2251"
+    },
+    {
+     "what": "weight",
+     "value": "2.87 kg",
+     "src": "catalogue motostacja ktypenr 16845 Febi 32511"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30635231",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2251",
+     "fits": "left"
+    },
+    {
+     "no": "8649545",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2251",
+     "fits": "left"
+    },
+    {
+     "no": "30635232",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2299",
+     "fits": "right"
+    },
+    {
+     "no": "8649546",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2299",
+     "fits": "right"
+    },
+    {
+     "no": "JTC2251",
+     "type": "aftermarket",
+     "brand": "TRW",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2251",
+     "fits": "left"
+    },
+    {
+     "no": "JTC2299",
+     "type": "aftermarket",
+     "brand": "TRW",
+     "src": "catalogue motostacja ktypenr 16845 TRW JTC2299",
+     "fits": "right"
+    },
+    {
+     "no": "ZWD-VV-018",
+     "type": "aftermarket",
+     "brand": "NTY",
+     "src": "catalogue motostacja ktypenr 16845 NTY ZWD-VV-018"
+    },
+    {
+     "no": "32511",
+     "type": "aftermarket",
+     "brand": "Febi",
+     "src": "catalogue motostacja ktypenr 16845 Febi 32511"
+    },
+    {
+     "no": "M-S2151",
+     "type": "aftermarket",
+     "brand": "Mertz",
+     "src": "catalogue motostacja ktypenr 16845 Mertz M-S2151"
+    },
+    {
+     "no": "30635229",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 1002189252",
+     "fits": "left, in the ad title"
+    }
+   ]
+  },
+  {
+   "name": "arm_bushes",
+   "objs": [
+    "front_arm_bush_front",
+    "front_arm_bush_front_pin",
+    "front_arm_bush_front_bolt_1",
+    "front_arm_bush_front_bolt_2",
+    "front_arm_bush_rear",
+    "front_arm_bush_rear_sleeve",
+    "front_arm_bush_rear_bolt"
+   ],
+   "where": "front bush axis fore-aft with a blade pin bolted (2 bolts) to the subframe; rear bush upright, one bolt up into the subframe",
+   "pos_cm": [
+    36,
+    0.5,
+    20.5
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1002189252/, 1119482205/",
+   "dims": [
+    {
+     "what": "bore",
+     "cm": 1.6,
+     "src": "catalogue motostacja ktypenr 16845 Febi 31387"
+    },
+    {
+     "what": "rear housing diameter",
+     "cm": 8.0,
+     "src": "estimate olx 1002189252/01 at 21.8 px/cm"
+    }
+   ],
+   "facts": [
+    {
+     "what": "bolts",
+     "value": "front bush 2, rear bush 1",
+     "src": "olx 1002189252/01"
+    }
+   ],
+   "partno": [
+    {
+     "no": "30645252",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 Febi 31387"
+    },
+    {
+     "no": "3546238",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "catalogue motostacja ktypenr 16845 Febi 31387, TRW JSB100"
+    },
+    {
+     "no": "31387",
+     "type": "aftermarket",
+     "brand": "Febi",
+     "src": "catalogue motostacja ktypenr 16845 Febi 31387"
+    },
+    {
+     "no": "JSB100",
+     "type": "aftermarket",
+     "brand": "TRW",
+     "src": "catalogue motostacja ktypenr 16845 TRW JSB100"
+    }
+   ]
+  },
+  {
+   "name": "ball_joint",
+   "objs": [
+    "front_ball_joint",
+    "front_ball_joint_boot",
+    "front_ball_joint_stud",
+    "front_ball_joint_nut"
+   ],
+   "where": "housing in the knuckle's bottom boss, stud down through the arm's tapered eye, nut underneath",
+   "pos_cm": [
+    72,
+    1,
+    22
+   ],
+   "status": "built",
+   "look": "olx 1116517420 (Lemfoerder 31007 01); owner: ball joint height above the ground",
+   "dims": [
+    {
+     "what": "housing diameter",
+     "cm": 5.0,
+     "src": "estimate olx 1116517420"
+    },
+    {
+     "what": "stud thread",
+     "cm": 1.2,
+     "src": "estimate M12 assumed"
+    }
+   ],
+   "facts": [
+    {
+     "what": "nut",
+     "value": "1, under the arm",
+     "src": "olx 1002189252/01"
+    }
+   ],
+   "partno": [
+    {
+     "no": "31007 01",
+     "type": "aftermarket",
+     "brand": "Lemfoerder",
+     "src": "olx 1116517420"
+    }
+   ]
+  },
+  {
+   "name": "antiroll_bar",
+   "objs": [
+    "front_antiroll_bar"
+   ],
+   "where": "one piece across the car on top of the subframe's rear crossmember, ends cranked forward to the drop links",
+   "pos_cm": [
+    0,
+    27,
+    32.3
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1114493655/, 951279648/, 983769232/01",
+   "dims": [
+    {
+     "what": "bar diameter",
+     "cm": 2.3,
+     "src": "manual xc70-brochure-my06.pdf p38"
+    },
+    {
+     "what": "bar diameter",
+     "cm": 2.3,
+     "src": "olx 1114493655/05 caliper"
+    },
+    {
+     "what": "end to end",
+     "cm": 127.2,
+     "src": "estimate olx 1114493655/01 about 125 at 3.7 px/mm",
+     "axis": "x"
+    },
+    {
+     "what": "clamp spacing",
+     "cm": 74.0,
+     "src": "estimate olx 1114493655/01 about 75"
+    }
+   ],
+   "facts": [
+    {
+     "what": "rear bar",
+     "value": "19 mm",
+     "src": "manual xc70-brochure-my06.pdf p38"
+    },
+    {
+     "what": "tag",
+     "value": "3450403",
+     "src": "olx 1114493655/06"
+    },
+    {
+     "what": "label",
+     "value": "P31262887",
+     "src": "olx 951279648/07"
+    }
+   ],
+   "partno": [
+    {
+     "no": "31262887",
+     "type": "OE",
+     "brand": "Volvo",
+     "src": "olx 951279648",
+     "fits": "label on a V70 bar"
+    }
+   ]
+  },
+  {
+   "name": "antiroll_clamp",
+   "objs": [
+    "front_antiroll_bar_bush",
+    "front_antiroll_bar_clamp",
+    "front_antiroll_bar_clamp_bolt_1",
+    "front_antiroll_bar_clamp_bolt_2"
+   ],
+   "where": "rubber bush and steel clamp on top of the subframe's rear crossmember, one bolt each side of the bar",
+   "pos_cm": [
+    37,
+    27,
+    32.3
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/1114493655/ 01-04",
+   "dims": [
+    {
+     "what": "bush bore",
+     "cm": 2.3,
+     "src": "manual xc70-brochure-my06.pdf p38"
+    },
+    {
+     "what": "flange length",
+     "cm": 12.0,
+     "src": "estimate olx 1114493655/01"
+    },
+    {
+     "what": "bush width",
+     "cm": 4.0,
+     "src": "estimate olx 1114493655/03"
+    }
+   ],
+   "facts": [
+    {
+     "what": "bolts",
+     "value": "2 per clamp",
+     "src": "olx 1114493655/01"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "antiroll_link",
+   "objs": [
+    "front_antiroll_bar_link",
+    "front_antiroll_bar_link_boots",
+    "front_antiroll_bar_link_studs",
+    "front_antiroll_bar_link_nut_1",
+    "front_antiroll_bar_link_nut_2"
+   ],
+   "where": "upright from the bar end to the bracket on the strut tube under the lower spring seat",
+   "pos_cm": [
+    64.3,
+    10.8,
+    41
+   ],
+   "status": "built",
+   "look": "olx-parts/haldex_underside/983769232/04, 1114493655/01",
+   "dims": [
+    {
+     "what": "ball centre to ball centre",
+     "cm": 23.3,
+     "src": "estimate hard points"
+    },
+    {
+     "what": "rod diameter",
+     "cm": 1.1,
+     "src": "estimate olx 983769232/04"
+    }
+   ],
+   "facts": [
+    {
+     "what": "nuts",
+     "value": "2",
+     "src": "olx 1114493655/01"
+    }
+   ],
+   "partno": []
+  },
+  {
+   "name": "tie_rod_end",
+   "objs": [
+    "front_tie_rod_end",
+    "front_tie_rod_end_lock_nut",
+    "front_tie_rod_end_inner_rod",
+    "front_tie_rod_end_boot",
+    "front_tie_rod_end_stud",
+    "front_tie_rod_end_nut"
+   ],
+   "where": "outer track rod end: ball under the knuckle's steering arm eye, stud up with a nut on top, body inboard to the inner rod with a lock nut",
+   "pos_cm": [
+    70.5,
+    14.5,
+    26
+   ],
+   "status": "built",
+   "look": "olx-parts/interior/1114493895/ 01, 02, 05, 1108087343/",
+   "dims": [
+    {
+     "what": "ball centre to lock nut",
+     "cm": 18.5,
+     "src": "estimate olx 1114493895/02, rack boot taken as 6 cm"
+    },
+    {
+     "what": "ball housing diameter",
+     "cm": 3.4,
+     "src": "estimate olx 1114493895/02"
+    }
+   ],
+   "facts": [
+    {
+     "what": "nut",
+     "value": "1 on the stud, 1 lock nut on the inner rod",
+     "src": "olx 1114493895/02"
+    }
+   ],
+   "partno": []
+  }
+ ]
+}
